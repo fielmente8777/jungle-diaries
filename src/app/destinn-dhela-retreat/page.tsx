@@ -291,7 +291,15 @@ export default function DestinnPage() {
           <div>
             <Label>Book or ask</Label>
             <p>Reservations through the Jungle Diaries team.</p>
-            <div className="mt-3 font-semibold tabular-nums">{PHONES[0]}</div>
+            <div className="mt-3 grid gap-1 font-semibold tabular-nums">
+              {PHONES.map((phone) => (
+                <span key={phone}>
+                  <a href={`tel:${phone.replace(/[\s-]/g, "")}`} className="hover:underline">
+                    {phone}
+                  </a>
+                </span>
+              ))}
+            </div>
             <a
               href={`mailto:${DESTINN_EMAIL}`}
               className="mt-1 block break-all hover:underline"

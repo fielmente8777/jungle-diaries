@@ -288,8 +288,12 @@ export default function AmaltasPage() {
               Ramnagar, Uttarakhand
             </address>
             <div className="mt-3 grid gap-1 font-semibold tabular-nums">
-              {PHONES.map((p) => (
-                <span key={p}>{p}</span>
+              {PHONES.map((phone) => (
+                <span key={phone}>
+                  <a href={`tel:${phone.replace(/[\s-]/g, "")}`} className="hover:underline">
+                    {phone}
+                  </a>
+                </span>
               ))}
             </div>
             <a

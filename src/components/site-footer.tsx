@@ -45,8 +45,10 @@ export function SiteFooter() {
           <li><Link href="/plan-a-trip" className={linkCls}>Plan a trip</Link></li>
         </Col>
         <Col title="Reservations">
-          {PHONES.map((p) => (
-            <li key={p} className="tabular-nums">{p}</li>
+          {PHONES.map((phone) => (
+            <li key={phone} className="tabular-nums">
+              <a href={`tel:${phone.replace(/[\s-]/g, "")}`} className="hover:underline hover:decoration-marigold">{phone}</a>
+            </li>
           ))}
           <li><Ext href={LINKS.amaltasInstagram}>Amaltas on Instagram</Ext></li>
           <li><Ext href={LINKS.destinnInstagram}>Destinn on Instagram</Ext></li>
