@@ -1,6 +1,6 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -15,22 +15,23 @@ import { Autoplay, Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
-import heroForest from "@/images/hero-forest.jpg";
 import { formatDisplayRange, submitBookingLead, toIsoDate, validateBookingFields, type BookingErrors } from "@/lib/booking";
 import { COUNTRIES } from "@/lib/countries";
 import { BookNowIcon, Container, cx } from "./ui";
 
 type Slide = {
-  src: StaticImageData | string;
+  src: string;
   alt: string;
 };
 
 const HERO_SLIDES: Slide[] = [
-  { src: heroForest, alt: "Misty sal forests and hills of Jim Corbett National Park" },
-  { src: "/amaltas/image4.jpg", alt: "Amaltas Villa stone cottage and swimming pool at dusk" },
-  { src: "/destinn/banner2.webp", alt: "Destinn Dhela rooftop infinity pool overlooking the forest" },
-  { src: "/destinn/view.webp", alt: "Aerial view of Destinn Dhela Retreat surrounded by greenery" },
-  { src: "/amaltas/dining-image.jpg", alt: "Warmly lit verandas and pool terrace at Amaltas Villa" },
+  { src: "/new-destinn/banner1.webp", alt: "Destinn Dhela Retreat scenic forest and property view in Jim Corbett" },
+  { src: "/new-amaltas/image2.jpg", alt: "Amaltas Villa stone cottage and swimming pool in Jim Corbett" },
+  { src: "/new-destinn/banner2.webp", alt: "Destinn Dhela Retreat rooftop infinity pool overlooking the greenery" },
+  { src: "/new-amaltas/image5.webp", alt: "Amaltas Villa forest-facing terrace and lush courtyard" },
+  { src: "/new-destinn/banner-new-dx.webp", alt: "Destinn Dhela Retreat nature view near Dhela safari zone" },
+  { src: "/new-amaltas/image6.webp", alt: "Amaltas Villa serene boutique stay amidst Corbett woods" },
+  { src: "/new-destinn/banner-new-dy.webp", alt: "Destinn Dhela Retreat evening ambiance under the Corbett sky" },
 ];
 
 const fieldWrap =
@@ -72,7 +73,6 @@ export function HomeHero() {
                   fill
                   draggable={false}
                   preload={idx === 0}
-                  {...(typeof slide.src !== "string" ? { placeholder: "blur" } : {})}
                   sizes="100vw"
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />

@@ -38,7 +38,7 @@ export default function ContactUsPage() {
       </section>
 
       <Section tone="paper" aria-label="Contact form and contact details">
-        <Container className="grid items-start gap-[clamp(32px,5vw,80px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <Container className="grid items-center gap-[clamp(32px,5vw,80px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <TripPlanner />
 
           <aside
