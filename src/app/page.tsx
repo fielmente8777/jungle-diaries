@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { LuBedDouble, LuCompass } from "react-icons/lu";
 import { CtaBand } from "@/components/blocks";
 import { Reviews } from "@/components/reviews";
 import { StaysOverview } from "@/components/stays-overview";
@@ -7,7 +8,7 @@ import { Button, Container, Eyebrow, H2, JsonLd, Section, TextLink } from "@/com
 import heroForest from "@/images/hero-forest.jpg";
 import logo from "@/images/jd-logo.png";
 import { PHONES, SITE_NAME, siteUrl } from "@/lib/site";
-import { AMALTAS_RATING, AMALTAS_REVIEWS } from "@/lib/reviews";
+import { ALL_REVIEWS, AMALTAS_RATING, DESTINN_RATING } from "@/lib/reviews";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -83,8 +84,12 @@ export default function HomePage() {
               Ramnagar, plan safaris with people who know the forest, and put together journeys across Uttarakhand.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 motion-safe:animate-rise motion-safe:[animation-delay:300ms]">
-              <Button href="#stays">See our stays</Button>
+              <Button href="#stays">
+                <LuBedDouble className="size-[18px] flex-none" aria-hidden="true" />
+                See our stays
+              </Button>
               <Button href="/plan-a-trip" variant="ghost">
+                <LuCompass className="size-[18px] flex-none" aria-hidden="true" />
                 Plan a trip
               </Button>
             </div>
@@ -104,7 +109,7 @@ export default function HomePage() {
 
       <StaysOverview />
 
-      <Section aria-label="What we believe">
+      <Section tone="forest" aria-label="What we believe">
         <Container className="grid items-end gap-x-14 gap-y-7 md:grid-cols-[minmax(0,1fr)_auto]">
           <div>
             <Eyebrow>What we believe</Eyebrow>
@@ -117,7 +122,7 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      <Section tone="deep" aria-labelledby="explore-title">
+      <Section tone="paper" aria-labelledby="explore-title">
         <Container>
           <Eyebrow>Beyond the stay</Eyebrow>
           <H2 id="explore-title">Plan the whole trip with us</H2>
@@ -126,23 +131,23 @@ export default function HomePage() {
               <Link
                 key={card.href}
                 href={card.href}
-                className="flex min-w-0 flex-col gap-3.5 rounded-card border border-sand-line bg-forest-deep p-[clamp(22px,2.6vw,30px)] no-underline transition hover:-translate-y-0.5 hover:border-marigold"
+                className="flex min-w-0 flex-col gap-3.5 rounded-card border border-line bg-paper p-[clamp(22px,2.6vw,30px)] no-underline transition hover:-translate-y-0.5 hover:border-gold"
               >
-                <span className="text-label font-semibold tracking-[0.14em] text-sand-soft uppercase">{card.kind}</span>
+                <span className="text-label font-semibold tracking-[0.14em] text-ink-soft uppercase">{card.kind}</span>
                 <h3 className="text-[1.75rem] leading-[1.1]">{card.title}</h3>
                 {card.rows ? (
                   <ul className="grid gap-1.5 text-[0.92rem]">
                     {card.rows.map(([a, b]) => (
-                      <li key={a} className="flex justify-between gap-3 border-b border-sand-line pb-1.5">
+                      <li key={a} className="flex justify-between gap-3 border-b border-line pb-1.5">
                         <span>{a}</span>
-                        <span className="text-right text-sand-soft">{b}</span>
+                        <span className="text-right text-ink-soft">{b}</span>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-small text-sand-soft">{card.text}</p>
+                  <p className="text-small text-ink-soft">{card.text}</p>
                 )}
-                <span className="mt-auto pt-2 font-semibold text-marigold">{card.go} →</span>
+                <span className="mt-auto pt-2 font-semibold text-note">{card.go} →</span>
               </Link>
             ))}
           </div>
@@ -159,11 +164,15 @@ export default function HomePage() {
       <Reviews
         tone="paper-2"
         id="guest-reviews"
-        eyebrow="Guest reviews · Amaltas Villa"
-        title="Stories from the stay"
-        reviews={AMALTAS_REVIEWS}
-        rating={AMALTAS_RATING}
-        more={{ href: "/amaltas-villa", label: "Explore Amaltas Villa →" }}
+        eyebrow="Guest reviews · Our stays"
+        title="Stories from the stays"
+        reviews={ALL_REVIEWS}
+        ratings={[AMALTAS_RATING, DESTINN_RATING]}
+        showFilter
+        more={[
+          { href: "/amaltas-villa", label: "Explore Amaltas Villa →" },
+          { href: "/destinn-dhela-retreat", label: "Explore Destinn Dhela →" },
+        ]}
       />
     </>
   );

@@ -66,10 +66,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#1f3824" },
-    { media: "(prefers-color-scheme: dark)", color: "#15261a" },
-  ],
+  themeColor: "#131C15",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -114,7 +111,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
         <a
           href="#main"
-          className="sr-only rounded-full bg-gold px-3.5 py-2 text-gold-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
+          className="sr-only rounded-card bg-gold px-3.5 py-2 text-gold-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
         >
           Skip to content
         </a>

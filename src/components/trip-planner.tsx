@@ -52,9 +52,9 @@ function toCount(value: string, fallback: number) {
   return Number.isNaN(n) ? fallback : n;
 }
 
-const fieldLabel = "text-label font-semibold tracking-[0.12em] text-sand-soft uppercase";
+const fieldLabel = "text-label font-semibold tracking-[0.12em] text-ink-soft uppercase";
 const fieldInput =
-  "w-full min-w-0 rounded-card border border-sand-line bg-forest-deep px-[13px] pt-3 pb-2.5 text-base leading-[1.4] text-sand placeholder:text-sand-soft/70 focus:border-transparent focus:outline-2 focus:outline-marigold";
+  "w-full min-w-0 rounded-card border border-line bg-paper px-[13px] pt-3 pb-2.5 text-base leading-[1.4] text-ink placeholder:text-ink-soft/70 focus:border-transparent focus:outline-2 focus:outline-gold";
 
 export function TripPlanner() {
   const hash = useSyncExternalStore(
@@ -137,7 +137,7 @@ export function TripPlanner() {
             <label
               key={o.id}
               htmlFor={o.id}
-              className="inline-flex cursor-pointer items-center gap-[7px] rounded-full border border-sand-line px-3 pt-[7px] pb-1.5 text-[0.92rem] font-medium text-sand has-checked:border-marigold has-checked:bg-marigold/15"
+              className="inline-flex cursor-pointer items-center gap-[7px] rounded-card border border-line px-3 pt-[7px] pb-1.5 text-[0.92rem] font-medium text-ink has-checked:border-gold has-checked:bg-gold/15"
             >
               <input
                 id={o.id}
@@ -145,7 +145,7 @@ export function TripPlanner() {
                 value={o.value}
                 checked={help.includes(o.value)}
                 onChange={(e) => toggleHelp(o.value, e.target.checked)}
-                className="m-0 accent-marigold"
+                className="m-0 accent-gold"
               />
               {o.label}
             </label>
@@ -158,9 +158,9 @@ export function TripPlanner() {
         <textarea id="f-notes" rows={3} placeholder="Celebrations, food preferences, travelling from Delhi…" value={notes} onChange={(e) => setNotes(e.target.value)} className={`${fieldInput} min-h-[84px] resize-y`} />
       </div>
 
-      <div className="col-span-full rounded-card border border-dashed border-sand-line bg-forest-deep px-[18px] py-4" aria-live="polite">
-        <div className="mb-2 text-label font-semibold tracking-[0.12em] text-sand-soft uppercase">Your message</div>
-        <pre className="m-0 font-sans text-[0.95rem] leading-normal wrap-anywhere whitespace-pre-wrap text-sand">{message}</pre>
+      <div className="col-span-full rounded-card border border-dashed border-line bg-paper px-[18px] py-4" aria-live="polite">
+        <div className="mb-2 text-label font-semibold tracking-[0.12em] text-ink-soft uppercase">Your message</div>
+        <pre className="m-0 font-sans text-[0.95rem] leading-normal wrap-anywhere whitespace-pre-wrap text-ink">{message}</pre>
       </div>
 
       <div className="col-span-full flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -168,12 +168,12 @@ export function TripPlanner() {
           href={whatsappLink(message)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2.5 rounded-full bg-gold px-[22px] pt-[15px] pb-[13px] leading-none font-semibold tracking-[0.02em] text-gold-ink no-underline transition-transform hover:-translate-y-px"
+          className="inline-flex items-center gap-2.5 rounded-card border-[1.5px] border-transparent bg-gold px-[22px] pt-[15px] pb-[13px] leading-none font-semibold tracking-[0.02em] text-gold-ink no-underline transition-all duration-200 hover:-translate-y-px hover:border-ink hover:bg-transparent hover:text-ink active:border-ink active:bg-transparent active:text-ink"
         >
           <WhatsAppIcon />
           Continue on WhatsApp
         </a>
-        <small className="text-[0.88rem] text-sand-soft">
+        <small className="text-[0.88rem] text-ink-soft">
           Opens WhatsApp with this message ready. Nothing is sent until you press send there.
         </small>
       </div>

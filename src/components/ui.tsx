@@ -97,11 +97,13 @@ type ButtonProps = {
 };
 
 const buttonBase =
-  "inline-flex items-center gap-2.5 rounded-full border-[1.5px] px-[22px] pt-[15px] pb-[13px] text-base leading-none font-semibold tracking-[0.02em] no-underline transition-transform duration-200 hover:-translate-y-px";
+  "inline-flex items-center gap-2.5 rounded-card border-[1.5px] px-[22px] pt-[15px] pb-[13px] text-base leading-none font-semibold tracking-[0.02em] no-underline transition-all duration-200 hover:-translate-y-px";
 
 export function Button({ href, variant = "gold", external, className, children }: ButtonProps) {
   const look =
-    variant === "gold" ? "border-transparent bg-gold text-gold-ink" : "border-current bg-transparent text-inherit";
+    variant === "gold"
+      ? "border-transparent bg-gold text-gold-ink hover:border-current hover:bg-transparent hover:text-inherit active:border-current active:bg-transparent active:text-inherit"
+      : "border-transparent bg-white text-gold-ink hover:border-current hover:bg-transparent hover:text-inherit active:border-current active:bg-transparent active:text-inherit";
   const cls = cx(buttonBase, look, className);
   if (external) {
     return (

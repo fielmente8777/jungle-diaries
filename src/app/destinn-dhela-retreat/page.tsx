@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { LuCalendarDays, LuExternalLink } from "react-icons/lu";
 import { NextPage, PageHero } from "@/components/blocks";
+import { Reviews } from "@/components/reviews";
+import { DESTINN_RATING, DESTINN_REVIEWS } from "@/lib/reviews";
 import {
   Button,
   Container,
@@ -104,14 +107,18 @@ export default function DestinnPage() {
         image="/destinn/banner2.webp"
         imageAlt="Destinn's rooftop terrace and infinity pool with forest views at sunset"
         logo={{
-          src: "/destinn/Logo1.jpeg",
-          alt: "Destinn by Jungle Diaries",
-          height: 56,
-          width: 93,
+          src: "/destinn/destinn-dhela-logo.png",
+          alt: "Destinn Dhela Retreat by The Jungle Diaries",
+          height: 72,
+          width: 273,
         }}
       >
-        <Button href="/plan-a-trip#destinn">Enquire about Destinn</Button>
+        <Button href="/plan-a-trip#destinn">
+          <LuCalendarDays className="size-[18px] flex-none" aria-hidden="true" />
+          Enquire about Destinn
+        </Button>
         <Button href={LINKS.destinnSite} variant="ghost" external>
+          <LuExternalLink className="size-[18px] flex-none" aria-hidden="true" />
           destindhellaretreat.com ↗
         </Button>
       </PageHero>
@@ -252,7 +259,7 @@ export default function DestinnPage() {
         </Container>
       </Section>
 
-      <Section tone="paper-2" aria-label="Retreat details">
+      <Section tone="forest" aria-label="Retreat details">
         <Container className="grid gap-[clamp(24px,4vw,56px)] md:grid-cols-3">
           <div>
             <Label>At the retreat</Label>
@@ -272,15 +279,15 @@ export default function DestinnPage() {
               <tbody>
                 {DISTANCES.map((d) => (
                   <tr key={d.place}>
-                    <td className="border-b border-line py-2.5 align-top">
+                    <td className="border-b border-(--rule) py-2.5 align-top">
                       {d.place}
                       {d.note && (
-                        <small className="block text-[0.82rem] text-ink-soft">
+                        <small className="block text-[0.82rem] text-(--soft)">
                           {d.note}
                         </small>
                       )}
                     </td>
-                    <td className="border-b border-line py-2.5 pl-4 text-right align-top font-display text-[1.3rem] leading-[1.1] whitespace-nowrap">
+                    <td className="border-b border-(--rule) py-2.5 pl-4 text-right align-top font-display text-[1.3rem] leading-[1.1] whitespace-nowrap">
                       {d.km}
                     </td>
                   </tr>
@@ -317,6 +324,14 @@ export default function DestinnPage() {
       </Section>
 
       <Gallery data={GalleryProps} />
+
+      <Reviews
+        tone="forest"
+        reviews={DESTINN_REVIEWS}
+        title="Stories from the stay"
+        intro="What guests say after staying at Destinn Dhela Retreat."
+        rating={DESTINN_RATING}
+      />
 
       <NextPage
         href="/safaris"

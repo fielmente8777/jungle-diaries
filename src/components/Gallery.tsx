@@ -28,7 +28,7 @@ export const Gallery: React.FC<Props> = ({ data }) => {
     images.length > 0 && images.length < 8 ? [...images, ...images] : images;
 
   return (
-    <Section sectionClassName="overflow-hidden" defaultPadding={false}>
+    <Section sectionClassName="overflow-hidden bg-paper" defaultPadding={false}>
       <div className="relative w-full h-[280px] min-[400px]:h-[320px] sm:h-[350px] lg:h-[400px] xl:h-[420px] overflow-hidden group">
         <Swiper
           modules={[Navigation, Autoplay, Keyboard]}

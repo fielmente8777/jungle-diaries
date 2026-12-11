@@ -24,11 +24,11 @@ export default function PlanATripPage() {
         intro="Fill in what you know. We'll reply on WhatsApp with options, rates and safari availability for your dates."
       />
 
-      <Section tone="forest" aria-label="Trip planner and contact details">
+      <Section tone="paper" aria-label="Trip planner and contact details">
         <Container className="grid items-start gap-[clamp(32px,5vw,80px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <TripPlanner />
 
-          <aside aria-label="Contact details" className="grid gap-[26px] rounded-card border border-sand-line bg-forest-deep p-[clamp(22px,3vw,32px)]">
+          <aside aria-label="Contact details" className="tone-forest grid gap-[26px] rounded-card border border-sand-line bg-forest-deep p-[clamp(22px,3vw,32px)]">
             <h2 className="text-[1.6rem]">Reservations</h2>
             <div>
               <h3 className={blockTitle}>Call or WhatsApp</h3>

@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import { LuBedDouble } from "react-icons/lu";
 import amaltasLogo from "@/images/amaltas-logo.png";
 import { FactGrid } from "./blocks";
 import { Button, Container, Eyebrow, Lead, Section, TextLink } from "./ui";
@@ -32,7 +33,7 @@ const STAYS: Stay[] = [
     logo: amaltasLogo,
     logoAlt: "Amaltas by Jungle Diaries logo",
     facts: [
-      { big: "6", small: "rooms in five categories" },
+      { big: "5", small: "forest-named rooms" },
       { big: "12", small: "seats in the dining room" },
       { big: "Pool", small: "and a terrace with forest views" },
       { big: "Bonfire", small: "on winter evenings" },
@@ -47,10 +48,10 @@ const STAYS: Stay[] = [
     blurb: "Spacious rooms, a rooftop infinity pool, two places to eat and a night sky you can study through a telescope.",
     image: "/destinn/view.webp",
     imageAlt: "Aerial view of Destinn Dhela Retreat's rooftop pool and forest setting",
-    logo: "/destinn/Logo1.jpeg",
-    logoAlt: "Destinn by Jungle Diaries logo",
-    logoWidth: 90,
-    logoHeight: 54,
+    logo: "/destinn/destinn-dhela-logo.png",
+    logoAlt: "Destinn Dhela Retreat by The Jungle Diaries logo",
+    logoWidth: 266,
+    logoHeight: 70,
     facts: [
       { big: "14", small: "rooms, some 450 sq. ft." },
       { big: "≈ 8 km", small: "to the Dhela Safari Entrance Gate" },
@@ -92,17 +93,17 @@ export function StaysOverview() {
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <span className="absolute bottom-[18px] left-[18px] rounded-card bg-chip p-2 shadow-[0_6px_18px_rgba(0,0,0,.25)]">
+                <span className="absolute bottom-[18px] left-[18px] overflow-hidden rounded-card shadow-[0_6px_18px_rgba(0,0,0,.25)]">
                   {typeof stay.logo === "string" ? (
                     <Image
                       src={stay.logo}
                       alt={stay.logoAlt}
-                      width={stay.logoWidth ?? 90}
-                      height={stay.logoHeight ?? 54}
-                      style={{ height: 54, width: "auto" }}
+                      width={stay.logoWidth ?? 266}
+                      height={stay.logoHeight ?? 70}
+                      style={{ height: 70, width: "auto" }}
                     />
                   ) : (
-                    <Image src={stay.logo} alt={stay.logoAlt} style={{ height: 54, width: "auto" }} />
+                    <Image src={stay.logo} alt={stay.logoAlt} style={{ height: 70, width: "auto" }} />
                   )}
                 </span>
               </figure>
@@ -116,7 +117,10 @@ export function StaysOverview() {
                 <p className="text-ink-soft">{stay.blurb}</p>
                 <FactGrid facts={stay.facts} />
                 <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-1.5">
-                  <Button href={stay.href}>{stay.cta}</Button>
+                  <Button href={stay.href}>
+                    <LuBedDouble className="size-[18px] flex-none" aria-hidden="true" />
+                    {stay.cta}
+                  </Button>
                   <TextLink href={stay.enquire}>Enquire</TextLink>
                 </div>
               </div>

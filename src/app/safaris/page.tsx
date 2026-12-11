@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LuBinoculars } from "react-icons/lu";
 import { NextPage, PageHero } from "@/components/blocks";
 import { Button, Container, Eyebrow, H2, Lead, Note, Section, TextLink } from "@/components/ui";
 import { ZonesTable } from "@/components/zones-table";
@@ -41,7 +42,7 @@ export default function SafarisPage() {
               mid-November.
             </Lead>
             <Lead className="mt-3.5">The rooms at Amaltas Villa take their names from these forests.</Lead>
-            <div className="mt-[30px] rounded-card bg-paper-2 px-6 py-[22px]">
+            <div className="mt-[30px] rounded-card border border-line bg-paper px-6 py-[22px]">
               <b className="mb-1.5 block font-display text-[1.35rem] font-normal">Plan it with a naturalist</b>
               <p className="text-small text-ink-soft">
                 Kiran Sagar, our Cluster GM and Head of Operations, is a naturalist and ornithologist with deep knowledge
@@ -93,7 +94,10 @@ export default function SafarisPage() {
               arrangements.
             </Lead>
             <div className="mt-8">
-              <Button href="/plan-a-trip#safari">Plan a safari</Button>
+              <Button href="/plan-a-trip#safari">
+                <LuBinoculars className="size-[18px] flex-none" aria-hidden="true" />
+                Plan a safari
+              </Button>
             </div>
           </div>
         </Container>

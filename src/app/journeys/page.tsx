@@ -44,7 +44,7 @@ export default function JourneysPage() {
         wordmark="Kumaon"
       />
 
-      <Section tone="forest" aria-labelledby="what-title">
+      <Section tone="paper" aria-labelledby="what-title">
         <Container className="grid items-start gap-[clamp(32px,5vw,72px)] lg:grid-cols-2">
           <div>
             <Eyebrow>What we plan</Eyebrow>
@@ -59,7 +59,7 @@ export default function JourneysPage() {
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="relative pl-4 text-small leading-[1.45] text-sand-soft before:absolute before:top-[0.62em] before:left-0 before:h-[1.5px] before:w-[7px] before:bg-marigold before:content-['']"
+                        className="relative pl-4 text-small leading-[1.45] text-(--soft) before:absolute before:top-[0.62em] before:left-0 before:h-[1.5px] before:w-[7px] before:bg-(--dot) before:content-['']"
                       >
                         {item}
                       </li>
@@ -72,9 +72,9 @@ export default function JourneysPage() {
           <div>
             <JourneysMap />
             <ul aria-label="Key destinations" className="mt-4 flex flex-wrap gap-2">
-              <li className="rounded-full bg-marigold px-3 pt-1.5 pb-[5px] text-[0.9rem] leading-none font-semibold text-gold-ink">Jim Corbett</li>
+              <li className="rounded-card bg-marigold px-3 pt-1.5 pb-[5px] text-[0.9rem] leading-none font-semibold text-gold-ink">Jim Corbett</li>
               {[...DESTINATIONS, "and other Himalayan destinations"].map((d) => (
-                <li key={d} className="rounded-full border border-sand-line px-3 pt-1.5 pb-[5px] text-[0.9rem] leading-none">
+                <li key={d} className="rounded-card border border-(--rule) px-3 pt-1.5 pb-[5px] text-[0.9rem] leading-none">
                   {d}
                 </li>
               ))}
@@ -83,24 +83,24 @@ export default function JourneysPage() {
         </Container>
       </Section>
 
-      <Section aria-labelledby="aud-title">
+      <Section tone="forest" aria-labelledby="aud-title">
         <Container>
           <Eyebrow>Who we plan for</Eyebrow>
           <H2 id="aud-title" className="mb-[clamp(32px,4vw,48px)]">
             Every trip starts with who&apos;s coming
           </H2>
-          <ul className="grid border-t-[1.5px] border-ink sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid border-t-[1.5px] border-sand sm:grid-cols-2 lg:grid-cols-4">
             {AUDIENCE.map((a, i) => (
               <li
                 key={a.title}
                 className={cx(
-                  "min-w-0 border-b border-line pt-5 pr-5 pb-[22px]",
+                  "min-w-0 border-b border-(--rule) pt-5 pr-5 pb-[22px]",
                   i % 2 === 1 && "sm:border-l sm:pl-5",
                   i % 4 === 2 && "lg:border-l lg:pl-5",
                 )}
               >
                 <h3 className="text-[1.4rem] leading-[1.15]">{a.title}</h3>
-                <p className="mt-1.5 text-small text-ink-soft">{a.text}</p>
+                <p className="mt-1.5 text-small text-(--soft)">{a.text}</p>
               </li>
             ))}
           </ul>
@@ -108,6 +108,7 @@ export default function JourneysPage() {
       </Section>
 
       <CtaBand
+        tone="paper"
         title="Where should the journey go?"
         text="Tell us the places on your list and how long you have. We'll suggest a route, stays and transport."
         href="/plan-a-trip#tour"

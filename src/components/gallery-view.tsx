@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { LuBedDouble, LuCompass } from "react-icons/lu";
 import { GALLERY_ITEMS, type GalleryCategory, type GalleryItem } from "@/lib/gallery-data";
 import { cx } from "./ui";
 
@@ -98,10 +99,10 @@ export function GalleryView() {
                 setSelectedIdx(null);
               }}
               className={cx(
-                "inline-flex cursor-pointer items-center rounded-full px-5 py-2.5 text-[0.92rem] font-medium tracking-[0.02em] transition-all duration-200",
+                "inline-flex cursor-pointer items-center rounded-card px-5 py-2.5 text-[0.92rem] font-medium tracking-[0.02em] transition-all duration-200",
                 isActive
                   ? "bg-gold text-gold-ink font-semibold shadow-xs"
-                  : "border border-line bg-paper/60 text-ink hover:border-gold/60 hover:bg-paper-2 hover:text-ink",
+                  : "border border-line bg-paper text-ink hover:border-gold/60 hover:text-ink",
               )}
             >
               {tab.label}
@@ -116,7 +117,7 @@ export function GalleryView() {
           <div
             key={item.id}
             onClick={() => setSelectedIdx(index)}
-            className="group relative cursor-pointer overflow-hidden rounded-lg border border-line/40 bg-forest-deep/10 shadow-xs"
+            className="group relative cursor-pointer overflow-hidden rounded-card border border-line/40 bg-paper shadow-xs"
           >
             {/* Image Container */}
             <div className="relative aspect-[4/3] w-full overflow-hidden">
@@ -131,7 +132,7 @@ export function GalleryView() {
 
               {/* Property name badge at top */}
               <div className="pointer-events-none absolute top-3 left-3 z-10">
-                <span className="inline-flex items-center rounded-full bg-forest-deep/85 px-3 py-1 text-[0.74rem] font-semibold tracking-wider text-sand uppercase shadow-xs backdrop-blur-xs">
+                <span className="inline-flex items-center rounded-card bg-forest-deep/85 px-3 py-1 text-[0.74rem] font-semibold tracking-wider text-sand uppercase shadow-xs backdrop-blur-xs">
                   {item.property}
                 </span>
               </div>
@@ -151,7 +152,7 @@ export function GalleryView() {
         >
           {/* Top Bar: Counter & Close button */}
           <div className="z-20 flex w-full max-w-[1240px] mx-auto items-center justify-between pt-1 pb-2">
-            <span className="rounded-md bg-white/10 px-3 py-1 font-mono text-xs sm:text-sm font-medium tracking-wider text-white/90 backdrop-blur-xs">
+            <span className="rounded-card bg-white/10 px-3 py-1 font-mono text-xs sm:text-sm font-medium tracking-wider text-white/90 backdrop-blur-xs">
               {selectedIdx + 1} / {filteredItems.length}
             </span>
 
@@ -210,7 +211,7 @@ export function GalleryView() {
                 fill
                 priority
                 sizes="(min-width: 1200px) 1100px, 95vw"
-                className="object-contain rounded-lg shadow-2xl"
+                className="object-contain rounded-card shadow-2xl"
               />
             </div>
           </div>
@@ -233,7 +234,7 @@ export function GalleryView() {
                     onClick={() => setSelectedIdx(idx)}
                     aria-label={`View photo ${idx + 1}`}
                     className={cx(
-                      "relative flex-none h-8 w-11 sm:h-9 sm:w-13 overflow-hidden rounded cursor-pointer transition-all duration-200",
+                      "relative flex-none h-8 w-11 sm:h-9 sm:w-13 overflow-hidden rounded-card cursor-pointer transition-all duration-200",
                       isActive
                         ? "ring-2 ring-white scale-105 opacity-100 z-10"
                         : "opacity-40 hover:opacity-85 ring-1 ring-white/15",
@@ -268,20 +269,23 @@ export function GalleryView() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
           <Link
             href="/plan-a-trip"
-            className="inline-flex rounded-full bg-gold px-7 py-3 text-[0.95rem] font-semibold text-gold-ink transition-transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-card border-[1.5px] border-transparent bg-gold px-7 py-3 text-[0.95rem] font-semibold text-gold-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand"
           >
+            <LuCompass className="size-[18px] flex-none" aria-hidden="true" />
             Plan a trip
           </Link>
           <Link
             href="/amaltas-villa"
-            className="inline-flex rounded-full border border-sand-line px-6 py-2.5 text-[0.92rem] font-medium text-sand transition-colors hover:bg-forest hover:text-sand"
+            className="inline-flex items-center gap-2 rounded-card border-[1.5px] border-transparent bg-white px-6 py-2.5 text-[0.92rem] font-semibold text-gold-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand"
           >
+            <LuBedDouble className="size-4 flex-none" aria-hidden="true" />
             Explore Amaltas Villa
           </Link>
           <Link
             href="/destinn-dhela-retreat"
-            className="inline-flex rounded-full border border-sand-line px-6 py-2.5 text-[0.92rem] font-medium text-sand transition-colors hover:bg-forest hover:text-sand"
+            className="inline-flex items-center gap-2 rounded-card border-[1.5px] border-transparent bg-white px-6 py-2.5 text-[0.92rem] font-semibold text-gold-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand"
           >
+            <LuBedDouble className="size-4 flex-none" aria-hidden="true" />
             Explore Destinn Dhela
           </Link>
         </div>

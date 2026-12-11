@@ -8,16 +8,16 @@
   or `text-ink` follow the visitor's system theme automatically.
 */
 @theme {
-  --color-paper: #ebdec5;
-  --color-paper-2: #e2d2b3;
+  --color-paper: #eadcc0;
+  --color-paper-2: #eadcc0;
   --color-ink: #1c2b20;
   --color-ink-soft: #4b5a4b;
   --color-line: rgb(28 43 32 / 0.2);
-  --color-forest: #2e4f33;
-  --color-forest-deep: #1f3824;
-  --color-sand: #efdfc1;
-  --color-sand-soft: #c4b394;
-  --color-sand-line: rgb(239 223 193 / 0.22);
+  --color-forest: #131c15;
+  --color-forest-deep: #131c15;
+  --color-sand: #eadcc0;
+  --color-sand-soft: #b9aa8d;
+  --color-sand-line: rgb(234 220 192 / 0.22);
   --color-gold: #d6a41c;
   --color-gold-ink: #1b2e1f;
   --color-note: #2e4f33;
@@ -47,7 +47,7 @@
   --text-hero: clamp(2.7rem, 1.4rem + 5.6vw, 6rem);
   --text-hero--line-height: 1.04;
 
-  --radius-card: 4px;
+  --radius-card: 16px;
 
   --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 
@@ -67,27 +67,6 @@
   --font-display: var(--font-rozha), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-mukta), "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-hand: var(--font-kalam), "Segoe Print", "Bradley Hand", cursive;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-paper: #131c15;
-    --color-paper-2: #1a261d;
-    --color-ink: #eadcc0;
-    --color-ink-soft: #b5a88f;
-    --color-line: rgb(234 220 192 / 0.16);
-    --color-forest: #1d3322;
-    --color-forest-deep: #15261a;
-    --color-sand: #eadcc0;
-    --color-sand-soft: #b9aa8d;
-    --color-sand-line: rgb(234 220 192 / 0.18);
-    --color-gold: #e2b531;
-    --color-gold-ink: #15261a;
-    --color-note: #e2b531;
-    --color-marigold: #e8bd3a;
-    --color-chip: #f3ead8;
-    color-scheme: dark;
-  }
 }
 
 @layer base {

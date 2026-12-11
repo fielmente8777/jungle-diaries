@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { LuCompass } from "react-icons/lu";
 import { GENERAL_ENQUIRY, whatsappLink } from "@/lib/site";
 import { Button, Container, cx, Lead, Note, Section, WhatsAppIcon } from "./ui";
 
@@ -52,7 +53,7 @@ export function PageHero({ crumb, eyebrow, title, intro, image, imageAlt = "", l
           <span aria-current="page">{crumb}</span>
         </nav>
         {logo && (
-          <span className="mb-[22px] inline-block rounded-card bg-chip px-2.5 py-2">
+          <span className="mb-[22px] inline-block overflow-hidden rounded-card">
             {typeof logo.src === "string" ? (
               <Image
                 src={logo.src}
@@ -115,14 +116,16 @@ export function CtaBand({
   text,
   href,
   button,
+  tone = "forest",
 }: {
   title: string;
   text: string;
   href: string;
   button: string;
+  tone?: "paper" | "paper-2" | "forest" | "deep";
 }) {
   return (
-    <Section tone="forest" tight aria-labelledby="cta-title">
+    <Section tone={tone} tight aria-labelledby="cta-title">
       <Container className="grid items-end gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>
           <h2 id="cta-title" className="max-w-[15ch] text-h2">
@@ -131,7 +134,10 @@ export function CtaBand({
           <Lead className="mt-4">{text}</Lead>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button href={href}>{button}</Button>
+          <Button href={href}>
+            <LuCompass className="size-[18px] flex-none" aria-hidden="true" />
+            {button}
+          </Button>
           <Button href={whatsappLink(GENERAL_ENQUIRY)} variant="ghost" external>
             <WhatsAppIcon />
             WhatsApp us

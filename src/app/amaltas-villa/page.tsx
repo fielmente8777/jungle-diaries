@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { LuCalendarDays, LuExternalLink } from "react-icons/lu";
+import { AmaltasRooms, type AmaltasRoom } from "@/components/amaltas-rooms";
 import { NextPage, PageHero } from "@/components/blocks";
 import { Reviews } from "@/components/reviews";
 import {
@@ -24,53 +26,69 @@ import { GalleryProps } from "./pagedata";
 export const metadata: Metadata = {
   title: "Amaltas Villa — Boutique Villa on Dhela Road, Jim Corbett",
   description:
-    "Amaltas Villa by Jungle Diaries is a six-room boutique villa at Himmatpur Dotiyal, Dhela Road, Ramnagar. Pool, forest-view terrace, a dining room for twelve and winter bonfires.",
+    "Amaltas Villa by Jungle Diaries is a five-room boutique villa at Himmatpur Dotiyal, Dhela Road, Ramnagar. Pool, forest-view terrace, a dining room for twelve and winter bonfires.",
   alternates: { canonical: "/amaltas-villa" },
 };
 
-type Room = { name: string; size: string; image: string; tags: string[] };
-
-const ROOMS: Room[] = [
+const ROOMS: AmaltasRoom[] = [
   {
+    eyebrow: "ROOM 01 · PRIVATE BALCONY",
     name: "Bijrani Room",
-    size: "300 sq. ft.",
-    image: "/amaltas/b-room1.jpg",
-    tags: ["Double bed", "Private balcony", "1 extra bed"],
+    description:
+      "A quiet room that opens onto its own balcony, morning tea with birdsong, evenings with the forest going dark.",
+    tags: ["King bed", "Private balcony", "Forest side"],
+    images: [
+      "/amaltas/b-room1.jpg",
+      "/amaltas/b-room2.jpg",
+      "/amaltas/b-room3.jpg",
+      "/amaltas/b-room4.jpg",
+      "/amaltas/Bijrani Room.png",
+    ],
   },
   {
+    eyebrow: "ROOM 02 · JUNGLE-FACING WINDOW",
     name: "Durgadevi Room",
-    size: "300 sq. ft.",
-    image: "/amaltas/du-room1.jpg",
-    tags: ["Double bed", "Jungle-facing window", "1 extra bed"],
+    description:
+      "Named for the zone beyond the river. One wide window frames the jungle, no screen competes with it.",
+    tags: ["King bed", "Jungle-facing window", "Reading corner"],
+    images: [
+      "/amaltas/du-room1.jpg",
+      "/amaltas/du-room2.jpg",
+      "/amaltas/du-room3.jpg",
+      "/amaltas/durgadevi-room.png",
+    ],
   },
   {
-    name: "Jhirna Room",
-    size: "250 sq. ft.",
-    image: "/amaltas/j-room1.jpeg",
-    tags: ["Double bed", "Couples & solo travellers"],
+    eyebrow: "ROOM 03 · FOREST DECK",
+    name: "Dhikala Room",
+    description:
+      "Expansive suite with panoramic views of the sal forest. Designed for peaceful retreats and slow mornings.",
+    tags: ["King bed", "Forest deck", "Panoramic view"],
+    images: [
+      "/amaltas/d-room1.jpg",
+      "/amaltas/d-room2.jpg",
+      "/amaltas/d-room3.jpg",
+      "/amaltas/d-room4.jpg",
+      "/amaltas/d-romm5.jpg",
+    ],
   },
   {
+    eyebrow: "ROOM 04 · CANOPY VIEW",
     name: "Sitabani Room",
-    size: "200 sq. ft.",
-    image: "/amaltas/s-room1.jpeg",
-    tags: ["Double bed", "2 guests", "For couples"],
+    description:
+      "Framed by ancient forest canopy, a peaceful sanctuary with natural light and serene atmosphere.",
+    tags: ["King bed", "Canopy view", "Lounge seating"],
+    images: ["/amaltas/s-room1.jpeg", "/amaltas/s-room2.jpeg"],
+  },
+  {
+    eyebrow: "ROOM 05 · GARDEN PATIO",
+    name: "Jhirna Room",
+    description:
+      "Ground-level suite opening directly onto lush private garden space, ideal for quiet reading and tea.",
+    tags: ["King bed", "Garden patio", "Private entrance"],
+    images: ["/amaltas/j-room1.jpeg", "/amaltas/j-room2.jpeg"],
   },
 ];
-
-function Tags({ tags }: { tags: string[] }) {
-  return (
-    <ul className="flex flex-wrap gap-1.5">
-      {tags.map((t) => (
-        <li
-          key={t}
-          className="rounded-full border border-line px-[9px] pt-1.5 pb-[5px] text-[0.85rem] leading-none text-ink-soft"
-        >
-          {t}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 const FOR_WHOM = [
   "Couples",
@@ -93,7 +111,7 @@ export default function AmaltasPage() {
           sameAs: [LINKS.amaltasSite, LINKS.amaltasInstagram],
           telephone: PHONES[0],
           email: AMALTAS_EMAIL,
-          numberOfRooms: 6,
+          numberOfRooms: 5,
           address: {
             "@type": "PostalAddress",
             streetAddress: "Himmatpur Dotiyal, Dhela Road",
@@ -123,17 +141,21 @@ export default function AmaltasPage() {
         crumb="Amaltas Villa"
         eyebrow="Boutique villa · Himmatpur Dotiyal, Dhela Road"
         title="An intimate forest escape in Corbett"
-        intro="Six rooms, a pool, a forest-view terrace and a dining room for twelve. A slower, more personal way to experience Jim Corbett."
+        intro="Five rooms, a pool, a forest-view terrace and a dining room for twelve. A slower, more personal way to experience Jim Corbett."
         image="/amaltas/dining-image.jpg"
         imageAlt="Amaltas Villa's pool terrace and lit verandas at dusk"
         logo={{
           src: amaltasLogo,
           alt: "Amaltas by Jungle Diaries",
-          height: 56,
+          height: 72,
         }}
       >
-        <Button href="/plan-a-trip#amaltas">Enquire about Amaltas</Button>
+        <Button href="/plan-a-trip#amaltas">
+          <LuCalendarDays className="size-[18px] flex-none" aria-hidden="true" />
+          Enquire about Amaltas
+        </Button>
         <Button href={LINKS.amaltasSite} variant="ghost" external>
+          <LuExternalLink className="size-[18px] flex-none" aria-hidden="true" />
           amaltasvilla.com ↗
         </Button>
       </PageHero>
@@ -171,84 +193,22 @@ export default function AmaltasPage() {
         </Container>
       </Section>
 
-      <Section tone="paper-2" id="rooms" aria-labelledby="rooms-title">
+      <Section tone="forest" id="rooms" aria-labelledby="rooms-title">
         <Container>
           <div className="mb-[30px] flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
             <div>
               <Eyebrow>Rooms</Eyebrow>
               <H2 id="rooms-title" className="max-w-[14ch]">
-                Six rooms, named for the forests of Corbett
+                Five rooms, named for the forests of Corbett
               </H2>
             </div>
-            <p className="max-w-[46ch] text-ink-soft">
+            <p className="max-w-[46ch] text-(--soft)">
               Five room types and a small inventory on purpose, so there are
               fewer guests, more attention and quieter rooms.
             </p>
           </div>
 
-          <div className="grid gap-[clamp(14px,2vw,22px)] sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr]">
-            <article className="flex min-w-0 flex-col overflow-hidden rounded-card bg-paper sm:col-span-2 lg:col-span-1 lg:row-span-2">
-              <div className="grid gap-[3px] sm:grid-cols-[1.4fr_1fr] lg:grid-cols-1">
-                <Image
-                  src="/amaltas/d-room1.jpg"
-                  alt="The Dhikala Family Suite bedroom"
-                  width={3000}
-                  height={2000}
-                  sizes="(min-width: 1024px) 38vw, (min-width: 640px) 58vw, 100vw"
-                  className="aspect-[4/3] h-full w-full object-cover"
-                />
-                <Image
-                  src="/amaltas/d-romm5.jpg"
-                  alt="The jacuzzi in the Dhikala Family Suite"
-                  width={3000}
-                  height={2000}
-                  sizes="(min-width: 1024px) 38vw, (min-width: 640px) 42vw, 100vw"
-                  className="aspect-[4/3] h-full w-full object-cover lg:aspect-[2/1]"
-                />
-              </div>
-              <div className="flex flex-1 flex-col gap-1.5 px-[18px] pt-4 pb-[18px]">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-[1.75rem] leading-[1.15]">
-                    Dhikala Family Suite
-                  </h3>
-                  <span className="text-small font-semibold whitespace-nowrap text-ink-soft tabular-nums">
-                    800 sq. ft.
-                  </span>
-                </div>
-                <p className="text-small text-ink-soft">
-                  The largest space at Amaltas, made for families and small
-                  groups travelling together.
-                </p>
-                <Tags tags={["Up to 6 guests", "2 washrooms", "Jacuzzi"]} />
-              </div>
-            </article>
-            {ROOMS.map((room) => (
-              <article
-                key={room.name}
-                className="flex min-w-0 flex-col overflow-hidden rounded-card bg-paper"
-              >
-                <Image
-                  src={room.image}
-                  alt={`The ${room.name}`}
-                  width={1200}
-                  height={800}
-                  sizes="(min-width: 1024px) 28vw, (min-width: 640px) 50vw, 100vw"
-                  className="aspect-[3/2] w-full object-cover"
-                />
-                <div className="flex flex-1 flex-col gap-1.5 px-[18px] pt-4 pb-[18px]">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="text-[1.4rem] leading-[1.15]">
-                      {room.name}
-                    </h3>
-                    <span className="text-small font-semibold whitespace-nowrap text-ink-soft tabular-nums">
-                      {room.size}
-                    </span>
-                  </div>
-                  <Tags tags={room.tags} />
-                </div>
-              </article>
-            ))}
-          </div>
+          <AmaltasRooms rooms={ROOMS} />
         </Container>
       </Section>
 
@@ -320,14 +280,14 @@ export default function AmaltasPage() {
             {FOR_WHOM.map((w) => (
               <li
                 key={w}
-                className="rounded-full border border-sand-line px-[18px] pt-3 pb-2.5 font-display text-[clamp(1.15rem,1rem+0.6vw,1.5rem)] leading-none"
+                className="rounded-card border border-sand-line px-[18px] pt-3 pb-2.5 font-display text-[clamp(1.15rem,1rem+0.6vw,1.5rem)] leading-none"
               >
                 {w}
               </li>
             ))}
           </ul>
           <Lead className="mt-[26px]">
-            Want the whole villa? Talk to us about booking all six rooms for a
+            Want the whole villa? Talk to us about booking all five rooms for a
             family gathering or a small group.
           </Lead>
         </Container>
@@ -336,6 +296,7 @@ export default function AmaltasPage() {
       <Gallery data={GalleryProps} />
 
       <Reviews
+        tone="forest"
         reviews={AMALTAS_REVIEWS}
         title="Stories from the stay"
         intro="What guests say after a few slow days at Amaltas."

@@ -18,7 +18,7 @@ export type NavItem = { href: string; label: string; hint: string };
 
 export const NAV: NavItem[] = [
   { href: "/", label: "Home", hint: "Jungle Diaries in Corbett" },
-  { href: "/amaltas-villa", label: "Amaltas Villa", hint: "Boutique villa · 6 rooms" },
+  { href: "/amaltas-villa", label: "Amaltas Villa", hint: "Boutique villa · 5 rooms" },
   { href: "/destinn-dhela-retreat", label: "Destinn Dhela", hint: "Nature retreat · 14 rooms" },
   { href: "/gallery", label: "Gallery", hint: "A visual journey of our stays" },
   { href: "/safaris", label: "Safaris", hint: "Zones, seasons, naturalists" },

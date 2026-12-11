@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { LuCompass } from "react-icons/lu";
 import logo from "@/images/jd-logo.png";
 import { NAV } from "@/lib/site";
 import { cx } from "./ui";
@@ -56,8 +57,9 @@ export function SiteHeader() {
           <Link
             href="/plan-a-trip"
             aria-current={isActive(pathname, "/plan-a-trip") ? "page" : undefined}
-            className="hidden rounded-full bg-gold px-[18px] pt-[11px] pb-[9px] text-[0.92rem] leading-none font-semibold text-gold-ink no-underline transition-transform hover:-translate-y-px min-[421px]:inline-flex"
+            className="hidden items-center gap-2.5 rounded-card border-[1.5px] border-transparent bg-gold px-[22px] pt-[15px] pb-[13px] text-base leading-none font-semibold tracking-[0.02em] text-gold-ink no-underline transition-all duration-200 hover:-translate-y-px hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand min-[421px]:inline-flex"
           >
+            <LuCompass className="size-[18px] flex-none" aria-hidden="true" />
             Plan a trip
           </Link>
           <button
@@ -65,7 +67,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="menu-panel"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-sand-line px-3.5 pt-2.5 pb-[9px] text-[0.92rem] leading-none font-semibold text-sand lg:hidden"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-card border border-sand-line px-3.5 py-2.5 text-[0.92rem] leading-none font-semibold text-sand lg:hidden"
           >
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className="size-4">
               {open ? <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /> : <path d="M2 4.5h12M2 8h12M2 11.5h12" />}

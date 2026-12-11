@@ -47,7 +47,7 @@ export function CopyLine({ value, display, small = false }: { value: string; dis
         type="button"
         onClick={copy}
         className={cx(
-          "flex-none cursor-pointer rounded-full border px-3 pt-[7px] pb-1.5 text-[0.82rem] leading-none font-semibold tracking-[0.06em]",
+          "flex-none cursor-pointer rounded-card border px-3 pt-[7px] pb-1.5 text-[0.82rem] leading-none font-semibold tracking-[0.06em]",
           state === "copied"
             ? "border-transparent bg-marigold text-gold-ink"
             : "border-sand-line bg-transparent text-sand hover:border-marigold",

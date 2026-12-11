@@ -13,10 +13,10 @@ export default function GalleryPage() {
   return (
     <>
       {/* Gallery Header Section */}
-      <section className="tone-paper border-b border-line bg-paper px-(--gutter) pt-[clamp(44px,7vw,84px)] pb-[clamp(32px,5vw,56px)] text-center">
+      <section className="tone-deep border-b border-sand-line bg-forest-deep px-(--gutter) pt-[clamp(44px,7vw,84px)] pb-[clamp(32px,5vw,56px)] text-center">
         <Container>
           {/* Main Title & Script Subtitle (matching reference) */}
-          <h1 className="font-display text-[clamp(2.5rem,2rem+3vw,4.4rem)] font-normal tracking-[0.14em] text-ink uppercase">
+          <h1 className="font-display text-[clamp(2.5rem,2rem+3vw,4.4rem)] font-normal tracking-[0.14em] text-sand uppercase">
             GALLERY
           </h1>
 
@@ -24,15 +24,15 @@ export default function GalleryPage() {
             A Visual Journey
           </p>
 
-          <p className="mx-auto mt-4 max-w-[56ch] text-small sm:text-body text-ink-soft">
+          <p className="mx-auto mt-4 max-w-[56ch] text-small sm:text-body text-sand-soft">
             A glimpse of the comfort, beauty, and memories that await. Every photo tells the story of your perfect stay.
           </p>
 
           {/* Decorative diamond line divider */}
           <div className="mt-7 flex items-center justify-center gap-3" aria-hidden="true">
-            <div className="h-px w-20 sm:w-28 bg-line" />
+            <div className="h-px w-20 sm:w-28 bg-sand-line" />
             <div className="size-1.5 rotate-45 bg-marigold" />
-            <div className="h-px w-20 sm:w-28 bg-line" />
+            <div className="h-px w-20 sm:w-28 bg-sand-line" />
           </div>
         </Container>
       </section>
