@@ -5,6 +5,9 @@ export const WHATSAPP_NUMBER = "919258234040";
 export const PHONES = ["+91 92582 34040"] as const;
 export const AMALTAS_EMAIL = "amaltasbythejunglediaries@gmail.com";
 export const DESTINN_EMAIL = "destindhellaretreat@gmail.com";
+export const EAZOTEL_ENDPOINT = "https://nexon.eazotel.com/eazotel/addcontacts";
+export const EAZOTEL_DOMAIN = process.env.NEXT_PUBLIC_EAZOTEL_DOMAIN ?? "Jungle Diaries";
+export const EAZOTEL_HID = process.env.NEXT_PUBLIC_EAZOTEL_HID ?? "";
 
 export const LINKS = {
   amaltasSite: "https://amaltasvilla.com/",
@@ -18,13 +21,12 @@ export type NavItem = { href: string; label: string; hint: string };
 
 export const NAV: NavItem[] = [
   { href: "/", label: "Home", hint: "Jungle Diaries in Corbett" },
+  { href: "/about", label: "About Us", hint: "Our belief and our team" },
   { href: "/amaltas-villa", label: "Amaltas Villa", hint: "Boutique villa · 5 rooms" },
   { href: "/destinn-dhela-retreat", label: "Destinn Dhela", hint: "Nature retreat · 14 rooms" },
   { href: "/gallery", label: "Gallery", hint: "A visual journey of our stays" },
-  { href: "/safaris", label: "Safaris", hint: "Zones, seasons, naturalists" },
-  { href: "/journeys", label: "Journeys", hint: "Tours across Uttarakhand" },
-  { href: "/about", label: "About us", hint: "Our belief and our team" },
-  { href: "/plan-a-trip", label: "Plan a trip", hint: "Enquire on WhatsApp" },
+  { href: "/safaris", label: "Safaris & Journeys", hint: "Zones, seasons & Uttarakhand tours" },
+  { href: "/contact-us", label: "Contact Us", hint: "Get in touch on WhatsApp" },
 ];
 
 export function whatsappLink(text: string) {

@@ -14,9 +14,9 @@ export default function NotFound() {
             <LuMapPinHouse className="size-[18px] flex-none" aria-hidden="true" />
             Back to home
           </Button>
-          <Button href="/plan-a-trip" variant="ghost">
+          <Button href="/contact-us" variant="ghost">
             <LuCompass className="size-[18px] flex-none" aria-hidden="true" />
-            Plan a trip
+            Contact Us
           </Button>
         </div>
       </Container>

@@ -22,7 +22,7 @@ function RoomCard({ room }: { room: AmaltasRoom }) {
   const [active, setActive] = useState(0);
 
   return (
-    <article className="flex w-full min-w-0 flex-col overflow-hidden rounded-card bg-paper text-ink shadow-sm md:w-[calc(50%-12px)] lg:w-[calc(33.333333%-16px)]">
+    <article className="group flex w-full min-w-0 flex-col overflow-hidden rounded-card bg-paper text-ink shadow-sm md:w-[calc(50%-12px)] lg:w-[calc(33.333333%-16px)]">
       <div className="relative aspect-[3/2] w-full overflow-hidden bg-forest">
         <Swiper
           modules={[Keyboard]}
@@ -36,17 +36,20 @@ function RoomCard({ room }: { room: AmaltasRoom }) {
             setActive(instance.realIndex);
           }}
           onSlideChange={(instance) => setActive(instance.realIndex)}
-          className="h-full w-full"
+          className="h-full w-full select-none [&_img]:pointer-events-none [&_img]:select-none"
         >
           {room.images.map((src, idx) => (
-            <SwiperSlide key={`${room.name}-${idx}`} className="relative h-full w-full">
-              <Image
-                src={src}
-                alt={`${room.name} photo ${idx + 1}`}
-                fill
-                sizes="(min-width: 1024px) 380px, (min-width: 768px) 48vw, 100vw"
-                className="object-cover"
-              />
+            <SwiperSlide key={`${room.name}-${idx}`} className="relative h-full w-full overflow-hidden">
+              <div className="relative h-full w-full overflow-hidden">
+                <Image
+                  src={src}
+                  alt={`${room.name} photo ${idx + 1}`}
+                  fill
+                  draggable={false}
+                  sizes="(min-width: 1024px) 380px, (min-width: 768px) 48vw, 100vw"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                />
+              </div>
             </SwiperSlide>
           ))}
         </Swiper>
@@ -96,11 +99,11 @@ function RoomCard({ room }: { room: AmaltasRoom }) {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <span className="text-[0.74rem] font-semibold tracking-[0.14em] text-[#8F6226] uppercase">
+        <span className="text-[0.75rem] font-semibold tracking-[0.14em] text-[#8F6226] uppercase">
           {room.eyebrow}
         </span>
-        <h3 className="mt-2 font-display text-[1.55rem] leading-[1.15] text-ink">{room.name}</h3>
-        <p className="mt-2.5 text-[0.94rem] leading-[1.55] text-ink-soft">{room.description}</p>
+        <h3 className="mt-2 font-display text-h3 text-ink">{room.name}</h3>
+        <p className="mt-2.5 text-small text-ink-soft">{room.description}</p>
         <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
           {room.tags.map((tag) => (
             <li

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NextPage, PageHero } from "@/components/blocks";
+import { PageHero } from "@/components/blocks";
 import { Container, Eyebrow, H2, Note, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -71,7 +71,7 @@ export default function AboutPage() {
           <div className="grid gap-x-8 gap-y-[34px] sm:grid-cols-2">
             {PRINCIPLES.map((p) => (
               <div key={p.title} className="border-t border-line pt-[18px]">
-                <h3 className="mb-2.5 text-[1.45rem]">{p.title}</h3>
+                <h3 className="mb-2.5 text-h3">{p.title}</h3>
                 <p className="text-small text-ink-soft">{p.text}</p>
               </div>
             ))}
@@ -84,7 +84,7 @@ export default function AboutPage() {
           <Eyebrow id="char-title">How we want you to remember us</Eyebrow>
           <ul className="mt-7 flex flex-wrap gap-x-[22px] gap-y-1.5">
             {CHARACTER.map((c, i) => (
-              <li key={c} className="font-display text-[clamp(1.6rem,1.1rem+2vw,2.8rem)] leading-[1.1]">
+              <li key={c} className="font-display text-[clamp(1.25rem,1rem+1vw,1.75rem)] leading-[1.2]">
                 {c}
                 {i < CHARACTER.length - 1 && (
                   <span aria-hidden="true" className="ml-[22px] text-marigold">
@@ -106,7 +106,7 @@ export default function AboutPage() {
 
           <div className="mt-[clamp(36px,5vw,60px)] grid gap-[clamp(24px,5vw,72px)] border-y-[1.5px] border-ink py-[34px] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <div>
-              <h3 className="text-[clamp(2rem,1.4rem+2vw,2.9rem)]">Pankul Aggarwal</h3>
+              <h3 className="text-[clamp(1.5rem,1.15rem+1.2vw,2rem)]">Pankul Aggarwal</h3>
               <span className={role}>Founder &amp; Vision</span>
             </div>
             <p className="text-lead text-ink-soft">
@@ -119,7 +119,7 @@ export default function AboutPage() {
             {TEAM.map((person) => (
               <article key={person.name} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 gap-y-1.5 border-b border-line py-7">
                 <div>
-                  <h3 className="text-[1.7rem]">{person.name}</h3>
+                  <h3 className="text-h3">{person.name}</h3>
                   <span className={role}>{person.role}</span>
                 </div>
                 {person.years ? (
@@ -138,8 +138,6 @@ export default function AboutPage() {
           </div>
         </Container>
       </Section>
-
-      <NextPage href="/plan-a-trip" title="Plan a trip" sub="Send us your dates on WhatsApp" />
     </>
   );
 }

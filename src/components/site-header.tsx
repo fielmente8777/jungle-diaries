@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { LuCompass } from "react-icons/lu";
 import logo from "@/images/jd-logo.png";
 import { NAV } from "@/lib/site";
+import { openPlanTripModal } from "./plan-trip-modal";
 import { cx } from "./ui";
 
 function isActive(pathname: string, href: string) {
@@ -16,7 +17,7 @@ function isActive(pathname: string, href: string) {
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const primary = NAV.filter((n) => n.href !== "/" && n.href !== "/plan-a-trip");
+  const primary = NAV.filter((n) => n.href !== "/");
 
   useEffect(() => {
     if (!open) return;
@@ -29,15 +30,15 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-sand-line bg-forest-deep/95 px-(--gutter) text-sand backdrop-blur-md">
-      <div className="mx-auto flex h-[66px] max-w-[1200px] items-center justify-between gap-4">
-        <Link href="/" className="flex min-w-0 items-center gap-3 no-underline" onClick={() => setOpen(false)}>
-          <Image src={logo} alt="" width={42} height={42} className="size-[42px] flex-none" preload />
-          <span className="text-[0.78rem] font-bold tracking-[0.12em] whitespace-nowrap uppercase sm:text-[0.86rem] sm:tracking-[0.2em]">
+      <div className="mx-auto flex h-[80px] max-w-[1200px] items-center justify-between gap-4 sm:h-[86px]">
+        <Link href="/" className="flex min-w-0 items-center gap-3.5 no-underline" onClick={() => setOpen(false)}>
+          <Image src={logo} alt="" width={56} height={56} className="size-12 flex-none sm:size-14" preload />
+          <span className="text-[0.9rem] font-bold tracking-[0.14em] whitespace-nowrap uppercase sm:text-[1.05rem] sm:tracking-[0.2em]">
             Jungle Diaries
           </span>
         </Link>
 
-        <nav aria-label="Main" className="flex items-center gap-[clamp(14px,1.8vw,26px)]">
+        <nav aria-label="Main" className="flex items-center gap-3.5 xl:gap-6">
           {primary.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -46,22 +47,28 @@ export function SiteHeader() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cx(
-                  "hidden border-b-2 py-1.5 text-[0.95rem] font-medium no-underline transition-colors lg:inline-block",
-                  active ? "border-marigold text-sand" : "border-transparent text-sand-soft hover:text-sand",
+                  "relative hidden py-1.5 text-[0.96rem] font-medium whitespace-nowrap no-underline transition-colors lg:inline-block xl:text-[1.0625rem]",
+                  "after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:origin-left after:bg-marigold after:transition-transform after:duration-200 after:content-['']",
+                  active
+                    ? "text-sand after:scale-x-100"
+                    : "text-sand-soft after:scale-x-0 hover:text-sand hover:after:scale-x-100 active:text-sand active:after:scale-x-100",
                 )}
               >
                 {item.label}
               </Link>
             );
           })}
-          <Link
-            href="/plan-a-trip"
-            aria-current={isActive(pathname, "/plan-a-trip") ? "page" : undefined}
-            className="hidden items-center gap-2.5 rounded-card border-[1.5px] border-transparent bg-gold px-[22px] pt-[15px] pb-[13px] text-base leading-none font-semibold tracking-[0.02em] text-gold-ink no-underline transition-all duration-200 hover:-translate-y-px hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand min-[421px]:inline-flex"
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              openPlanTripModal();
+            }}
+            className="hidden cursor-pointer items-center gap-2.5 rounded-card border-[1.5px] border-transparent bg-gold px-[22px] pt-[15px] pb-[13px] text-[0.875rem] leading-none font-semibold tracking-[0.04em] whitespace-nowrap text-gold-ink uppercase no-underline transition-all duration-200 hover:-translate-y-px hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand min-[421px]:inline-flex"
           >
             <LuCompass className="size-[18px] flex-none" aria-hidden="true" />
             Plan a trip
-          </Link>
+          </button>
           <button
             type="button"
             aria-expanded={open}

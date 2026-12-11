@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LuBedDouble, LuCompass } from "react-icons/lu";
 import { GALLERY_ITEMS, type GalleryCategory, type GalleryItem } from "@/lib/gallery-data";
+import { openPlanTripModal } from "./plan-trip-modal";
 import { cx } from "./ui";
 
 const TABS: { id: GalleryCategory; label: string }[] = [
@@ -257,33 +258,34 @@ export function GalleryView() {
 
       {/* Bottom CTA block */}
       <div className="mt-20 rounded-card border border-sand-line bg-forest-deep p-8 sm:p-12 text-center text-sand">
-        <span className="font-hand text-[1.4rem] sm:text-[1.6rem] text-marigold">
+        <span className="font-hand text-[1.25rem] sm:text-[1.5rem] text-marigold">
           A stay crafted around nature & silence
         </span>
-        <h3 className="mt-2 font-display text-[clamp(1.8rem,1.4rem+1.5vw,2.6rem)] text-sand">
+        <h3 className="mt-2 font-display text-h2 text-sand">
           Plan your Corbett getaway with us
         </h3>
-        <p className="mx-auto mt-3 max-w-[54ch] text-small sm:text-body text-sand-soft">
+        <p className="mx-auto mt-3 max-w-[54ch] text-lead text-sand-soft">
           Whether you choose the intimate sanctuary of Amaltas Villa or the rooftop pool vistas of Destinn Dhela Retreat, we are here to craft your journey.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
-          <Link
-            href="/plan-a-trip"
-            className="inline-flex items-center gap-2 rounded-card border-[1.5px] border-transparent bg-gold px-7 py-3 text-[0.95rem] font-semibold text-gold-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand"
+          <button
+            type="button"
+            onClick={openPlanTripModal}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-card border-[1.5px] border-transparent bg-gold px-7 py-3 text-[0.875rem] font-semibold tracking-[0.04em] text-gold-ink uppercase transition-all duration-200 hover:-translate-y-0.5 hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand"
           >
             <LuCompass className="size-[18px] flex-none" aria-hidden="true" />
             Plan a trip
-          </Link>
+          </button>
           <Link
             href="/amaltas-villa"
-            className="inline-flex items-center gap-2 rounded-card border-[1.5px] border-transparent bg-white px-6 py-2.5 text-[0.92rem] font-semibold text-gold-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand"
+            className="inline-flex items-center gap-2 rounded-card border-[1.5px] border-transparent bg-white px-6 py-2.5 text-[0.875rem] font-semibold tracking-[0.04em] text-gold-ink uppercase transition-all duration-200 hover:-translate-y-0.5 hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand"
           >
             <LuBedDouble className="size-4 flex-none" aria-hidden="true" />
             Explore Amaltas Villa
           </Link>
           <Link
             href="/destinn-dhela-retreat"
-            className="inline-flex items-center gap-2 rounded-card border-[1.5px] border-transparent bg-white px-6 py-2.5 text-[0.92rem] font-semibold text-gold-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand"
+            className="inline-flex items-center gap-2 rounded-card border-[1.5px] border-transparent bg-white px-6 py-2.5 text-[0.875rem] font-semibold tracking-[0.04em] text-gold-ink uppercase transition-all duration-200 hover:-translate-y-0.5 hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand"
           >
             <LuBedDouble className="size-4 flex-none" aria-hidden="true" />
             Explore Destinn Dhela

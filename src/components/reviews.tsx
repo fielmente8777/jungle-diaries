@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useMemo, useState, type ReactNode } from "react";
-import { Keyboard } from "swiper/modules";
+import { Autoplay, Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
@@ -104,7 +104,7 @@ const FILTERS: Array<{ id: FilterValue; label: string }> = [
 export function Reviews({
   reviews,
   title,
-  eyebrow = "Guest reviews",
+  eyebrow = "Guests reviews",
   intro,
   rating,
   ratings,
@@ -130,34 +130,34 @@ export function Reviews({
   return (
     <Section tone={tone} id={id} aria-labelledby={titleId}>
       <Container>
-        <div className="mb-[clamp(28px,4vw,44px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+        <div className="mb-[clamp(24px,3.2vw,36px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-5 border-b border-(--rule) pb-[clamp(20px,3vw,28px)]">
           <div>
             <Eyebrow>{eyebrow}</Eyebrow>
-            <h2 id={titleId} className="max-w-[16ch] text-h2">
+            <h2 id={titleId} className="text-h2">
               {title}
             </h2>
             {intro && <p className="mt-4 max-w-[52ch] text-lead text-(--soft)">{intro}</p>}
           </div>
           {ratingList.length > 0 && (
-            <div className="flex flex-wrap items-center gap-3 rounded-card border border-marigold/30 bg-forest p-2.5">
+            <div className="flex flex-wrap items-center gap-2 rounded-card border border-marigold/30 bg-forest p-1.5">
               {ratingList.map((r) => (
                 <div
                   key={`${r.label ?? ""}-${r.source}`}
                   title={r.label ? `${r.label} on ${r.source}` : r.source}
-                  className="inline-flex items-center gap-2 rounded-card bg-white px-4 py-2 text-[0.95rem] font-semibold text-ink shadow-xs"
+                  className="inline-flex items-center gap-1.5 rounded-card bg-white px-2.5 py-1.5 text-[0.75rem] font-semibold text-ink shadow-xs"
                 >
                   {r.source === "Google" ? (
                     <>
-                      <GoogleIcon className="size-4 flex-none" />
+                      <GoogleIcon className="size-3.5 flex-none" />
                       <span>Google</span>
                     </>
                   ) : r.source === "MakeMyTrip" ? (
-                    <MakeMyTripLogo className="h-[22px] w-auto" />
+                    <MakeMyTripLogo className="h-[16px] w-auto" />
                   ) : (
                     <span>{r.source}</span>
                   )}
-                  <span className="font-bold tabular-nums">{r.score}</span>
-                  <StarIcon className="size-4 flex-none text-marigold" />
+                  <span className="font-bold tabular-nums text-[0.75rem]">{r.score}</span>
+                  <StarIcon className="size-3.5 flex-none text-marigold" />
                   <span className="sr-only">
                     {r.label ? `${r.label}: ` : ""}Rated {r.score} out of 5 on {r.source}
                   </span>
@@ -195,10 +195,11 @@ export function Reviews({
 
         <Swiper
           key={filter}
-          modules={[Keyboard]}
+          modules={[Autoplay, Keyboard]}
           loop={visibleReviews.length > 3}
-          speed={500}
+          speed={600}
           grabCursor
+          autoplay={{ delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }}
           keyboard={{ enabled: true }}
           spaceBetween={20}
           slidesPerView={1.12}
@@ -211,7 +212,7 @@ export function Reviews({
             setActiveIndex(instance.realIndex);
           }}
           onSlideChange={(instance) => setActiveIndex(instance.realIndex)}
-          className="!pt-3 !pb-4 [&_.swiper-wrapper]:items-stretch"
+          className="!pt-3 !pb-4 select-none [&_.swiper-wrapper]:items-stretch"
         >
           {visibleReviews.map((r) => {
             const key = `${r.property}-${r.name}`;
@@ -226,7 +227,7 @@ export function Reviews({
                 <figure className="m-0 flex w-full flex-col rounded-card border border-line bg-paper p-[clamp(22px,2.4vw,28px)] text-ink shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
                   <div className="flex items-center justify-between gap-2">
                     <Stars />
-                    <span className="rounded-card bg-forest px-3 py-1 text-[0.76rem] leading-none font-bold text-marigold tabular-nums">
+                    <span className="rounded-card bg-forest px-3 py-1 text-[0.75rem] leading-none font-bold text-marigold tabular-nums">
                       5 / 5
                     </span>
                   </div>
@@ -235,13 +236,13 @@ export function Reviews({
                     <QuoteMark />
                   </div>
 
-                  <blockquote className="m-0 mb-6 text-[1rem] leading-[1.6] text-ink">
+                  <blockquote className="m-0 mb-6 text-[1rem] leading-[1.625] text-ink">
                     {truncated && !isExpanded ? shortQuote : r.quote}{" "}
                     {truncated && (
                       <button
                         type="button"
                         onClick={() => setExpanded((prev) => ({ ...prev, [key]: !prev[key] }))}
-                        className="cursor-pointer border-b border-ink pb-px text-[0.78rem] font-semibold tracking-[0.06em] text-ink uppercase hover:text-note"
+                        className="cursor-pointer border-b border-ink pb-px text-[0.875rem] font-semibold tracking-[0.06em] text-ink uppercase hover:text-note"
                       >
                         {isExpanded ? "Read less" : "Read more"}
                       </button>
@@ -252,20 +253,20 @@ export function Reviews({
                     <div className="flex min-w-0 items-center gap-3">
                       <span
                         aria-hidden="true"
-                        className="flex size-10 flex-none items-center justify-center rounded-full bg-forest font-display text-[1.15rem] text-marigold"
+                        className="flex size-10 flex-none items-center justify-center rounded-full bg-forest font-display text-[1.125rem] text-marigold"
                       >
                         {initial}
                       </span>
                       <div className="min-w-0">
-                        <span className="block truncate text-[0.98rem] font-semibold leading-tight text-ink">
+                        <span className="block truncate text-[1rem] font-semibold leading-tight text-ink">
                           {r.name}
                         </span>
-                        <span className="mt-0.5 block truncate text-[0.8rem] text-ink-soft">
+                        <span className="mt-0.5 block truncate text-[0.8125rem] text-ink-soft">
                           {meta}
                         </span>
                       </div>
                     </div>
-                    <span className="inline-flex flex-none items-center gap-1.5 text-[0.82rem] leading-none font-semibold text-ink">
+                    <span className="inline-flex flex-none items-center gap-1.5 text-[0.875rem] leading-none font-semibold text-ink">
                       {r.source === "Google" ? (
                         <>
                           <GoogleIcon className="size-4 flex-none" />

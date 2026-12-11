@@ -1,0 +1,123 @@
+"use client";
+
+import Image, { type StaticImageData } from "next/image";
+import { useState } from "react";
+import { Autoplay, Keyboard } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
+import "swiper/css";
+import heroForest from "@/images/hero-forest.jpg";
+import { Container, cx, Eyebrow, H2, Lead, Section, TextLink } from "./ui";
+
+type AboutSlide = {
+  src: StaticImageData | string;
+  alt: string;
+};
+
+const ABOUT_SLIDES: AboutSlide[] = [
+  {
+    src: heroForest,
+    alt: "Misty sal forests and hills of Jim Corbett National Park",
+  },
+  {
+    src: "/amaltas/tiger-safari.jpg",
+    alt: "Wildlife safari experience inside Jim Corbett forest trails",
+  },
+  {
+    src: "/amaltas/image4.jpg",
+    alt: "Amaltas Villa stone cottage and pool surrounded by greenery",
+  },
+  {
+    src: "/destinn/banner2.webp",
+    alt: "Destinn Dhela Retreat rooftop pool overlooking the Corbett forest",
+  },
+  {
+    src: "/amaltas/dining-image.jpg",
+    alt: "Warmly lit courtyard and dining veranda at Amaltas Villa",
+  },
+];
+
+type AboutTone = "paper" | "paper-2" | "forest" | "deep";
+
+export function AboutSection({ tone = "forest" }: { tone?: AboutTone }) {
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  return (
+    <Section tone={tone} aria-labelledby="about-home-title">
+      <Container className="grid items-center gap-[clamp(28px,5vw,64px)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+        {/* Left: Auto-sliding image showcase */}
+        <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-card border border-(--rule) bg-forest shadow-[0_18px_40px_rgba(0,0,0,0.22)]">
+          <Swiper
+            modules={[Autoplay, Keyboard]}
+            loop
+            speed={650}
+            grabCursor
+            autoplay={{ delay: 3500, disableOnInteraction: false }}
+            keyboard={{ enabled: true }}
+            slidesPerView={1}
+            onSwiper={(instance) => {
+              setSwiper(instance);
+              setActiveSlide(instance.realIndex);
+            }}
+            onSlideChange={(instance) => setActiveSlide(instance.realIndex)}
+            className="h-full w-full select-none [&_img]:pointer-events-none [&_img]:select-none"
+          >
+            {ABOUT_SLIDES.map((slide, idx) => (
+              <SwiperSlide key={idx} className="relative h-full w-full overflow-hidden">
+                <div className="relative h-full w-full overflow-hidden">
+                  <Image
+                    src={slide.src}
+                    alt={slide.alt}
+                    fill
+                    draggable={false}
+                    {...(typeof slide.src !== "string" ? { placeholder: "blur" } : {})}
+                    sizes="(min-width: 1024px) 580px, 100vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+
+          <div
+            className="absolute inset-x-0 bottom-4 z-10 flex items-center justify-center gap-2.5"
+            aria-label="About Us gallery pagination"
+          >
+            {ABOUT_SLIDES.map((_, idx) => {
+              const active = idx === activeSlide;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => swiper?.slideToLoop(idx)}
+                  aria-label={`View photo ${idx + 1}`}
+                  aria-current={active ? "true" : undefined}
+                  className={cx(
+                    "h-2 cursor-pointer rounded-full transition-all duration-300",
+                    active ? "w-7 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.4)]" : "w-2 bg-white/55 hover:bg-white/85",
+                  )}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Right: Eyebrow -> Heading -> Body Description -> Explore About Us link */}
+        <div className="min-w-0">
+          <Eyebrow>About Us</Eyebrow>
+          <H2 id="about-home-title" className="max-w-[18ch]">
+            Built on a long love of the forest
+          </H2>
+          <Lead className="mt-5 max-w-[54ch]">
+            Travel is not simply about visiting a destination. It is about a meaningful connection with nature, people
+            and experiences.
+          </Lead>
+          <div className="mt-7">
+            <TextLink href="/about">Explore About Us</TextLink>
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}

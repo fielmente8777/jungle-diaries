@@ -60,7 +60,7 @@ export const Gallery: React.FC<Props> = ({ data }) => {
             },
           }}
           onSwiper={(swiper) => setSwiperInstance(swiper)}
-          className="w-full h-full select-none"
+          className="w-full h-full select-none [&_img]:pointer-events-none [&_img]:select-none"
         >
           {displayImages.map((src, index) => (
             <SwiperSlide key={`${src}-${index}`} className="relative w-full h-full">
@@ -69,6 +69,7 @@ export const Gallery: React.FC<Props> = ({ data }) => {
                   src={src}
                   alt={`Destinn Dhela Gallery Showcase ${(index % images.length) + 1}`}
                   fill
+                  draggable={false}
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover/slide:scale-105"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
                   priority={index < 4}

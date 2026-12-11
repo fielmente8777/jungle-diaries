@@ -6,6 +6,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return NAV.map((item) => ({
     url: `${base}${item.href === "/" ? "" : item.href}`,
     changeFrequency: "monthly",
-    priority: item.href === "/" ? 1 : item.href === "/plan-a-trip" ? 0.6 : 0.8,
+    priority: item.href === "/" ? 1 : item.href === "/contact-us" ? 0.6 : 0.8,
   }));
 }

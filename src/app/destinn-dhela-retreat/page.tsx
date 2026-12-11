@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { LuCalendarDays, LuExternalLink } from "react-icons/lu";
-import { NextPage, PageHero } from "@/components/blocks";
+import { LuExternalLink } from "react-icons/lu";
+import { PageHero } from "@/components/blocks";
 import { Reviews } from "@/components/reviews";
 import { DESTINN_RATING, DESTINN_REVIEWS } from "@/lib/reviews";
 import {
+  BookNowIcon,
   Button,
   Container,
   Eyebrow,
@@ -109,12 +110,12 @@ export default function DestinnPage() {
         logo={{
           src: "/destinn/destinn-dhela-logo.png",
           alt: "Destinn Dhela Retreat by The Jungle Diaries",
-          height: 72,
-          width: 273,
+          height: 60,
+          width: 228,
         }}
       >
-        <Button href="/plan-a-trip#destinn">
-          <LuCalendarDays className="size-[18px] flex-none" aria-hidden="true" />
+        <Button href="/contact-us#destinn">
+          <BookNowIcon className="size-[17px] flex-none" />
           Enquire about Destinn
         </Button>
         <Button href={LINKS.destinnSite} variant="ghost" external>
@@ -143,7 +144,7 @@ export default function DestinnPage() {
                 alt="The lawn and illuminated garden walk at Destinn Dhela Retreat at dusk"
                 fill
                 sizes="(min-width: 768px) 63vw, 100vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-500 ease-out hover:scale-105"
               />
             </div>
             <div className="relative aspect-[4/5] overflow-hidden rounded-card md:col-start-1 md:row-start-2 md:aspect-video">
@@ -152,7 +153,7 @@ export default function DestinnPage() {
                 alt="A Destinn room with timber ceiling and balcony doors"
                 fill
                 sizes="(min-width: 768px) 63vw, 50vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-500 ease-out hover:scale-105"
               />
             </div>
             <div className="relative aspect-[4/5] overflow-hidden rounded-card md:col-start-2 md:row-span-2 md:row-start-1 md:aspect-auto">
@@ -161,7 +162,7 @@ export default function DestinnPage() {
                 alt="Destinn Dhela Retreat building illuminated at sunset"
                 fill
                 sizes="(min-width: 768px) 37vw, 50vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-500 ease-out hover:scale-105"
               />
             </div>
           </div>
@@ -190,10 +191,10 @@ export default function DestinnPage() {
                   i === 2 ? "lg:border-l lg:border-sand-line lg:pl-6" : "",
                 ].join(" ")}
               >
-                <span className="font-hand text-[1.15rem] text-marigold">
+                <span className="font-hand text-[0.875rem] text-marigold">
                   {d.when}
                 </span>
-                <h3 className="mt-1.5 mb-2 text-[1.45rem] leading-[1.15]">
+                <h3 className="mt-1.5 mb-2 text-[1.25rem] leading-[1.3]">
                   {d.title}
                 </h3>
                 <p className="text-small text-sand-soft">{d.text}</p>
@@ -201,13 +202,13 @@ export default function DestinnPage() {
             ))}
           </ol>
 
-          <div className="relative isolate mt-[clamp(48px,6vw,80px)] flex min-h-80 items-end overflow-hidden rounded-card">
+          <div className="group relative isolate mt-[clamp(48px,6vw,80px)] flex min-h-80 items-end overflow-hidden rounded-card">
             <Image
               src="/destinn/banner4.webp"
               alt="Astronomical telescope and bonfire on the rooftop under the evening sky at Destinn"
               fill
               sizes="(min-width: 1248px) 1200px, 100vw"
-              className="-z-20 object-cover"
+              className="-z-20 object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />
             <div
               aria-hidden="true"
@@ -314,7 +315,7 @@ export default function DestinnPage() {
               {DESTINN_EMAIL}
             </a>
             <div className="mt-4 flex flex-wrap gap-x-[22px] gap-y-2.5">
-              <TextLink href="/plan-a-trip#destinn">Enquire</TextLink>
+              <TextLink href="/contact-us#destinn">Enquire</TextLink>
               <TextLink href={LINKS.destinnInstagram} external>
                 Instagram
               </TextLink>
@@ -331,12 +332,6 @@ export default function DestinnPage() {
         title="Stories from the stay"
         intro="What guests say after staying at Destinn Dhela Retreat."
         rating={DESTINN_RATING}
-      />
-
-      <NextPage
-        href="/safaris"
-        title="Safari zones"
-        sub="Seasons, gates and how we help you choose"
       />
     </>
   );

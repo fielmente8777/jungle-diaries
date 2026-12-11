@@ -1,15 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FaEnvelope, FaLocationDot, FaPhone } from "react-icons/fa6";
 import logo from "@/images/jd-logo.png";
-import { LINKS, PHONES, TAGLINE } from "@/lib/site";
+import { AMALTAS_EMAIL, DESTINN_EMAIL, LINKS, PHONES, TAGLINE } from "@/lib/site";
 
 const linkCls = "text-sand no-underline hover:underline hover:decoration-marigold";
 
 function Col({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div>
+    <div className="min-w-0">
       <h2 className="mb-3 font-sans text-label font-semibold tracking-[0.14em] text-sand-soft uppercase">{title}</h2>
-      <ul className="grid gap-2 text-small">{children}</ul>
+      <ul className="grid gap-2.5 text-small">{children}</ul>
     </div>
   );
 }
@@ -25,10 +26,10 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
 export function SiteFooter() {
   return (
     <footer className="border-t border-sand-line bg-forest-deep px-(--gutter) pt-14 pb-10 text-sand-soft">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-x-10 gap-y-8 min-[461px]:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
-        <div className="min-[461px]:col-span-2 lg:col-span-1">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-x-8 gap-y-8 min-[461px]:grid-cols-2 lg:grid-cols-4 lg:gap-x-10">
+        <div className="min-w-0 min-[461px]:col-span-2 lg:col-span-1">
           <Image src={logo} alt="Jungle Diaries" width={84} height={84} className="size-[84px]" />
-          <p className="mt-4 max-w-[18ch] font-display text-[clamp(1.3rem,1.1rem+0.8vw,1.8rem)] leading-[1.15] text-sand">
+          <p className="mt-4 max-w-[18ch] font-display text-h3 text-sand">
             {TAGLINE}
           </p>
         </div>
@@ -39,22 +40,55 @@ export function SiteFooter() {
           <li><Ext href={LINKS.destinnSite}>destindhellaretreat.com</Ext></li>
         </Col>
         <Col title="Explore">
+          <li><Link href="/about" className={linkCls}>About Us</Link></li>
           <li><Link href="/gallery" className={linkCls}>Gallery</Link></li>
-          <li><Link href="/safaris" className={linkCls}>Safari zones</Link></li>
-          <li><Link href="/journeys" className={linkCls}>Journeys</Link></li>
-          <li><Link href="/about" className={linkCls}>About us</Link></li>
-          <li><Link href="/plan-a-trip" className={linkCls}>Plan a trip</Link></li>
+          <li><Link href="/safaris" className={linkCls}>Safaris &amp; Journeys</Link></li>
+          <li><Link href="/contact-us" className={linkCls}>Contact Us</Link></li>
         </Col>
         <Col title="Reservations">
           {PHONES.map((phone) => (
             <li key={phone} className="tabular-nums">
-              <a href={`tel:${phone.replace(/[\s-]/g, "")}`} className="hover:underline hover:decoration-marigold">{phone}</a>
+              <a
+                href={`tel:${phone.replace(/[\s-]/g, "")}`}
+                className="inline-flex items-center gap-2.5 text-sand no-underline hover:underline hover:decoration-marigold"
+              >
+                <FaPhone className="size-3.5 flex-none text-marigold" aria-hidden="true" />
+                <span>{phone}</span>
+              </a>
             </li>
           ))}
+          <li className="flex items-start gap-2.5">
+            <FaEnvelope className="mt-1 size-3.5 flex-none text-marigold" aria-hidden="true" />
+            <div className="grid min-w-0 gap-1">
+              <div>
+                <a
+                  href={`mailto:${AMALTAS_EMAIL}`}
+                  className="text-sand no-underline break-words hover:underline hover:decoration-marigold"
+                >
+                  amaltasbythejunglediaries
+                  <wbr />
+                  @gmail.com
+                </a>
+                <span className="text-sand">,</span>
+              </div>
+              <a
+                href={`mailto:${DESTINN_EMAIL}`}
+                className="text-sand no-underline break-words hover:underline hover:decoration-marigold"
+              >
+                destindhellaretreat
+                <wbr />
+                @gmail.com
+              </a>
+            </div>
+          </li>
+          <li className="flex items-start gap-2.5 text-sand">
+            <FaLocationDot className="mt-1 size-3.5 flex-none text-marigold" aria-hidden="true" />
+            <span>Himmatpur Dotiyal, Dhela Road, Ramnagar, Uttarakhand</span>
+          </li>
           <li><Ext href={LINKS.amaltasInstagram}>Amaltas on Instagram</Ext></li>
           <li><Ext href={LINKS.destinnInstagram}>Destinn on Instagram</Ext></li>
         </Col>
-        <div className="col-span-full flex flex-wrap justify-between gap-x-5 gap-y-2 border-t border-sand-line pt-[22px] text-[0.85rem]">
+        <div className="col-span-full flex flex-wrap justify-between gap-x-5 gap-y-2 border-t border-sand-line pt-[22px] text-[0.875rem]">
           <span>© {new Date().getFullYear()} Jungle Diaries · Ramnagar, Jim Corbett, Uttarakhand</span>
           <span>Wildlife with responsibility</span>
         </div>

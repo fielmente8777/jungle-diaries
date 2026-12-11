@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { LuCalendarDays, LuExternalLink } from "react-icons/lu";
+import { LuExternalLink } from "react-icons/lu";
 import { AmaltasRooms, type AmaltasRoom } from "@/components/amaltas-rooms";
-import { NextPage, PageHero } from "@/components/blocks";
+import { PageHero } from "@/components/blocks";
 import { Reviews } from "@/components/reviews";
 import {
+  BookNowIcon,
   Button,
   Container,
   Eyebrow,
@@ -147,11 +148,11 @@ export default function AmaltasPage() {
         logo={{
           src: amaltasLogo,
           alt: "Amaltas by Jungle Diaries",
-          height: 72,
+          height: 88,
         }}
       >
-        <Button href="/plan-a-trip#amaltas">
-          <LuCalendarDays className="size-[18px] flex-none" aria-hidden="true" />
+        <Button href="/contact-us#amaltas">
+          <BookNowIcon className="size-[17px] flex-none" />
           Enquire about Amaltas
         </Button>
         <Button href={LINKS.amaltasSite} variant="ghost" external>
@@ -177,15 +178,17 @@ export default function AmaltasPage() {
               simply do less. The forest sets the pace.
             </Lead>
           </div>
-          <figure className="relative m-0">
-            <Image
-              src="/amaltas/image2.jpg"
-              alt="The stone cottage and pool at Amaltas Villa"
-              width={1440}
-              height={800}
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className="aspect-[3/2] w-full rounded-card object-cover"
-            />
+          <figure className="group relative m-0">
+            <div className="overflow-hidden rounded-card">
+              <Image
+                src="/amaltas/image2.jpg"
+                alt="The stone cottage and pool at Amaltas Villa"
+                width={1440}
+                height={800}
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                className="aspect-[3/2] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              />
+            </div>
             <figcaption className="absolute right-2.5 bottom-[-22px] max-w-[calc(100%-20px)] rounded-card bg-paper px-3.5 py-1.5 shadow-[0_6px_20px_rgba(0,0,0,.12)] lg:-right-1.5">
               <Note>Wake up slowly. The forest isn&apos;t going anywhere.</Note>
             </figcaption>
@@ -263,7 +266,7 @@ export default function AmaltasPage() {
               {AMALTAS_EMAIL}
             </a>
             <div className="mt-4 flex flex-wrap gap-x-[22px] gap-y-2.5">
-              <TextLink href="/plan-a-trip#amaltas">Enquire</TextLink>
+              <TextLink href="/contact-us#amaltas">Enquire</TextLink>
               <TextLink href={LINKS.amaltasInstagram} external>
                 Instagram
               </TextLink>
@@ -301,12 +304,6 @@ export default function AmaltasPage() {
         title="Stories from the stay"
         intro="What guests say after a few slow days at Amaltas."
         rating={AMALTAS_RATING}
-      />
-
-      <NextPage
-        href="/destinn-dhela-retreat"
-        title="Destinn Dhela Retreat"
-        sub="Fourteen rooms, a rooftop infinity pool and stargazing"
       />
     </>
   );

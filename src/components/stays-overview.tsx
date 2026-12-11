@@ -1,13 +1,26 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { LuBedDouble } from "react-icons/lu";
+import type { IconType } from "react-icons";
+import {
+  FaBed,
+  FaFire,
+  FaLocationDot,
+  FaMoon,
+  FaPersonSwimming,
+  FaUtensils,
+  FaWaterLadder,
+} from "react-icons/fa6";
 import amaltasLogo from "@/images/amaltas-logo.png";
-import { FactGrid } from "./blocks";
-import { Button, Container, Eyebrow, Lead, Section, TextLink } from "./ui";
+import { Container, Eyebrow, Lead, Section, TextLink } from "./ui";
+
+type StayFact = {
+  icon: IconType;
+  big: string;
+  small: string;
+};
 
 type Stay = {
   href: string;
-  enquire: string;
   kind: string;
   name: string;
   blurb: string;
@@ -17,14 +30,13 @@ type Stay = {
   logoAlt: string;
   logoWidth?: number;
   logoHeight?: number;
-  facts: Array<{ big: string; small: string }>;
+  facts: StayFact[];
   cta: string;
 };
 
 const STAYS: Stay[] = [
   {
     href: "/amaltas-villa",
-    enquire: "/plan-a-trip#amaltas",
     kind: "Boutique villa · Dhela Road",
     name: "Amaltas Villa by Jungle Diaries",
     blurb: "An intimate forest escape for couples, families and small groups who want a slower, more personal Corbett.",
@@ -32,17 +44,17 @@ const STAYS: Stay[] = [
     imageAlt: "Amaltas Villa stone cottage and pool lit up under the night sky",
     logo: amaltasLogo,
     logoAlt: "Amaltas by Jungle Diaries logo",
+    logoHeight: 84,
     facts: [
-      { big: "5", small: "forest-named rooms" },
-      { big: "12", small: "seats in the dining room" },
-      { big: "Pool", small: "and a terrace with forest views" },
-      { big: "Bonfire", small: "on winter evenings" },
+      { icon: FaBed, big: "5", small: "forest-named rooms" },
+      { icon: FaUtensils, big: "12", small: "seats in the dining room" },
+      { icon: FaWaterLadder, big: "Pool", small: "and a terrace with forest views" },
+      { icon: FaFire, big: "Bonfire", small: "on winter evenings" },
     ],
     cta: "Explore Amaltas",
   },
   {
     href: "/destinn-dhela-retreat",
-    enquire: "/plan-a-trip#destinn",
     kind: "Nature retreat · near Dhela Safari Zone",
     name: "Destinn Dhela Retreat",
     blurb: "Spacious rooms, a rooftop infinity pool, two places to eat and a night sky you can study through a telescope.",
@@ -50,30 +62,33 @@ const STAYS: Stay[] = [
     imageAlt: "Aerial view of Destinn Dhela Retreat's rooftop pool and forest setting",
     logo: "/destinn/destinn-dhela-logo.png",
     logoAlt: "Destinn Dhela Retreat by The Jungle Diaries logo",
-    logoWidth: 266,
-    logoHeight: 70,
+    logoWidth: 189,
+    logoHeight: 50,
     facts: [
-      { big: "14", small: "rooms, some 450 sq. ft." },
-      { big: "≈ 8 km", small: "to the Dhela Safari Entrance Gate" },
-      { big: "Rooftop", small: "infinity pool and Jim's Sky Grill" },
-      { big: "Stargazing", small: "with astronomical equipment" },
+      { icon: FaBed, big: "14", small: "rooms, some 450 sq. ft." },
+      { icon: FaLocationDot, big: "8 km", small: "to the Dhela Safari Entrance Gate" },
+      { icon: FaPersonSwimming, big: "Rooftop", small: "infinity pool and Jim's Sky Grill" },
+      { icon: FaMoon, big: "Stargazing", small: "with astronomical equipment" },
     ],
     cta: "Explore Destinn",
   },
 ];
 
-export function StaysOverview() {
+type StaysTone = "paper" | "paper-2" | "forest" | "deep";
+
+export function StaysOverview({ tone = "paper-2" }: { tone?: StaysTone }) {
   return (
-    <Section tone="paper-2" id="stays" aria-labelledby="stays-title">
+    <Section tone={tone} id="stays" aria-labelledby="stays-title">
       <Container>
-        <div className="mb-[clamp(36px,5vw,56px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+        <div className="mb-[clamp(36px,5vw,56px)] grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-2">
           <div>
             <Eyebrow>Our stays</Eyebrow>
-            <h2 id="stays-title" className="max-w-[13ch] text-h2">
-              Two stays, two ways to see Corbett
+            <h2 id="stays-title" className="text-h2">
+              <span className="block">Two stays,</span>
+              <span className="block">two ways to see Corbett</span>
             </h2>
           </div>
-          <Lead className="max-w-[46ch]">
+          <Lead className="m-0 max-w-[48ch] md:justify-self-end">
             Both are run by the Jungle Diaries team on Dhela Road, Ramnagar. One is small and unhurried. The other has
             room for families, groups and rooftop evenings.
           </Lead>
@@ -91,37 +106,56 @@ export function StaysOverview() {
                   fill
                   {...(typeof stay.image !== "string" ? { placeholder: "blur" } : {})}
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
                 <span className="absolute bottom-[18px] left-[18px] overflow-hidden rounded-card shadow-[0_6px_18px_rgba(0,0,0,.25)]">
                   {typeof stay.logo === "string" ? (
                     <Image
                       src={stay.logo}
                       alt={stay.logoAlt}
-                      width={stay.logoWidth ?? 266}
-                      height={stay.logoHeight ?? 70}
-                      style={{ height: 70, width: "auto" }}
+                      width={stay.logoWidth ?? 189}
+                      height={stay.logoHeight ?? 50}
+                      style={{ height: stay.logoHeight ?? 50, width: "auto" }}
                     />
                   ) : (
-                    <Image src={stay.logo} alt={stay.logoAlt} style={{ height: 70, width: "auto" }} />
+                    <Image src={stay.logo} alt={stay.logoAlt} style={{ height: stay.logoHeight ?? 84, width: "auto" }} />
                   )}
                 </span>
               </figure>
-              <div className="flex flex-1 flex-col gap-4 p-[clamp(22px,3vw,32px)]">
-                <span className="text-label font-semibold tracking-[0.14em] text-ink-soft uppercase">{stay.kind}</span>
-                <h3 className="text-h3">
+              <div className="flex flex-1 flex-col p-[clamp(24px,3vw,34px)]">
+                <span className="text-label font-semibold tracking-[0.14em] text-(--eyebrow) uppercase">
+                  {stay.kind}
+                </span>
+                <h3 className="mt-2 text-h3">
                   <Link href={stay.href} className="no-underline">
                     {stay.name}
                   </Link>
                 </h3>
-                <p className="text-ink-soft">{stay.blurb}</p>
-                <FactGrid facts={stay.facts} />
-                <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-1.5">
-                  <Button href={stay.href}>
-                    <LuBedDouble className="size-[18px] flex-none" aria-hidden="true" />
-                    {stay.cta}
-                  </Button>
-                  <TextLink href={stay.enquire}>Enquire</TextLink>
+                <p className="mt-3 text-ink-soft leading-[1.6]">{stay.blurb}</p>
+                <ul className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                  {stay.facts.map((fact) => {
+                    const Icon = fact.icon;
+                    return (
+                      <li
+                        key={fact.big}
+                        className="flex items-start gap-3 rounded-card border border-line/60 border-l-[3px] border-l-gold bg-paper px-3.5 py-3 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/70 hover:shadow-sm"
+                      >
+                        <Icon
+                          className="mt-1 size-5 flex-none text-gold drop-shadow-[0_1px_1px_rgba(28,43,32,0.18)]"
+                          aria-hidden="true"
+                        />
+                        <div className="min-w-0">
+                          <b className="block font-display text-[1.28rem] leading-[1.15] font-normal text-ink tabular-nums">
+                            {fact.big}
+                          </b>
+                          <span className="mt-0.5 block text-small leading-[1.4] text-ink-soft">{fact.small}</span>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className="mt-auto pt-7">
+                  <TextLink href={stay.href}>{stay.cta}</TextLink>
                 </div>
               </div>
             </article>

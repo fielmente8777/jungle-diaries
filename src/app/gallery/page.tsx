@@ -16,15 +16,15 @@ export default function GalleryPage() {
       <section className="tone-deep border-b border-sand-line bg-forest-deep px-(--gutter) pt-[clamp(44px,7vw,84px)] pb-[clamp(32px,5vw,56px)] text-center">
         <Container>
           {/* Main Title & Script Subtitle (matching reference) */}
-          <h1 className="font-display text-[clamp(2.5rem,2rem+3vw,4.4rem)] font-normal tracking-[0.14em] text-sand uppercase">
+          <h1 className="font-display text-page font-normal tracking-[0.14em] text-sand uppercase">
             GALLERY
           </h1>
 
-          <p className="mt-1 font-hand text-[clamp(1.8rem,1.4rem+1.8vw,2.7rem)] -rotate-1 text-marigold">
+          <p className="mt-1 font-hand text-[clamp(1.25rem,1.05rem+0.9vw,1.75rem)] -rotate-1 text-marigold">
             A Visual Journey
           </p>
 
-          <p className="mx-auto mt-4 max-w-[56ch] text-small sm:text-body text-sand-soft">
+          <p className="mx-auto mt-4 max-w-[56ch] text-lead text-sand-soft">
             A glimpse of the comfort, beauty, and memories that await. Every photo tells the story of your perfect stay.
           </p>
 

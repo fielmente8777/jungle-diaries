@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { LuCompass } from "react-icons/lu";
 import { GENERAL_ENQUIRY, whatsappLink } from "@/lib/site";
+import { PlanTripModalButton } from "./plan-trip-modal";
 import { Button, Container, cx, Lead, Note, Section, WhatsAppIcon } from "./ui";
 
 type PageHeroProps = {
@@ -24,25 +25,22 @@ export function PageHero({ crumb, eyebrow, title, intro, image, imageAlt = "", l
     <section
       aria-labelledby="page-title"
       className={cx(
-        "relative isolate overflow-hidden px-(--gutter)",
+        "group relative isolate overflow-hidden px-(--gutter)",
         photo
           ? "tone-photo bg-forest-deep pt-[clamp(120px,16vw,210px)] pb-[clamp(48px,6vw,76px)]"
           : "tone-deep pt-[clamp(72px,10vw,132px)] pb-[clamp(48px,6vw,76px)]",
       )}
     >
       {image && (
-        <>
-          <Image
-            src={image}
-            alt={imageAlt}
-            fill
-            preload
-            {...(typeof image !== "string" ? { placeholder: "blur" } : {})}
-            sizes="100vw"
-            className="-z-20 object-cover"
-          />
-          <div aria-hidden="true" className="scrim-page absolute inset-0 -z-10" />
-        </>
+        <Image
+          src={image}
+          alt={imageAlt}
+          fill
+          preload
+          {...(typeof image !== "string" ? { placeholder: "blur" } : {})}
+          sizes="100vw"
+          className="-z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
       )}
       <Container>
         <nav aria-label="Breadcrumb" className="mb-[26px] flex flex-wrap gap-2 text-[0.85rem] text-(--soft)">
@@ -67,13 +65,13 @@ export function PageHero({ crumb, eyebrow, title, intro, image, imageAlt = "", l
             )}
           </span>
         )}
-        <p className="mb-[18px] flex items-center gap-2.5 text-label font-semibold tracking-[0.16em] text-(--soft) uppercase before:h-px before:w-[26px] before:flex-none before:bg-current before:opacity-60 before:content-['']">
+        <p className="mb-4 text-[0.875rem] font-semibold tracking-[0.16em] text-(--eyebrow) uppercase sm:text-[1rem]">
           {eyebrow}
         </p>
-        <h1 id="page-title" className="max-w-[16ch] text-page motion-safe:animate-rise">
+        <h1 id="page-title" className="max-w-[16ch] text-page drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
           {title}
         </h1>
-        <p className="mt-[22px] max-w-[56ch] text-lead text-(--soft) motion-safe:animate-rise motion-safe:[animation-delay:220ms]">
+        <p className="mt-[22px] max-w-[56ch] text-lead text-(--soft) drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
           {intro}
         </p>
         {note && <Note className="mt-[22px]">{note}</Note>}
@@ -97,12 +95,12 @@ export function NextPage({ href, title, sub }: { href: string; title: string; su
       <Container className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div>
           <span className="mb-2.5 block text-label font-semibold tracking-[0.16em] text-ink-soft uppercase">Next</span>
-          <span className="font-display text-[clamp(2rem,1.3rem+3vw,3.6rem)] leading-[1.05]">{title}</span>
+          <span className="font-display text-h2">{title}</span>
           <span className="mt-2 block text-ink-soft">{sub}</span>
         </div>
         <span
           aria-hidden="true"
-          className="font-display text-[clamp(2rem,1.3rem+3vw,3.6rem)] leading-none text-note transition-transform duration-300 group-hover:translate-x-2"
+          className="font-display text-h2 text-note transition-transform duration-300 group-hover:translate-x-2"
         >
           →
         </span>
@@ -117,27 +115,33 @@ export function CtaBand({
   href,
   button,
   tone = "forest",
+  useModal = false,
 }: {
   title: string;
   text: string;
   href: string;
   button: string;
   tone?: "paper" | "paper-2" | "forest" | "deep";
+  useModal?: boolean;
 }) {
   return (
     <Section tone={tone} tight aria-labelledby="cta-title">
-      <Container className="grid items-end gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1fr)_auto]">
+      <Container className="grid items-center gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <h2 id="cta-title" className="max-w-[15ch] text-h2">
+          <h2 id="cta-title" className="text-h2">
             {title}
           </h2>
           <Lead className="mt-4">{text}</Lead>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button href={href}>
-            <LuCompass className="size-[18px] flex-none" aria-hidden="true" />
-            {button}
-          </Button>
+          {useModal ? (
+            <PlanTripModalButton label={button} />
+          ) : (
+            <Button href={href}>
+              <LuCompass className="size-[18px] flex-none" aria-hidden="true" />
+              {button}
+            </Button>
+          )}
           <Button href={whatsappLink(GENERAL_ENQUIRY)} variant="ghost" external>
             <WhatsAppIcon />
             WhatsApp us
