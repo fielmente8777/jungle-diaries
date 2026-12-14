@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React from "react";
 import { GENERAL_ENQUIRY, PHONES, WHATSAPP_NUMBER } from "@/lib/site";
 
@@ -22,7 +23,7 @@ export function FloatingContactButtons({
     <>
       {/* Call Button (Bottom Left) */}
       <div className="fixed bottom-6 left-4 sm:left-6 z-50">
-        <a
+        <Link
           href={`tel:${cleanPhone}`}
           aria-label={`Call Jungle Diaries at ${phoneNumber}`}
           title={`Call ${phoneNumber}`}
@@ -44,12 +45,12 @@ export function FloatingContactButtons({
           <span className="pointer-events-none absolute left-14 whitespace-nowrap rounded-card bg-forest-deep px-2.5 py-1 text-xs font-medium text-sand opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100 hidden sm:block">
             Call Us
           </span>
-        </a>
+        </Link>
       </div>
 
       {/* WhatsApp Button (Bottom Right) */}
       <div className="fixed bottom-6 right-4 sm:right-6 z-50">
-        <a
+        <Link
           href={`https://wa.me/${cleanWhatsapp}?text=${encodedMsg}`}
           target="_blank"
           rel="noopener noreferrer"
@@ -68,7 +69,7 @@ export function FloatingContactButtons({
           <span className="pointer-events-none absolute right-14 whitespace-nowrap rounded-card bg-forest-deep px-2.5 py-1 text-xs font-medium text-sand opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100 hidden sm:block">
             WhatsApp Us
           </span>
-        </a>
+        </Link>
       </div>
     </>
   );

@@ -8,12 +8,16 @@ const VILLA_SLIDES: PropertySlide[] = [
     alt: "The stone cottage and pool at Amaltas Villa",
   },
   {
-    src: "/new-amaltas/image2.jpg",
-    alt: "Amaltas Villa stone cottage and swimming pool in Jim Corbett",
+    src: "/amaltas/image1.jpg",
+    alt: "Amaltas Villa outdoor seating and peaceful forest lawn",
   },
   {
-    src: "/amaltas/dining-image.jpg",
-    alt: "Amaltas Villa pool terrace and lit verandas at dusk",
+    src: "/amaltas/image4.jpg",
+    alt: "Amaltas Villa courtyard and sunlit forest surroundings",
+  },
+  {
+    src: "/amaltas/image3.jpg",
+    alt: "Amaltas Villa veranda and stone architecture surrounded by greenery",
   },
   {
     src: "/new-amaltas/image5.webp",
@@ -22,14 +26,6 @@ const VILLA_SLIDES: PropertySlide[] = [
   {
     src: "/new-amaltas/image6.webp",
     alt: "Amaltas Villa serene boutique stay amidst Corbett woods",
-  },
-  {
-    src: "/amaltas/image1.jpg",
-    alt: "Amaltas Villa outdoor seating and peaceful forest lawn",
-  },
-  {
-    src: "/amaltas/image3.jpg",
-    alt: "Amaltas Villa veranda and stone architecture surrounded by greenery",
   },
 ];
 

@@ -32,32 +32,36 @@ export function PropertyLocation({
     <Section id="location" tone={tone} aria-labelledby="location-title">
       <Container>
         <div className="grid grid-cols-1 items-center gap-[clamp(28px,5vw,60px)] lg:grid-cols-2">
-          <div className="order-2 flex min-w-0 flex-col lg:order-1">
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <H2 id="location-title">{title}</H2>
-            <Lead className="mt-4">{subtext}</Lead>
+          <div className="flex min-w-0 flex-col max-lg:contents lg:order-1">
+            <div className="max-lg:order-1">
+              <Eyebrow>{eyebrow}</Eyebrow>
+              <H2 id="location-title">{title}</H2>
+              <Lead className="mt-4">{subtext}</Lead>
+            </div>
 
-            <p className="mt-4 inline-flex items-start gap-2.5 font-sans text-base font-medium leading-[1.5] text-ink">
-              <LuMapPin className="mt-1 size-4.5 flex-none text-(--eyebrow)" aria-hidden="true" />
-              <span>{address}</span>
-            </p>
+            <div className="max-lg:order-3">
+              <p className="inline-flex items-start gap-2.5 font-sans text-base font-medium leading-[1.5] text-ink lg:mt-4">
+                <LuMapPin className="mt-1 size-4.5 flex-none text-(--eyebrow)" aria-hidden="true" />
+                <span>{address}</span>
+              </p>
 
-            <div className="mt-6 divide-y divide-(--rule) border-y border-(--rule)">
-              {distances.map((row) => (
-                <div
-                  key={row.place}
-                  className="flex items-center justify-between gap-4 py-3.5"
-                >
-                  <span className="font-sans text-base text-(--soft)">{row.place}</span>
-                  <span className="flex-none font-sans text-base font-semibold leading-none text-(--eyebrow) tabular-nums">
-                    {row.distance}
-                  </span>
-                </div>
-              ))}
+              <div className="mt-6 divide-y divide-(--rule) border-y border-(--rule)">
+                {distances.map((row) => (
+                  <div
+                    key={row.place}
+                    className="flex items-center justify-between gap-4 py-3.5"
+                  >
+                    <span className="font-sans text-base text-(--soft)">{row.place}</span>
+                    <span className="flex-none font-sans text-base font-semibold leading-none text-(--eyebrow) tabular-nums">
+                      {row.distance}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="relative order-1 h-[320px] w-full min-w-0 overflow-hidden rounded-card border border-(--rule) bg-[#FAF6EE] shadow-[0_14px_34px_rgba(19,28,21,0.1)] sm:h-[440px] lg:order-2 lg:h-[540px]">
+          <div className="relative h-[320px] w-full min-w-0 overflow-hidden rounded-card border border-(--rule) bg-[#FAF6EE] shadow-[0_14px_34px_rgba(19,28,21,0.1)] max-lg:order-2 sm:h-[440px] lg:order-2 lg:h-[540px]">
             <iframe
               title={mapTitle}
               src={mapEmbedUrl}

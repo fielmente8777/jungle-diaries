@@ -10,23 +10,23 @@ function Col({ title, children }: { title: string; children: React.ReactNode }) 
   return (
     <div className="min-w-0">
       <h2 className="mb-3 font-sans text-label font-semibold tracking-[0.14em] text-sand-soft uppercase">{title}</h2>
-      <ul className="grid gap-2.5 text-small">{children}</ul>
+      <ul className="grid gap-2.5 text-[18px]">{children}</ul>
     </div>
   );
 }
 
 function Ext({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={linkCls}>
+    <Link href={href} target="_blank" rel="noopener noreferrer" className={linkCls}>
       {children} <span aria-hidden="true">↗</span>
-    </a>
+    </Link>
   );
 }
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-sand-line bg-forest-deep px-(--gutter) pt-14 pb-10 text-sand-soft">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-x-8 gap-y-8 min-[461px]:grid-cols-2 lg:grid-cols-4 lg:gap-x-10">
+      <div className="mx-auto grid max-w-[1260px] grid-cols-1 gap-x-8 gap-y-8 min-[461px]:grid-cols-2 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,0.85fr)_minmax(0,0.75fr)_minmax(0,1.5fr)] lg:gap-x-6 xl:gap-x-10">
         <div className="min-w-0 min-[461px]:col-span-2 lg:col-span-1">
           <Image src={logo} alt="Jungle Diaries" width={84} height={84} className="size-[84px]" />
           <p className="mt-4 max-w-[18ch] font-display text-h3 text-sand">
@@ -48,42 +48,46 @@ export function SiteFooter() {
         <Col title="Reservations">
           {PHONES.map((phone) => (
             <li key={phone} className="tabular-nums">
-              <a
+              <Link
                 href={`tel:${phone.replace(/[\s-]/g, "")}`}
                 className="inline-flex items-center gap-2.5 text-sand no-underline hover:underline hover:decoration-marigold"
               >
                 <FaPhone className="size-3.5 flex-none text-marigold" aria-hidden="true" />
                 <span>{phone}</span>
-              </a>
+              </Link>
             </li>
           ))}
           <li className="flex items-start gap-2.5">
             <FaEnvelope className="mt-1 size-3.5 flex-none text-marigold" aria-hidden="true" />
             <div className="grid min-w-0 gap-1">
-              <div>
-                <a
+              <div className="min-[380px]:whitespace-nowrap">
+                <Link
                   href={`mailto:${AMALTAS_EMAIL}`}
-                  className="text-sand no-underline break-words hover:underline hover:decoration-marigold"
+                  className="text-sand no-underline break-all min-[380px]:break-normal hover:underline hover:decoration-marigold"
                 >
-                  amaltasbythejunglediaries
-                  <wbr />
-                  @gmail.com
-                </a>
+                  {AMALTAS_EMAIL}
+                </Link>
                 <span className="text-sand">,</span>
               </div>
-              <a
+              <Link
                 href={`mailto:${DESTINN_EMAIL}`}
-                className="text-sand no-underline break-words hover:underline hover:decoration-marigold"
+                className="text-sand no-underline break-all min-[380px]:break-normal min-[380px]:whitespace-nowrap hover:underline hover:decoration-marigold"
               >
-                destindhellaretreat
-                <wbr />
-                @gmail.com
-              </a>
+                {DESTINN_EMAIL}
+              </Link>
             </div>
           </li>
           <li className="flex items-start gap-2.5 text-sand">
             <FaLocationDot className="mt-1 size-3.5 flex-none text-marigold" aria-hidden="true" />
-            <span>Himmatpur Dotiyal, Dhela Road, Ramnagar, Uttarakhand</span>
+            <Link
+              href={LINKS.directions}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Get directions on Google Maps"
+              className={linkCls}
+            >
+              Himmatpur Dotiyal, Dhela Road, Ramnagar, Uttarakhand
+            </Link>
           </li>
           <li><Ext href={LINKS.amaltasInstagram}>Amaltas on Instagram</Ext></li>
           <li><Ext href={LINKS.destinnInstagram}>Destinn on Instagram</Ext></li>

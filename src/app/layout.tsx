@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Link from "next/link";
 import { FloatingContactButtons } from "@/components/floating-contact-buttons";
 import { PlanTripModal } from "@/components/plan-trip-modal";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -111,12 +112,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
-        <a
+        <Link
           href="#main"
           className="sr-only rounded-card bg-gold px-3.5 py-2 text-gold-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
         >
           Skip to content
-        </a>
+        </Link>
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

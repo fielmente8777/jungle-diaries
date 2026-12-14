@@ -15,6 +15,9 @@ export const LINKS = {
   amaltasInstagram: "https://www.instagram.com/amaltasbyjunglediaries11/",
   destinnInstagram: "https://www.instagram.com/destinndhelaretreat/",
   permitPortal: "https://corbettonline.uk.gov.in/",
+  directions: "https://www.google.com/maps/dir/?api=1&destination=Himmatpur+Dotiyal%2C+Dhela+Road%2C+Ramnagar%2C+Uttarakhand+244715",
+  amaltasDirections: "https://www.google.com/maps/dir/?api=1&destination=The+Amaltas+Villa+by+Jungle+Diaries%2C+Dhela+Road%2C+Himmatpur+Dotiyal%2C+Ramnagar%2C+Uttarakhand+244715",
+  destinnDirections: "https://www.google.com/maps/dir/?api=1&destination=Destinn+Dhela+Retreat+by+Jungle+Diaries%2C+Ramnagar%2C+Uttarakhand+244715",
 } as const;
 
 export type NavItem = { href: string; label: string; hint: string };

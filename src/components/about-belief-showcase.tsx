@@ -6,14 +6,14 @@ import { Autoplay, Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
-import { Container, cx, Eyebrow, H2, Lead, Note, Section, SliderNavButton } from "./ui";
+import { Container, cx, Eyebrow, H2, Note, Section, SliderNavButton } from "./ui";
 
 const BELIEF_ITEMS = [
   {
     title: "Wildlife with responsibility",
     text: "We promote wildlife tourism that respects animals, forests, local communities and the rules of protected areas.",
-    image: "/amaltas/tiger-safari.jpg",
-    alt: "Jungle safari and wildlife in Jim Corbett National Park",
+    image: "/dd-pic/view-b.jpg",
+    alt: "Corbett wilderness and responsible wildlife surroundings at Jungle Diaries",
   },
   {
     title: "Local expertise",
@@ -30,10 +30,12 @@ const BELIEF_ITEMS = [
   {
     title: "Complete travel solutions",
     text: "We coordinate accommodation, safaris, transport, sightseeing, meals and special arrangements where you need them.",
-    image: "/new-destinn/banner2.webp",
+    image: "/dd-pic/view-c.webp",
     alt: "Destinn Dhela Retreat rooftop pool overlooking Corbett forests",
   },
 ] as const;
+
+const BELIEF_NOTE = "That is the whole idea behind the diaries.";
 
 export function AboutBeliefShowcase() {
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
@@ -49,23 +51,25 @@ export function AboutBeliefShowcase() {
   return (
     <Section tone="paper" aria-labelledby="belief-title">
       <Container>
-        <div className="grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)]">
+        <div className="grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-x-[clamp(28px,5vw,56px)]">
           <div>
             <Eyebrow id="belief-title">What we believe</Eyebrow>
             <H2 className="max-w-[16ch]">Rooted in nature, people and forest</H2>
           </div>
-          <div className="self-center md:w-full md:justify-self-end md:pt-5">
-            <Lead className="m-0 max-w-none">
+          <div className="self-center md:w-full md:pt-5">
+            <p className="m-0 max-w-none text-[18px] leading-[1.6] text-(--soft)">
               Travel is not simply about visiting a destination. It is about a meaningful connection with nature,
               people and experiences.
-            </Lead>
-            <Note className="mt-3">That is the whole idea behind the diaries.</Note>
+            </p>
+            <div className="mt-3 hidden md:block">
+              <Note>{BELIEF_NOTE}</Note>
+            </div>
           </div>
         </div>
 
-        <div className="mt-[clamp(36px,4.5vw,56px)] grid items-center gap-[clamp(28px,5vw,56px)] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
+        <div className="mt-[clamp(36px,4.5vw,56px)] grid grid-cols-1 items-center gap-[clamp(28px,5vw,56px)] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
           {/* Left: Interactive photo slider in natural 4:3 ratio (no vertical stretching/cropping) */}
-          <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-card bg-forest shadow-[0_16px_38px_rgba(19,28,21,0.12)]">
+          <div className="group relative aspect-[4/3] w-full min-w-0 overflow-hidden rounded-card bg-forest shadow-[0_16px_38px_rgba(19,28,21,0.12)]">
             <Swiper
               modules={[Autoplay, Keyboard]}
               loop
@@ -160,6 +164,10 @@ export function AboutBeliefShowcase() {
               );
             })}
           </div>
+        </div>
+
+        <div className="mt-6 md:hidden">
+          <Note>{BELIEF_NOTE}</Note>
         </div>
       </Container>
     </Section>

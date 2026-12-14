@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -184,7 +185,7 @@ export function PlanTripModal() {
                   if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                 }}
                 aria-label="Full Name"
-                className="w-full min-w-0 bg-transparent text-[0.94rem] text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
+                className="w-full min-w-0 bg-transparent text-base text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
               />
             </label>
             {errors.name && <p className="mt-1 px-1 text-[0.8rem] text-red-300">{errors.name}</p>}
@@ -222,7 +223,7 @@ export function PlanTripModal() {
                   if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
                 }}
                 aria-label="Phone Number"
-                className="w-full min-w-0 bg-transparent text-[0.94rem] text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
+                className="w-full min-w-0 bg-transparent text-base text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
               />
             </div>
             {errors.phone && <p className="mt-1 px-1 text-[0.8rem] text-red-300">{errors.phone}</p>}
@@ -241,7 +242,7 @@ export function PlanTripModal() {
                   if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                 }}
                 aria-label="Email ID"
-                className="w-full min-w-0 bg-transparent text-[0.94rem] text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
+                className="w-full min-w-0 bg-transparent text-base text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
               />
             </label>
             {errors.email && <p className="mt-1 px-1 text-[0.8rem] text-red-300">{errors.email}</p>}
@@ -253,7 +254,7 @@ export function PlanTripModal() {
               value={stay}
               onChange={(e) => setStay(e.target.value)}
               aria-label="Interested in"
-              className="w-full min-w-0 cursor-pointer bg-transparent text-[0.94rem] text-ink focus:outline-none focus-visible:outline-none"
+              className="w-full min-w-0 cursor-pointer bg-transparent text-base text-ink focus:outline-none focus-visible:outline-none"
             >
               {STAY_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -332,7 +333,7 @@ export function PlanTripModal() {
                 placeholderText="Check-in & out"
                 autoComplete="off"
                 popperClassName="!z-[60]"
-                className="w-full min-w-0 cursor-pointer bg-transparent text-[0.94rem] text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
+                className="w-full min-w-0 cursor-pointer bg-transparent text-base text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
               />
             </div>
             {errors.dates && <p className="mt-1 px-1 text-[0.8rem] text-red-300">{errors.dates}</p>}
@@ -341,14 +342,14 @@ export function PlanTripModal() {
           {submittedInfo && Object.keys(errors).length === 0 && (
             <p className="text-[0.86rem] text-sand-soft">
               {submittedInfo.crmSaved ? "Enquiry submitted. " : "Opening WhatsApp with your details. "}
-              <a
+              <Link
                 href={submittedInfo.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-marigold underline"
               >
                 Continue on WhatsApp
-              </a>
+              </Link>
               .
             </p>
           )}
@@ -356,7 +357,7 @@ export function PlanTripModal() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-1 inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-card border-[1.5px] border-transparent bg-gold px-6 text-[0.95rem] font-semibold tracking-[0.04em] text-gold-ink uppercase transition-all duration-200 hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand disabled:cursor-wait disabled:opacity-65"
+            className="mt-1 inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-card border-[1.5px] border-transparent bg-gold px-6 text-base font-semibold tracking-[0.04em] text-gold-ink uppercase transition-all duration-200 hover:border-sand hover:bg-transparent hover:text-sand active:border-sand active:bg-transparent active:text-sand disabled:cursor-wait disabled:opacity-65"
           >
             <BookNowIcon className="size-[17px] flex-none" />
             {isSubmitting ? "Submitting..." : "Book Now"}

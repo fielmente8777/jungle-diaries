@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -515,7 +516,7 @@ export function TripPlanner() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex cursor-pointer items-center gap-2.5 rounded-card border-[1.5px] border-transparent bg-gold px-7 py-4 text-[0.95rem] leading-none font-semibold tracking-[0.04em] text-gold-ink uppercase transition-colors duration-200 outline-none focus:outline-none focus-visible:outline-none hover:bg-forest-deep hover:text-white active:bg-forest-deep active:text-white disabled:cursor-wait disabled:opacity-65"
+          className="inline-flex cursor-pointer items-center gap-2.5 rounded-card border-[1.5px] border-transparent bg-gold px-7 py-4 text-base leading-none font-semibold tracking-[0.04em] text-gold-ink uppercase transition-colors duration-200 outline-none focus:outline-none focus-visible:outline-none hover:bg-forest-deep hover:text-white active:bg-forest-deep active:text-white disabled:cursor-wait disabled:opacity-65"
         >
           <BookNowIcon className="size-[17px] flex-none" />
           {isSubmitting ? "Submitting..." : "Book Now"}
@@ -523,14 +524,14 @@ export function TripPlanner() {
         {submittedInfo && Object.keys(errors).length === 0 && (
           <small className="text-[0.88rem] text-ink-soft" aria-live="polite">
             {submittedInfo.crmSaved ? "Enquiry submitted. " : "Opening WhatsApp with your details. "}
-            <a
+            <Link
               href={submittedInfo.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-ink underline"
             >
               Continue on WhatsApp
-            </a>
+            </Link>
             .
           </small>
         )}

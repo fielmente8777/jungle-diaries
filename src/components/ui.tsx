@@ -30,7 +30,7 @@ export function Section({
     <section
       className={cx(
         toneClass[tone],
-        "px-(--gutter)",
+        "overflow-x-clip px-(--gutter)",
         tight ? "py-[clamp(48px,6vw,80px)]" : "py-[clamp(64px,9vw,120px)]",
         className,
       )}
@@ -107,9 +107,9 @@ export function Button({ href, variant = "gold", external, className, children }
   const cls = cx(buttonBase, look, className);
   if (external) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      <Link href={href} target="_blank" rel="noopener noreferrer" className={cls}>
         {children}
-      </a>
+      </Link>
     );
   }
   return (
@@ -136,9 +136,9 @@ export function TextLink({
   );
   if (external) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      <Link href={href} target="_blank" rel="noopener noreferrer" className={cls}>
         {children} <span aria-hidden="true">↗</span>
-      </a>
+      </Link>
     );
   }
   return (

@@ -13,8 +13,10 @@ import {
   LuTrees,
   LuWaves,
 } from "react-icons/lu";
-import { PageHero } from "@/components/blocks";
+import { CtaBand, PageHero } from "@/components/blocks";
 import { DestinnDining } from "@/components/destinn-dining";
+import { DestinnRooms } from "@/components/destinn-rooms";
+import { PropertyFaqs, type PropertyFaqItem } from "@/components/property-faqs";
 import { PropertyLocation } from "@/components/property-location";
 import { PropertyOverviewSlider, type PropertySlide } from "@/components/property-overview-slider";
 import { Reviews } from "@/components/reviews";
@@ -85,6 +87,29 @@ const DISTANCES = [
   },
 ];
 
+const DESTINN_FAQS: PropertyFaqItem[] = [
+  {
+    q: "How far is Destinn Dhela Retreat from the Dhela Safari Gate?",
+    a: "Destinn Dhela Retreat is located on Dhela Road in Village Himmatpur Dotiyal, Ramnagar — approximately 8 km from the Dhela Safari Entrance Gate and about 4 km from Ramnagar Railway Station.",
+  },
+  {
+    q: "Is stargazing available during the stay?",
+    a: "Yes. Evening stargazing sessions with astronomical equipment set up on the rooftop are arranged for staying guests.",
+  },
+  {
+    q: "Do you host families and small groups?",
+    a: "Yes. With generous rooms (including 450 sq. ft. categories), private forest-view balconies, a rooftop infinity pool, an indoor games and kitty party area, lift access and ample parking, the retreat suits families and groups.",
+  },
+  {
+    q: "What dining options are available at Destinn Dhela?",
+    a: "You can dine indoors at Sir Jim's Dining or head to the rooftop at Jim's Sky Grill for open-air grilled meals with mountain and greenery views.",
+  },
+  {
+    q: "How do I enquire or confirm a booking?",
+    a: "You can click Plan a trip on this page or message our team on phone or WhatsApp (+91 92582 34040) for room availability, safari planning and rates.",
+  },
+];
+
 const RETREAT_SLIDES: PropertySlide[] = [
   {
     src: "/new-destinn/banner1.webp",
@@ -99,8 +124,12 @@ const RETREAT_SLIDES: PropertySlide[] = [
     alt: "The lawn and illuminated garden walk at Destinn Dhela Retreat at dusk",
   },
   {
-    src: "/destinn/room1.webp",
-    alt: "A Destinn room with timber ceiling and balcony doors",
+    src: "/destinn/exterior.webp",
+    alt: "Destinn Dhela Retreat exterior framed by forest trees near Ramnagar",
+  },
+  {
+    src: "/destinn/rooftop.webp",
+    alt: "Destinn Dhela Retreat rooftop lounge and open-air seating",
   },
   {
     src: "/new-destinn/banner5.webp",
@@ -179,19 +208,19 @@ export default function DestinnPage() {
       />
 
       <Section aria-labelledby="retreat-title">
-        <Container className="grid items-center gap-[clamp(32px,5vw,72px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          <div>
-            <Eyebrow>The retreat</Eyebrow>
+        <Container className="grid grid-cols-1 items-center gap-[clamp(32px,5vw,72px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          <div className="min-w-0">
+            <Eyebrow>Destinn Dhela Retreat</Eyebrow>
             <H2 id="retreat-title" className="mb-[22px]">
-              Room to actually settle in
+              More than a stopover between safaris
             </H2>
             <Lead>
-              Set along Dhela Road about four kilometres from Ramnagar, Destinn Dhela Retreat brings fourteen
-              spacious rooms with forest-facing views and private balconies close to the Dhela Safari Zone.
+              Set along Dhela Road about four kilometres from Ramnagar, Destinn Dhela Retreat surrounds you with open
+              lawns, forest-facing vistas, indoor games and space to slow down close to the Dhela Safari Zone.
             </Lead>
             <Lead className="mt-3.5">
-              Evenings move up to the roof for a swim in the infinity pool, grilled dinner at Jim&apos;s Sky
-              Grill and time under the night sky with astronomical stargazing.
+              Afternoons unfold by the rooftop infinity pool, while evenings bring grilled flavours at Jim&apos;s Sky
+              Grill, Kumaoni meals at Sir Jim&apos;s Dining and stargazing beneath the Corbett sky.
             </Lead>
           </div>
           <PropertyOverviewSlider
@@ -204,7 +233,9 @@ export default function DestinnPage() {
 
       <Gallery data={GalleryProps} tone="forest" />
 
-      <Section tone="paper" aria-labelledby="day-title">
+      <DestinnRooms />
+
+      <Section tone="forest" aria-labelledby="day-title">
         <Container>
           <div className="grid grid-cols-1 items-center gap-x-10 gap-y-4 md:grid-cols-2">
             <div>
@@ -222,7 +253,7 @@ export default function DestinnPage() {
               return (
                 <li
                   key={d.when}
-                  className="group flex min-w-0 flex-col rounded-card border border-line/70 bg-[#FAF6EE] p-6 text-ink shadow-[0_8px_24px_rgba(19,28,21,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-[0_14px_30px_rgba(19,28,21,0.12)]"
+                  className="tone-paper group flex min-w-0 flex-col rounded-card border border-line/70 bg-[#FAF6EE] p-6 text-ink shadow-[0_8px_24px_rgba(19,28,21,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-[0_14px_30px_rgba(19,28,21,0.12)]"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
@@ -359,12 +390,12 @@ export default function DestinnPage() {
         </Container>
       </Section>
 
-      <Reviews
+      <PropertyFaqs
         tone="forest"
-        reviews={DESTINN_REVIEWS}
-        title="Stories from the stay"
-        intro="What guests say after staying at Destinn Dhela Retreat."
-        rating={DESTINN_RATING}
+        eyebrow="Good to know"
+        title="Before you enquire"
+        intro="Quick details on safari distances, stargazing, dining and room facilities at Destinn Dhela Retreat."
+        items={DESTINN_FAQS}
       />
 
       <PropertyLocation
@@ -382,6 +413,23 @@ export default function DestinnPage() {
         mapEmbedUrl="https://maps.google.com/maps?q=Destinn+Dhela+Retreat+by+Jungle+Diaries,+Ramnagar&ll=29.4004007,79.075197&t=&z=15&ie=UTF8&iwloc=B&output=embed"
         mapLinkUrl="https://maps.google.com/?q=Destinn+Dhela+Retreat+by+Jungle+Diaries,+Ramnagar"
         mapTitle="Destinn Dhela Retreat by Jungle Diaries Google Map Location"
+      />
+
+      <Reviews
+        tone="forest"
+        reviews={DESTINN_REVIEWS}
+        title="Stories from the stay"
+        intro="What guests say after staying at Destinn Dhela Retreat."
+        rating={DESTINN_RATING}
+      />
+
+      <CtaBand
+        tone="paper"
+        useModal
+        title="Tell us where you want to go"
+        text="Share your dates and who's travelling. We'll reply on WhatsApp with stays, safari options and rates."
+        href="/contact-us"
+        button="Plan a trip"
       />
     </>
   );

@@ -42,7 +42,7 @@ export function PageHero({
       className={cx(
         "group relative isolate overflow-hidden px-(--gutter)",
         photo && centered
-          ? "tone-photo flex min-h-[520px] flex-col justify-center bg-forest-deep pt-[clamp(90px,10vw,130px)] pb-[clamp(64px,7vw,96px)] sm:min-h-[580px] lg:min-h-[620px]"
+          ? "tone-photo flex min-h-[560px] flex-col justify-center bg-forest-deep pt-[clamp(90px,10vw,130px)] pb-[clamp(64px,7vw,96px)] sm:min-h-[630px] lg:min-h-[680px]"
           : photo
             ? "tone-photo bg-forest-deep pt-[clamp(120px,16vw,210px)] pb-[clamp(48px,6vw,76px)]"
             : "tone-deep pt-[clamp(72px,10vw,132px)] pb-[clamp(48px,6vw,76px)]",
@@ -177,16 +177,27 @@ export function CtaBand({
           </h2>
           <Lead className="mt-4">{text}</Lead>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 max-sm:grid max-sm:w-full max-sm:grid-cols-2 max-sm:gap-2.5">
           {useModal ? (
-            <PlanTripModalButton label={button} />
+            <PlanTripModalButton
+              label={button}
+              className="max-sm:w-full max-sm:justify-center max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[0.78rem] max-[359px]:px-2 max-[359px]:text-[0.72rem]"
+            />
           ) : (
-            <Button href={href}>
+            <Button
+              href={href}
+              className="max-sm:w-full max-sm:justify-center max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[0.78rem] max-[359px]:px-2 max-[359px]:text-[0.72rem]"
+            >
               <LuCompass className="size-[18px] flex-none" aria-hidden="true" />
               {button}
             </Button>
           )}
-          <Button href={whatsappLink(GENERAL_ENQUIRY)} variant="ghost" external>
+          <Button
+            href={whatsappLink(GENERAL_ENQUIRY)}
+            variant="ghost"
+            external
+            className="max-sm:w-full max-sm:justify-center max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[0.78rem] max-[359px]:px-2 max-[359px]:text-[0.72rem]"
+          >
             <WhatsAppIcon />
             WhatsApp us
           </Button>

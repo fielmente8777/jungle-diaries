@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -90,10 +91,10 @@ export function HomeHero() {
 
           <h1
             id="hero-title"
-            className="mx-auto mt-6 text-hero text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.7)]"
+            className="mx-auto mt-6 text-hero max-sm:text-[clamp(1.45rem,6.9vw,2.35rem)] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.7)]"
           >
-            <span className="block">Your journey. Your story.</span>
-            <span className="block">
+            <span className="block max-sm:whitespace-nowrap">Your journey. Your story.</span>
+            <span className="block max-sm:whitespace-nowrap">
               Our <em className="text-marigold italic">wild</em> connection.
             </span>
           </h1>
@@ -459,14 +460,14 @@ export function QuickBookingBar() {
             <div className="px-4 pb-3 text-[0.88rem]" aria-live="polite">
               <p className="text-ink-soft">
                 {submittedInfo.crmSaved ? "Enquiry submitted. " : "Opening WhatsApp with your details. "}
-                <a
+                <Link
                   href={submittedInfo.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold text-ink underline"
                 >
                   Continue on WhatsApp
-                </a>
+                </Link>
                 .
               </p>
             </div>

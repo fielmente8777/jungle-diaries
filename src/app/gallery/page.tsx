@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/blocks";
 import { GalleryView } from "@/components/gallery-view";
 import { Container, Section } from "@/components/ui";
 
@@ -12,30 +13,23 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <>
-      {/* Gallery Header Section */}
-      <section className="tone-deep border-b border-sand-line bg-forest-deep px-(--gutter) pt-[clamp(44px,7vw,84px)] pb-[clamp(32px,5vw,56px)] text-center">
-        <Container>
-          {/* Main Title & Script Subtitle (matching reference) */}
-          <h1 className="font-display text-page font-normal tracking-[0.14em] text-sand uppercase">
-            GALLERY
-          </h1>
-
-          <p className="mt-1 font-hand text-[clamp(1.25rem,1.05rem+0.9vw,1.75rem)] -rotate-1 text-marigold">
-            A Visual Journey
-          </p>
-
-          <p className="mx-auto mt-4 max-w-[56ch] text-lead text-sand-soft">
-            A glimpse of the comfort, beauty, and memories that await. Every photo tells the story of your perfect stay.
-          </p>
-
-          {/* Decorative diamond line divider */}
-          <div className="mt-7 flex items-center justify-center gap-3" aria-hidden="true">
-            <div className="h-px w-20 sm:w-28 bg-sand-line" />
-            <div className="size-1.5 rotate-45 bg-marigold" />
-            <div className="h-px w-20 sm:w-28 bg-sand-line" />
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        crumb="Gallery"
+        eyebrow="Jungle Diaries · A Visual Journey"
+        title={
+          <>
+            <span className="block">
+              A <em className="text-marigold italic">visual</em> journey
+            </span>
+            <span className="block">through our Corbett stays</span>
+          </>
+        }
+        intro="A glimpse of the comfort, beauty, and memories that await. Every photo tells the story of your perfect stay."
+        image="/am-pic/view.webp"
+        imageAlt="Serene property and forest views at Amaltas Villa in Jim Corbett"
+        centered
+        hideCrumb
+      />
 
       {/* Gallery Grid & Filter Section */}
       <Section tone="paper" tight className="pt-10 sm:pt-14">

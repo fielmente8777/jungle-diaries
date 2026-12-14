@@ -168,7 +168,7 @@ export function Reviews({
         </div>
 
         {showFilter && (
-          <div className="mb-7 flex flex-wrap gap-2.5" role="group" aria-label="Filter reviews by stay">
+          <div className="mb-7 flex flex-wrap gap-2.5 max-sm:flex-nowrap max-sm:gap-2" role="group" aria-label="Filter reviews by stay">
             {FILTERS.map((tab) => {
               const active = filter === tab.id;
               return (
@@ -180,7 +180,7 @@ export function Reviews({
                     setActiveIndex(0);
                   }}
                   className={cx(
-                    "inline-flex cursor-pointer items-center rounded-card px-4 py-2 text-[0.9rem] font-semibold transition-colors",
+                    "inline-flex cursor-pointer items-center rounded-card px-4 py-2 text-[0.9rem] font-semibold transition-colors max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[0.8rem] max-[359px]:px-2.5 max-[359px]:text-[0.74rem]",
                     active
                       ? "bg-gold text-gold-ink"
                       : "border border-(--rule) bg-transparent text-inherit hover:border-gold",
@@ -202,7 +202,7 @@ export function Reviews({
           autoplay={{ delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }}
           keyboard={{ enabled: true }}
           spaceBetween={20}
-          slidesPerView={1.12}
+          slidesPerView={1}
           breakpoints={{
             640: { slidesPerView: 2, spaceBetween: 20 },
             1024: { slidesPerView: 3, spaceBetween: 24 },

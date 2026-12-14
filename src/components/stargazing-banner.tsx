@@ -45,7 +45,7 @@ export function StargazingBanner() {
       <div className="signature-experience group relative isolate overflow-hidden border-y border-line bg-[#EADCC0]">
         <div className="signature-experience-image absolute inset-0">
           <Image
-            src="/destinn/banner4.webp"
+            src="/destinn/rooftop-stargazing.jpg"
             alt="Stargazing through astronomical equipment on the rooftop at Destinn Dhela Retreat"
             fill
             sizes="100vw"

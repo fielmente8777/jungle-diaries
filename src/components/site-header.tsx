@@ -94,7 +94,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline justify-between gap-3 border-b border-sand-line px-0.5 py-[13px] no-underline"
+                  className="flex items-baseline justify-between gap-3 border-b border-sand-line px-0.5 py-[13px] no-underline transition-colors duration-200 hover:text-marigold"
                 >
                   <span className={cx("font-display text-[1.45rem] leading-[1.1]", active && "text-marigold")}>
                     {item.label}

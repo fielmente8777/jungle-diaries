@@ -11,12 +11,32 @@ import { Container, cx, Eyebrow, H2, Lead, Section, SliderNavButton } from "./ui
 
 const DINING_SLIDES = [
   {
+    src: "/destinn/dining-sir-jim.webp",
+    alt: "Sir Jim's Dining room and warm hospitality at Destinn Dhela Retreat",
+  },
+  {
     src: "/destinn/restaurant.webp",
     alt: "Sir Jim's Dining multi-cuisine restaurant at Destinn Dhela Retreat",
   },
   {
+    src: "/destinn/ref-gallery-k.webp",
+    alt: "Evening dining lounge and ambient seating at Destinn Dhela Retreat",
+  },
+  {
+    src: "/destinn/new-food-a.webp",
+    alt: "Freshly plated Kumaoni and multi-cuisine courses at Destinn Dhela Retreat",
+  },
+  {
     src: "/destinn/food.webp",
     alt: "Kumaoni dishes and multi-cuisine meals served at Destinn Dhela Retreat",
+  },
+  {
+    src: "/destinn/new-food-b.webp",
+    alt: "Signature culinary spread prepared at Sir Jim's Dining",
+  },
+  {
+    src: "/destinn/new-food-c.webp",
+    alt: "Comfort dining selections served at Destinn Dhela Retreat",
   },
   {
     src: "/destinn/rooftop.webp",
@@ -59,46 +79,50 @@ export function DestinnDining() {
     <Section tone="forest" id="dining" aria-labelledby="eat-title">
       <Container>
         <div className="grid grid-cols-1 items-center gap-[clamp(32px,5vw,64px)] lg:grid-cols-2">
-          <div className="order-2 flex min-w-0 flex-col lg:order-1">
-            <Eyebrow>Food &amp; Togetherness</Eyebrow>
-            <H2 id="eat-title">
-              <span className="block">Good days deserve</span>
-              <span className="block">memorable meals.</span>
-            </H2>
-            <Lead className="mt-5 max-w-[54ch]">
-              Sir Jim&apos;s Dining serves multi-cuisine comfort and Kumaoni flavours, while Jim&apos;s Sky Grill turns
-              dinner into a rooftop evening. Indoor games, gardens and gathering spaces make room for families and
-              small celebrations.
-            </Lead>
+          <div className="flex min-w-0 flex-col max-lg:contents lg:order-1">
+            <div className="max-lg:order-1">
+              <Eyebrow>Food &amp; Togetherness</Eyebrow>
+              <H2 id="eat-title">
+                <span className="block">Good days deserve</span>
+                <span className="block">memorable meals.</span>
+              </H2>
+            </div>
+            <div className="max-lg:order-3">
+              <Lead className="max-w-[54ch] lg:mt-5">
+                Sir Jim&apos;s Dining serves multi-cuisine comfort and Kumaoni flavours, while Jim&apos;s Sky Grill
+                turns dinner into a rooftop evening. Indoor games, gardens and gathering spaces make room for families
+                and small celebrations.
+              </Lead>
 
-            <div className="mt-9 grid gap-7 sm:grid-cols-2">
-              {OUTLETS.map((outlet) => {
-                const Icon = outlet.icon;
-                return (
-                  <div
-                    key={outlet.name}
-                    className={cx("flex min-w-0 flex-col border-t-2 pt-6", outlet.accent)}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="flex size-10 items-center justify-center rounded-full border border-marigold/40 bg-forest-deep text-marigold"
+              <div className="mt-9 grid gap-7 sm:grid-cols-2">
+                {OUTLETS.map((outlet) => {
+                  const Icon = outlet.icon;
+                  return (
+                    <div
+                      key={outlet.name}
+                      className={cx("flex min-w-0 flex-col border-t-2 pt-6", outlet.accent)}
                     >
-                      <Icon className="size-4.5" />
-                    </span>
-                    <h3 className="mt-5 text-h3 text-sand">{outlet.name}</h3>
-                    <span className="mt-1.5 block text-[0.875rem] font-medium italic tracking-[0.04em] text-marigold">
-                      {outlet.subtitle}
-                    </span>
-                    <p className="mt-3 text-base leading-[1.6] text-sand-soft">
-                      {outlet.description}
-                    </p>
-                  </div>
-                );
-              })}
+                      <span
+                        aria-hidden="true"
+                        className="flex size-10 items-center justify-center rounded-full border border-marigold/40 bg-forest-deep text-marigold"
+                      >
+                        <Icon className="size-4.5" />
+                      </span>
+                      <h3 className="mt-5 text-h3 text-sand">{outlet.name}</h3>
+                      <span className="mt-1.5 block text-[0.875rem] font-medium italic tracking-[0.04em] text-marigold">
+                        {outlet.subtitle}
+                      </span>
+                      <p className="mt-3 text-base leading-[1.6] text-sand-soft">
+                        {outlet.description}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          <div className="group relative order-1 h-[340px] w-full min-w-0 overflow-hidden rounded-card bg-forest-deep shadow-[0_18px_42px_rgba(0,0,0,0.28)] sm:h-[440px] lg:order-2 lg:h-[540px]">
+          <div className="group relative h-[340px] w-full min-w-0 overflow-hidden rounded-card bg-forest-deep shadow-[0_18px_42px_rgba(0,0,0,0.28)] max-lg:order-2 sm:h-[440px] lg:order-2 lg:h-[540px]">
             <Swiper
               modules={[Autoplay, Keyboard]}
               loop

@@ -13,7 +13,9 @@ import {
 } from "react-icons/lu";
 import { AboutBeliefShowcase } from "@/components/about-belief-showcase";
 import { PageHero } from "@/components/blocks";
-import { Container, Eyebrow, H2, Lead, Section } from "@/components/ui";
+import { PlanTripModalButton } from "@/components/plan-trip-modal";
+import { Button, Container, Eyebrow, H2, Lead, Section, WhatsAppIcon } from "@/components/ui";
+import { GENERAL_ENQUIRY, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us & Our Team",
@@ -158,23 +160,25 @@ export default function AboutPage() {
                   key={person.name}
                   className="group flex min-w-0 flex-col rounded-card border border-line/70 bg-[#FAF6EE] p-[clamp(24px,2.8vw,32px)] shadow-[0_6px_20px_rgba(19,28,21,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_14px_30px_rgba(19,28,21,0.12)]"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex min-w-0 items-start gap-3.5">
+                  <div className="flex items-start justify-between gap-4 max-sm:grid max-sm:grid-cols-[auto_minmax(0,1fr)_auto] max-sm:gap-x-3 max-sm:gap-y-2">
+                    <div className="flex min-w-0 items-start gap-3.5 max-sm:contents">
                       <span
                         aria-hidden="true"
-                        className="mt-0.5 flex size-11 flex-none items-center justify-center rounded-full border border-gold/40 bg-paper text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink"
+                        className="mt-0.5 flex size-11 flex-none items-center justify-center rounded-full border border-gold/40 bg-paper text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink max-sm:col-start-1 max-sm:row-start-1 max-sm:mt-0"
                       >
                         <Icon className="size-4.5" />
                       </span>
-                      <div className="min-w-0">
-                        <h3 className="text-h3 leading-[1.2] text-ink">{person.name}</h3>
-                        <span className="mt-1.5 block text-label leading-[1.4] font-semibold tracking-[0.12em] text-(--eyebrow) uppercase">
+                      <div className="min-w-0 max-sm:contents">
+                        <h3 className="text-h3 leading-[1.2] text-ink max-sm:col-start-2 max-sm:row-start-1 max-sm:self-center">
+                          {person.name}
+                        </h3>
+                        <span className="mt-1.5 block text-label leading-[1.4] font-semibold tracking-[0.12em] text-(--eyebrow) uppercase max-sm:col-span-full max-sm:row-start-2 max-sm:mt-1">
                           {person.role}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex-none text-right">
+                    <div className="flex-none text-right max-sm:col-start-3 max-sm:row-start-1">
                       <span className="inline-flex items-baseline leading-none text-ink tabular-nums">
                         <span className="font-display text-[1.75rem] sm:text-[1.95rem]">
                           {baseYears}
@@ -200,6 +204,32 @@ export default function AboutPage() {
                 </article>
               );
             })}
+          </div>
+
+          {/* Framed CTA inside Team section so sand padding cleanly separates it from dark green Footer */}
+          <div className="tone-forest mt-[clamp(36px,5vw,56px)] grid items-center gap-x-10 gap-y-6 rounded-card border border-gold/35 bg-forest p-[clamp(24px,3.5vw,40px)] text-sand shadow-[0_14px_34px_rgba(19,28,21,0.16)] md:grid-cols-[minmax(0,1fr)_auto]">
+            <div>
+              <Eyebrow>Plan with our team</Eyebrow>
+              <h3 className="text-h2 text-sand">Tell us where you want to go</h3>
+              <p className="mt-2.5 max-w-[54ch] text-lead text-sand-soft">
+                Share your dates and who&apos;s travelling. Our Corbett team will reply on WhatsApp with stays, safari options and rates.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 max-sm:grid max-sm:w-full max-sm:grid-cols-2 max-sm:gap-2.5">
+              <PlanTripModalButton
+                label="Plan a trip"
+                className="max-sm:w-full max-sm:justify-center max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[0.78rem] max-[359px]:px-2 max-[359px]:text-[0.72rem]"
+              />
+              <Button
+                href={whatsappLink(GENERAL_ENQUIRY)}
+                variant="ghost"
+                external
+                className="max-sm:w-full max-sm:justify-center max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[0.78rem] max-[359px]:px-2 max-[359px]:text-[0.72rem]"
+              >
+                <WhatsAppIcon />
+                WhatsApp us
+              </Button>
+            </div>
           </div>
         </Container>
       </Section>

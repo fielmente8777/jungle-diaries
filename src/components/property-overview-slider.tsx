@@ -28,7 +28,7 @@ export function PropertyOverviewSlider({
   const [activeSlide, setActiveSlide] = useState(0);
 
   return (
-    <figure className="group relative m-0">
+    <figure className="group relative m-0 w-full min-w-0 max-sm:mb-6">
       <div className="relative aspect-[3/2] w-full overflow-hidden rounded-card bg-forest shadow-[0_14px_34px_rgba(19,28,21,0.12)]">
         <Swiper
           modules={[Autoplay, Keyboard]}
@@ -103,7 +103,7 @@ export function PropertyOverviewSlider({
         )}
       </div>
 
-      <figcaption className="absolute right-2.5 bottom-[-22px] z-20 max-w-[calc(100%-20px)] rounded-card bg-paper px-3.5 py-1.5 shadow-[0_6px_20px_rgba(0,0,0,.12)] lg:-right-1.5">
+      <figcaption className="absolute right-2.5 bottom-[-22px] z-20 max-w-[calc(100%-20px)] rounded-card bg-paper px-3.5 py-1.5 shadow-[0_6px_20px_rgba(0,0,0,.12)] max-sm:bottom-[-38px] lg:-right-1.5">
         <Note>{note}</Note>
       </figcaption>
     </figure>

@@ -17,7 +17,8 @@ import {
 } from "react-icons/lu";
 import { AmaltasRooms, type AmaltasRoom } from "@/components/amaltas-rooms";
 import { AmaltasVillaSlider } from "@/components/amaltas-villa-slider";
-import { PageHero } from "@/components/blocks";
+import { CtaBand, PageHero } from "@/components/blocks";
+import { PropertyFaqs, type PropertyFaqItem } from "@/components/property-faqs";
 import { PropertyLocation } from "@/components/property-location";
 import { Reviews } from "@/components/reviews";
 import {
@@ -52,8 +53,9 @@ const ROOMS: AmaltasRoom[] = [
       "/amaltas/b-room1.jpg",
       "/amaltas/b-room2.jpg",
       "/amaltas/b-room3.jpg",
+      "/amaltas/b-room5.webp",
+      "/amaltas/b-room6.webp",
       "/amaltas/b-room4.jpg",
-      "/amaltas/Bijrani Room.png",
     ],
   },
   {
@@ -66,7 +68,6 @@ const ROOMS: AmaltasRoom[] = [
       "/amaltas/du-room1.jpg",
       "/amaltas/du-room2.jpg",
       "/amaltas/du-room3.jpg",
-      "/amaltas/durgadevi-room.png",
     ],
   },
   {
@@ -79,7 +80,10 @@ const ROOMS: AmaltasRoom[] = [
       "/amaltas/d-room1.jpg",
       "/amaltas/d-room2.jpg",
       "/amaltas/d-room3.jpg",
+      "/amaltas/d-room7.webp",
       "/amaltas/d-room4.jpg",
+      "/amaltas/d-room8.webp",
+      "/amaltas/d-room9.webp",
       "/amaltas/d-romm5.jpg",
     ],
   },
@@ -97,7 +101,7 @@ const ROOMS: AmaltasRoom[] = [
     description:
       "Ground-level suite opening directly onto lush private garden space, ideal for quiet reading and tea.",
     tags: ["King bed", "Garden patio", "Private entrance"],
-    images: ["/amaltas/j-room1.jpeg", "/amaltas/j-room2.jpeg"],
+    images: ["/amaltas/j-room.jpeg", "/amaltas/j-room3.jpeg"],
   },
 ];
 
@@ -147,6 +151,29 @@ const VILLA_ACTIVITIES = [
   { label: "Taxis for local sightseeing", icon: LuCar },
   { label: "Forest views and nature around the property", icon: LuTrees },
   { label: "Evening bonfire in winter", icon: LuFlame },
+];
+
+const AMALTAS_FAQS: PropertyFaqItem[] = [
+  {
+    q: "How far is Amaltas Villa from the Corbett safari gates?",
+    a: "Amaltas Villa sits on Dhela Road in Himmatpur Dotiyal, Ramnagar — about 7 km from the Dhela Safari Gate and well positioned for Corbett's year-round Dhela and Jhirna zones.",
+  },
+  {
+    q: "Can we book the whole villa for a family or group stay?",
+    a: "Yes. With five named forest rooms — Bijrani, Durgadevi, Dhikala, Sitabani and Jhirna — plus a dining room seating 12, small groups and families can reserve the entire villa.",
+  },
+  {
+    q: "What dining and facilities are available at the property?",
+    a: "Guests enjoy freshly prepared home-style meals in the dining room, a swimming pool, forest-view terrace, outdoor seating and games, free Wi-Fi, ample parking and 24×7 genset power backup.",
+  },
+  {
+    q: "Do you help arrange jungle safaris and local sightseeing?",
+    a: "Yes. Our team helps plan jungle safaris in Jim Corbett National Park based on season and availability, arranges taxis for local sightseeing, and hosts winter evening bonfires.",
+  },
+  {
+    q: "How do I enquire or confirm a stay at Amaltas Villa?",
+    a: "You can click Plan a trip anywhere on this page or reach our team on phone or WhatsApp (+91 92582 34040) for dates, whole-villa bookings and rates.",
+  },
 ];
 
 export default function AmaltasPage() {
@@ -199,8 +226,8 @@ export default function AmaltasPage() {
           </>
         }
         intro="Five rooms, a pool, a forest-view terrace and a dining room for twelve. A slower, more personal way to experience Jim Corbett."
-        image="/amaltas/dining-image.jpg"
-        imageAlt="Amaltas Villa's pool terrace and lit verandas at dusk"
+        image="/am-pic/view-b.jpg"
+        imageAlt="Amaltas Villa stone facade, gardens and Corbett greenery view"
         logo={{
           src: amaltasLogo,
           alt: "Amaltas by Jungle Diaries",
@@ -211,8 +238,8 @@ export default function AmaltasPage() {
       />
 
       <Section aria-labelledby="villa-title">
-        <Container className="grid items-center gap-[clamp(32px,5vw,72px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          <div>
+        <Container className="grid grid-cols-1 items-center gap-[clamp(32px,5vw,72px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          <div className="min-w-0">
             <Eyebrow>The villa</Eyebrow>
             <H2 id="villa-title" className="mb-[22px]">
               Not every getaway needs an itinerary.
@@ -401,12 +428,12 @@ export default function AmaltasPage() {
         </Container>
       </Section>
 
-      <Reviews
+      <PropertyFaqs
         tone="forest"
-        reviews={AMALTAS_REVIEWS}
-        title="Stories from the stay"
-        intro="What guests say after a few slow days at Amaltas."
-        rating={AMALTAS_RATING}
+        eyebrow="Good to know"
+        title="Before you enquire"
+        intro="Answers to the most common questions about rooms, safari gates, meals and whole-villa bookings at Amaltas."
+        items={AMALTAS_FAQS}
       />
 
       <PropertyLocation
@@ -425,6 +452,23 @@ export default function AmaltasPage() {
         mapEmbedUrl="https://maps.google.com/maps?q=The%20Amaltas%20Villa%20by%20Jungle%20Diaries%2C%20Dhela%20Road%2C%20Himmatpur%20Dotiyal%2C%20Ramnagar%2C%20Uttarakhand%20244715&t=&z=15&ie=UTF8&iwloc=&output=embed"
         mapLinkUrl="https://maps.google.com/?q=The%20Amaltas%20Villa%20by%20Jungle%20Diaries%2C%20Dhela%20Road%2C%20Himmatpur%20Dotiyal%2C%20Ramnagar%2C%20Uttarakhand%20244715"
         mapTitle="Amaltas Villa by Jungle Diaries Google Map Location"
+      />
+
+      <Reviews
+        tone="forest"
+        reviews={AMALTAS_REVIEWS}
+        title="Stories from the stay"
+        intro="What guests say after a few slow days at Amaltas."
+        rating={AMALTAS_RATING}
+      />
+
+      <CtaBand
+        tone="paper"
+        useModal
+        title="Tell us where you want to go"
+        text="Share your dates and who's travelling. We'll reply on WhatsApp with stays, safari options and rates."
+        href="/contact-us"
+        button="Plan a trip"
       />
     </>
   );
