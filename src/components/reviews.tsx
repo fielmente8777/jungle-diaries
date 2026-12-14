@@ -7,7 +7,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import type { Review, StayProperty } from "@/lib/reviews";
-import { Container, cx, Eyebrow, Section, TextLink } from "./ui";
+import { Container, cx, Eyebrow, Section, SliderNavButton, TextLink } from "./ui";
 
 function StarIcon({ className = "size-4" }: { className?: string }) {
   return (
@@ -286,23 +286,35 @@ export function Reviews({
         </Swiper>
 
         {visibleReviews.length > 1 && (
-          <div className="mt-6 flex items-center justify-center gap-2" aria-label="Review slide pagination">
-            {visibleReviews.map((r, idx) => {
-              const active = idx === activeIndex;
-              return (
-                <button
-                  key={`${r.property}-${r.name}-dot`}
-                  type="button"
-                  onClick={() => (swiper?.params.loop ? swiper.slideToLoop(idx) : swiper?.slideTo(idx))}
-                  aria-label={`View review ${idx + 1}`}
-                  aria-current={active ? "true" : undefined}
-                  className={cx(
-                    "h-2 cursor-pointer rounded-full transition-all duration-300",
-                    active ? "w-6 bg-gold" : "w-2 bg-current opacity-30 hover:opacity-60",
-                  )}
-                />
-              );
-            })}
+          <div className="mt-6 flex items-center justify-center gap-4" aria-label="Review slide pagination">
+            <SliderNavButton
+              direction="prev"
+              onClick={() => swiper?.slidePrev()}
+              label="Previous review"
+            />
+            <div className="flex items-center gap-2">
+              {visibleReviews.map((r, idx) => {
+                const active = idx === activeIndex;
+                return (
+                  <button
+                    key={`${r.property}-${r.name}-dot`}
+                    type="button"
+                    onClick={() => (swiper?.params.loop ? swiper.slideToLoop(idx) : swiper?.slideTo(idx))}
+                    aria-label={`View review ${idx + 1}`}
+                    aria-current={active ? "true" : undefined}
+                    className={cx(
+                      "h-2 cursor-pointer rounded-full transition-all duration-300",
+                      active ? "w-6 bg-gold" : "w-2 bg-current opacity-30 hover:opacity-60",
+                    )}
+                  />
+                );
+              })}
+            </div>
+            <SliderNavButton
+              direction="next"
+              onClick={() => swiper?.slideNext()}
+              label="Next review"
+            />
           </div>
         )}
 

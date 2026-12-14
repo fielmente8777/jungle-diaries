@@ -6,7 +6,7 @@ import { Autoplay, Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
-import { Container, cx, Eyebrow, H2, Lead, Section, TextLink } from "./ui";
+import { Container, cx, Eyebrow, H2, Lead, Section, SliderNavButton, TextLink } from "./ui";
 
 type AboutSlide = {
   src: string;
@@ -89,6 +89,19 @@ export function AboutSection({ tone = "forest" }: { tone?: AboutTone }) {
               </SwiperSlide>
             ))}
           </Swiper>
+
+          <SliderNavButton
+            direction="prev"
+            onClick={() => swiper?.slidePrev()}
+            label="Previous About Us photo"
+            className="absolute top-1/2 left-3.5 z-20 -translate-y-1/2"
+          />
+          <SliderNavButton
+            direction="next"
+            onClick={() => swiper?.slideNext()}
+            label="Next About Us photo"
+            className="absolute top-1/2 right-3.5 z-20 -translate-y-1/2"
+          />
 
           <div
             className="absolute inset-x-0 bottom-4 z-10 flex items-center justify-center gap-2.5"

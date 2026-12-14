@@ -16,19 +16,36 @@ type PageHeroProps = {
   logo?: { src: StaticImageData | string; alt: string; height: number; width?: number };
   wordmark?: string;
   note?: ReactNode;
+  centered?: boolean;
+  hideCrumb?: boolean;
   children?: ReactNode;
 };
 
-export function PageHero({ crumb, eyebrow, title, intro, image, imageAlt = "", logo, wordmark, note, children }: PageHeroProps) {
+export function PageHero({
+  crumb,
+  eyebrow,
+  title,
+  intro,
+  image,
+  imageAlt = "",
+  logo,
+  wordmark,
+  note,
+  centered = false,
+  hideCrumb = false,
+  children,
+}: PageHeroProps) {
   const photo = Boolean(image);
   return (
     <section
       aria-labelledby="page-title"
       className={cx(
         "group relative isolate overflow-hidden px-(--gutter)",
-        photo
-          ? "tone-photo bg-forest-deep pt-[clamp(120px,16vw,210px)] pb-[clamp(48px,6vw,76px)]"
-          : "tone-deep pt-[clamp(72px,10vw,132px)] pb-[clamp(48px,6vw,76px)]",
+        photo && centered
+          ? "tone-photo flex min-h-[520px] flex-col justify-center bg-forest-deep pt-[clamp(90px,10vw,130px)] pb-[clamp(64px,7vw,96px)] sm:min-h-[580px] lg:min-h-[620px]"
+          : photo
+            ? "tone-photo bg-forest-deep pt-[clamp(120px,16vw,210px)] pb-[clamp(48px,6vw,76px)]"
+            : "tone-deep pt-[clamp(72px,10vw,132px)] pb-[clamp(48px,6vw,76px)]",
       )}
     >
       {image && (
@@ -42,40 +59,67 @@ export function PageHero({ crumb, eyebrow, title, intro, image, imageAlt = "", l
           className="-z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
       )}
-      <Container>
-        <nav aria-label="Breadcrumb" className="mb-[26px] flex flex-wrap gap-2 text-[0.85rem] text-(--soft)">
-          <Link href="/" className="no-underline opacity-80 hover:underline hover:opacity-100">
-            Home
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{crumb}</span>
-        </nav>
-        {logo && (
-          <span className="mb-[22px] inline-block overflow-hidden rounded-card">
-            {typeof logo.src === "string" ? (
-              <Image
-                src={logo.src}
-                alt={logo.alt}
-                width={logo.width ?? Math.round((logo.height * 972) / 583)}
-                height={logo.height}
-                style={{ height: logo.height, width: "auto" }}
-              />
-            ) : (
-              <Image src={logo.src} alt={logo.alt} style={{ height: logo.height, width: "auto" }} />
-            )}
-          </span>
-        )}
-        <p className="mb-4 text-[0.875rem] font-semibold tracking-[0.16em] text-(--eyebrow) uppercase sm:text-[1rem]">
-          {eyebrow}
-        </p>
-        <h1 id="page-title" className="max-w-[16ch] text-page drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
-          {title}
-        </h1>
-        <p className="mt-[22px] max-w-[56ch] text-lead text-(--soft) drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
-          {intro}
-        </p>
-        {note && <Note className="mt-[22px]">{note}</Note>}
-        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+      <Container className={centered ? "relative z-10 my-auto text-center" : undefined}>
+        <div className={centered ? "mx-auto max-w-[920px]" : undefined}>
+          {!hideCrumb && (
+            <nav aria-label="Breadcrumb" className="mb-[26px] flex flex-wrap gap-2 text-[0.85rem] text-(--soft)">
+              <Link href="/" className="no-underline opacity-80 hover:underline hover:opacity-100">
+                Home
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{crumb}</span>
+            </nav>
+          )}
+          {logo && (
+            <div className={centered ? "mb-5 flex justify-center" : "mb-[22px]"}>
+              <span className="inline-block overflow-hidden rounded-card">
+                {typeof logo.src === "string" ? (
+                  <Image
+                    src={logo.src}
+                    alt={logo.alt}
+                    width={logo.width ?? Math.round((logo.height * 972) / 583)}
+                    height={logo.height}
+                    style={{ height: logo.height, width: "auto" }}
+                  />
+                ) : (
+                  <Image src={logo.src} alt={logo.alt} style={{ height: logo.height, width: "auto" }} />
+                )}
+              </span>
+            </div>
+          )}
+          {centered ? (
+            <>
+              <p className="inline-flex min-h-[34px] items-center rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-[12px] sm:text-[12px]">
+                {eyebrow}
+              </p>
+              <h1
+                id="page-title"
+                className="mx-auto mt-6 text-hero text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.7)]"
+              >
+                {title}
+              </h1>
+              <p className="mx-auto mt-5 max-w-[58ch] text-lead text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
+                {intro}
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="mb-4 text-[0.875rem] font-semibold tracking-[0.16em] text-(--eyebrow) uppercase sm:text-[1rem]">
+                {eyebrow}
+              </p>
+              <h1 id="page-title" className="max-w-[16ch] text-page drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
+                {title}
+              </h1>
+              <p className="mt-[22px] max-w-[56ch] text-lead text-(--soft) drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
+                {intro}
+              </p>
+            </>
+          )}
+          {note && <Note className={centered ? "mx-auto mt-[22px]" : "mt-[22px]"}>{note}</Note>}
+          {children && (
+            <div className={cx("mt-8 flex flex-wrap gap-3", centered && "justify-center")}>{children}</div>
+          )}
+        </div>
       </Container>
       {wordmark && (
         <span

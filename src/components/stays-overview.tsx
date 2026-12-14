@@ -51,7 +51,7 @@ const STAYS: Stay[] = [
       { icon: FaWaterLadder, big: "Pool", small: "and a terrace with forest views" },
       { icon: FaFire, big: "Bonfire", small: "on winter evenings" },
     ],
-    cta: "Explore Amaltas",
+    cta: "Explore Amaltas Villa",
   },
   {
     href: "/destinn-dhela-retreat",
@@ -70,7 +70,7 @@ const STAYS: Stay[] = [
       { icon: FaPersonSwimming, big: "Rooftop", small: "infinity pool and Jim's Sky Grill" },
       { icon: FaMoon, big: "Stargazing", small: "with astronomical equipment" },
     ],
-    cta: "Explore Destinn",
+    cta: "Explore Destinn Dhela",
   },
 ];
 
@@ -123,7 +123,7 @@ export function StaysOverview({ tone = "paper-2" }: { tone?: StaysTone }) {
                 </span>
               </figure>
               <div className="flex flex-1 flex-col p-[clamp(24px,3vw,34px)]">
-                <span className="text-label font-semibold tracking-[0.14em] text-(--eyebrow) uppercase">
+                <span className="text-[0.875rem] font-semibold tracking-[0.16em] text-(--eyebrow) uppercase sm:text-[1rem]">
                   {stay.kind}
                 </span>
                 <h3 className="mt-2 text-h3">
@@ -145,10 +145,10 @@ export function StaysOverview({ tone = "paper-2" }: { tone?: StaysTone }) {
                           aria-hidden="true"
                         />
                         <div className="min-w-0">
-                          <b className="block font-display text-[1.28rem] leading-[1.15] font-normal text-ink tabular-nums">
+                          <b className="block font-display text-[1.25rem] leading-[1.2] font-normal text-ink tabular-nums">
                             {fact.big}
                           </b>
-                          <span className="mt-0.5 block text-small leading-[1.4] text-ink-soft">{fact.small}</span>
+                          <span className="mt-0.5 block text-[0.9375rem] leading-[1.45] text-ink-soft sm:text-base">{fact.small}</span>
                         </div>
                       </li>
                     );

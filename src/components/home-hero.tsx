@@ -251,7 +251,7 @@ export function QuickBookingBar() {
                     if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                   }}
                   aria-label="Full Name"
-                  className="w-full min-w-0 bg-transparent text-[0.94rem] text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
+                  className="w-full min-w-0 bg-transparent text-base text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
                 />
               </label>
               {errors.name && <p className="mt-1.5 px-1 text-[0.8rem] text-[#B91C1C]">{errors.name}</p>}
@@ -294,7 +294,7 @@ export function QuickBookingBar() {
                     if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
                   }}
                   aria-label="Phone Number"
-                  className="w-full min-w-0 bg-transparent text-[0.94rem] text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
+                  className="w-full min-w-0 bg-transparent text-base text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
                 />
               </div>
               {errors.phone && <p className="mt-1.5 px-1 text-[0.8rem] text-[#B91C1C]">{errors.phone}</p>}
@@ -318,7 +318,7 @@ export function QuickBookingBar() {
                     if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                   }}
                   aria-label="Email ID"
-                  className="w-full min-w-0 bg-transparent text-[0.94rem] text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
+                  className="w-full min-w-0 bg-transparent text-base text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
                 />
               </label>
               {errors.email && <p className="mt-1.5 px-1 text-[0.8rem] text-[#B91C1C]">{errors.email}</p>}
@@ -338,7 +338,7 @@ export function QuickBookingBar() {
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <FaUsers className="size-4 flex-none text-ink" aria-hidden="true" />
-                  <span className="truncate text-[0.94rem] text-ink">{guestSummary}</span>
+                  <span className="truncate text-base text-ink">{guestSummary}</span>
                 </span>
                 <LuChevronDown
                   className={cx("size-4 flex-none text-ink-soft transition-transform", guestsOpen && "rotate-180")}
@@ -439,7 +439,7 @@ export function QuickBookingBar() {
                   autoComplete="off"
                   ariaLabelledBy="hero-title"
                   popperClassName="!z-50"
-                  className="w-full min-w-0 cursor-pointer bg-transparent text-[0.94rem] text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
+                  className="w-full min-w-0 cursor-pointer bg-transparent text-base text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
                 />
               </div>
               {errors.dates && <p className="mt-1.5 px-1 text-[0.8rem] text-[#B91C1C]">{errors.dates}</p>}

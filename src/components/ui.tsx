@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 
 type Tone = "paper" | "paper-2" | "forest" | "deep";
 
@@ -175,6 +176,33 @@ export function BookNowIcon({ className = "size-[17px] flex-none" }: { className
     <svg viewBox="0 0 17 17" fill="currentColor" aria-hidden="true" className={className}>
       <path d="M0 14.1667C0 15.5833 1.08333 16.6667 2.5 16.6667H14.1667C15.5833 16.6667 16.6667 15.5833 16.6667 14.1667V7.5H0V14.1667ZM14.1667 1.66667H12.5V0.833333C12.5 0.333333 12.1667 0 11.6667 0C11.1667 0 10.8333 0.333333 10.8333 0.833333V1.66667H5.83333V0.833333C5.83333 0.333333 5.5 0 5 0C4.5 0 4.16667 0.333333 4.16667 0.833333V1.66667H2.5C1.08333 1.66667 0 2.75 0 4.16667V5.83333H16.6667V4.16667C16.6667 2.75 15.5833 1.66667 14.1667 1.66667Z" />
     </svg>
+  );
+}
+
+export function SliderNavButton({
+  direction,
+  onClick,
+  label,
+  className,
+}: {
+  direction: "prev" | "next";
+  onClick: () => void;
+  label: string;
+  className?: string;
+}) {
+  const Icon = direction === "prev" ? LuArrowLeft : LuArrowRight;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className={cx(
+        "flex size-9 cursor-pointer items-center justify-center rounded-full bg-white text-ink shadow-md transition-transform duration-200 hover:scale-105 active:scale-95",
+        className,
+      )}
+    >
+      <Icon className="size-4" aria-hidden="true" />
+    </button>
   );
 }
 
