@@ -1,0 +1,174 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { LuFlame, LuUtensils } from "react-icons/lu";
+import { Autoplay, Keyboard } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
+import "swiper/css";
+import { Container, cx, Eyebrow, H2, Lead, Section, SliderNavButton } from "./ui";
+
+const DINING_SLIDES = [
+  {
+    src: "/destinn/restaurant.webp",
+    alt: "Sir Jim's Dining multi-cuisine restaurant at Destinn Dhela Retreat",
+  },
+  {
+    src: "/destinn/food.webp",
+    alt: "Kumaoni dishes and multi-cuisine meals served at Destinn Dhela Retreat",
+  },
+  {
+    src: "/destinn/rooftop.webp",
+    alt: "Jim's Sky Grill rooftop dining overlooking forests and mountains",
+  },
+  {
+    src: "/destinn/sports.webp",
+    alt: "Indoor games and family gathering lounge at Destinn Dhela Retreat",
+  },
+  {
+    src: "/destinn/garden.webp",
+    alt: "Garden gathering spaces illuminated in the evening at Destinn Dhela Retreat",
+  },
+];
+
+const OUTLETS = [
+  {
+    name: "Sir Jim's Dining",
+    subtitle: "Multi-cuisine · 30 covers",
+    icon: LuUtensils,
+    accent: "border-sand-line",
+    description:
+      "Kumaoni local dishes alongside Indian, Mughlai, Chinese and South Indian favourites, built to work for families and mixed groups alike.",
+  },
+  {
+    name: "Jim's Sky Grill",
+    subtitle: "Rooftop grill · about 35 covers",
+    icon: LuFlame,
+    accent: "border-marigold",
+    description:
+      "Grilled delicacies served on the roof with panoramic mountain and greenery views — Destinn Dhela's signature evening setting.",
+  },
+];
+
+export function DestinnDining() {
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  return (
+    <Section tone="forest" id="dining" aria-labelledby="eat-title">
+      <Container>
+        <div className="grid grid-cols-1 items-center gap-[clamp(32px,5vw,64px)] lg:grid-cols-2">
+          <div className="order-2 flex min-w-0 flex-col lg:order-1">
+            <Eyebrow>Food &amp; Togetherness</Eyebrow>
+            <H2 id="eat-title">
+              <span className="block">Good days deserve</span>
+              <span className="block">memorable meals.</span>
+            </H2>
+            <Lead className="mt-5 max-w-[54ch]">
+              Sir Jim&apos;s Dining serves multi-cuisine comfort and Kumaoni flavours, while Jim&apos;s Sky Grill turns
+              dinner into a rooftop evening. Indoor games, gardens and gathering spaces make room for families and
+              small celebrations.
+            </Lead>
+
+            <div className="mt-9 grid gap-7 sm:grid-cols-2">
+              {OUTLETS.map((outlet) => {
+                const Icon = outlet.icon;
+                return (
+                  <div
+                    key={outlet.name}
+                    className={cx("flex min-w-0 flex-col border-t-2 pt-6", outlet.accent)}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="flex size-10 items-center justify-center rounded-full border border-marigold/40 bg-forest-deep text-marigold"
+                    >
+                      <Icon className="size-4.5" />
+                    </span>
+                    <h3 className="mt-5 text-h3 text-sand">{outlet.name}</h3>
+                    <span className="mt-1.5 block text-[0.875rem] font-medium italic tracking-[0.04em] text-marigold">
+                      {outlet.subtitle}
+                    </span>
+                    <p className="mt-3 text-base leading-[1.6] text-sand-soft">
+                      {outlet.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="group relative order-1 h-[340px] w-full min-w-0 overflow-hidden rounded-card bg-forest-deep shadow-[0_18px_42px_rgba(0,0,0,0.28)] sm:h-[440px] lg:order-2 lg:h-[540px]">
+            <Swiper
+              modules={[Autoplay, Keyboard]}
+              loop
+              speed={700}
+              slidesPerView={1}
+              spaceBetween={0}
+              grabCursor
+              keyboard={{ enabled: true }}
+              autoplay={{ delay: 3800, disableOnInteraction: false, pauseOnMouseEnter: true }}
+              onSwiper={(instance) => {
+                setSwiper(instance);
+                setActiveIndex(instance.realIndex);
+              }}
+              onSlideChange={(instance) => setActiveIndex(instance.realIndex)}
+              className="h-full w-full select-none [&_img]:pointer-events-none [&_img]:select-none"
+            >
+              {DINING_SLIDES.map((slide, idx) => (
+                <SwiperSlide key={slide.src} className="relative h-full w-full overflow-hidden">
+                  <div className="relative h-full w-full overflow-hidden">
+                    <Image
+                      src={slide.src}
+                      alt={slide.alt}
+                      fill
+                      preload={idx === 0}
+                      draggable={false}
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+
+            <SliderNavButton
+              direction="prev"
+              onClick={() => swiper?.slidePrev()}
+              label="Previous dining photo"
+              className="absolute top-1/2 left-3.5 z-20 -translate-y-1/2"
+            />
+            <SliderNavButton
+              direction="next"
+              onClick={() => swiper?.slideNext()}
+              label="Next dining photo"
+              className="absolute top-1/2 right-3.5 z-20 -translate-y-1/2"
+            />
+
+            <div
+              className="absolute inset-x-0 bottom-4 z-20 flex items-center justify-center gap-2"
+              aria-label="Dining photo pagination"
+            >
+              {DINING_SLIDES.map((_, idx) => {
+                const active = idx === activeIndex;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => swiper?.slideToLoop(idx)}
+                    aria-label={`View dining photo ${idx + 1}`}
+                    aria-current={active ? "true" : undefined}
+                    className={cx(
+                      "h-2 cursor-pointer rounded-full transition-all duration-300",
+                      active ? "w-6 bg-white shadow-sm" : "w-2 bg-white/55 hover:bg-white/85",
+                    )}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}

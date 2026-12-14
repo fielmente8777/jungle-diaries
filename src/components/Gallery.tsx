@@ -1,109 +1,112 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-
-
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay, Keyboard } from "swiper/modules";
+import { EffectCoverflow, Navigation, Autoplay, Keyboard } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
-
+import type { GalleryProps } from "@/app/amaltas-villa/pagedata";
+import { Container, Eyebrow, H2, Lead, Section, SliderNavButton } from "./ui";
 import "swiper/css";
-import "swiper/css/navigation";
 import "swiper/css/autoplay";
-import { Section } from "./sectionComponants";
-import { BtnNextIcon, BtnPrevIcon } from "@/utils/icons";
-import { GalleryProps } from "@/app/amaltas-villa/pagedata";
+import "swiper/css/effect-coverflow";
 
-interface Props {
+export function Gallery({
+  data,
+  tone = "paper",
+}: {
   data: GalleryProps;
-}
-
-export const Gallery: React.FC<Props> = ({ data }) => {
+  tone?: "paper" | "paper-2" | "forest" | "deep";
+}) {
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
-  const images = data?.images || [];
 
-  // Ensure enough slides for a seamless infinite loop across 4+ columns
-  const displayImages =
-    images.length > 0 && images.length < 8 ? [...images, ...images] : images;
+  if (!data?.images?.length) return null;
 
   return (
-    <Section sectionClassName="overflow-hidden bg-paper" defaultPadding={false}>
-      <div className="relative w-full h-[280px] min-[400px]:h-[320px] sm:h-[350px] lg:h-[400px] xl:h-[420px] overflow-hidden group">
-        <Swiper
-          modules={[Navigation, Autoplay, Keyboard]}
-          loop={displayImages.length > 1}
-          speed={800}
-          grabCursor={true}
-          keyboard={{ enabled: true }}
-          autoplay={{
-            delay: 3500,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true,
-          }}
-          breakpoints={{
-            0: {
-              slidesPerView: 1,
-              spaceBetween: 0,
-            },
-            640: {
-              slidesPerView: 2,
-              spaceBetween: 0,
-            },
-            1024: {
-              slidesPerView: 3,
-              spaceBetween: 0,
-            },
-            1280: {
-              slidesPerView: 4,
-              spaceBetween: 0,
-            },
-          }}
-          onSwiper={(swiper) => setSwiperInstance(swiper)}
-          className="w-full h-full select-none [&_img]:pointer-events-none [&_img]:select-none"
-        >
-          {displayImages.map((src, index) => (
-            <SwiperSlide key={`${src}-${index}`} className="relative w-full h-full">
-              <div className="relative w-full h-full overflow-hidden group/slide">
-                <Image
-                  src={src}
-                  alt={`Destinn Dhela Gallery Showcase ${(index % images.length) + 1}`}
-                  fill
-                  draggable={false}
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover/slide:scale-105"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                  priority={index < 4}
-                />
-                <div className="absolute inset-0 bg-black/10 group-hover/slide:bg-black/0 transition-colors pointer-events-none" />
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+    <Section
+      id="gallery"
+      tone={tone}
+      aria-labelledby="property-gallery-title"
+      className="overflow-hidden border-b border-(--rule) py-10 sm:py-14"
+    >
+      <Container>
+        <div className="mb-7 text-center sm:mb-9">
+          <Eyebrow>{data.tag}</Eyebrow>
+          <H2 id="property-gallery-title" className="mt-1">
+            {data.heading}
+          </H2>
+          {data.subtext && (
+            <Lead className="mx-auto mt-3">
+              {data.subtext}
+            </Lead>
+          )}
+        </div>
 
-        {/* Manual Navigation Controls (Previous & Next Buttons) */}
-        {displayImages.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={() => swiperInstance?.slidePrev()}
-              aria-label="Previous gallery photo"
-              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer flex items-center justify-center drop-shadow-xl opacity-90 sm:opacity-0 group-hover:opacity-100 hover:brightness-110"
-            >
-              <BtnPrevIcon />
-            </button>
-            <button
-              type="button"
-              onClick={() => swiperInstance?.slideNext()}
-              aria-label="Next gallery photo"
-              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer flex items-center justify-center drop-shadow-xl opacity-90 sm:opacity-0 group-hover:opacity-100 hover:brightness-110"
-            >
-              <BtnNextIcon />
-            </button>
-          </>
-        )}
-      </div>
+        <div className="gallery-carousel">
+          <Swiper
+            modules={[EffectCoverflow, Navigation, Autoplay, Keyboard]}
+            onSwiper={setSwiperInstance}
+            effect="coverflow"
+            grabCursor
+            centeredSlides
+            loop={data.images.length >= 4}
+            speed={800}
+            preventInteractionOnTransition
+            keyboard={{ enabled: true }}
+            coverflowEffect={{
+              rotate: 0,
+              stretch: "24%",
+              depth: 260,
+              modifier: 2.2,
+              slideShadows: false,
+            }}
+            slidesPerView={1}
+            breakpoints={{
+              0: { slidesPerView: 1, spaceBetween: 0 },
+              640: { slidesPerView: 1.15, spaceBetween: 10 },
+              768: { slidesPerView: 1.35, spaceBetween: 20 },
+              1024: { slidesPerView: 1.38, spaceBetween: 24 },
+            }}
+            autoplay={{ delay: 3000, disableOnInteraction: false }}
+            className="w-full !overflow-visible select-none [&_img]:pointer-events-none [&_img]:select-none"
+          >
+            {data.images.map((src, index) => (
+              <SwiperSlide key={src} className="flex items-center justify-center">
+                <div className="group/slide relative aspect-[16/10] w-full overflow-hidden rounded-card shadow-lg [transform:translateZ(0)]">
+                  <Image
+                    src={src}
+                    alt={`${data.heading} ${index + 1}`}
+                    fill
+                    loading="eager"
+                    sizes="(max-width: 767px) 100vw, 720px"
+                    className="rounded-card object-cover transition-transform duration-700 ease-out group-hover/slide:scale-105"
+                    draggable={false}
+                  />
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+
+          {data.images.length > 1 && (
+            <>
+              <SliderNavButton
+                direction="prev"
+                onClick={() => swiperInstance?.slidePrev()}
+                label="Previous gallery photo"
+                className="gallery-control--prev absolute top-1/2 z-50 -translate-y-1/2"
+              />
+              <SliderNavButton
+                direction="next"
+                onClick={() => swiperInstance?.slideNext()}
+                label="Next gallery photo"
+                className="gallery-control--next absolute top-1/2 z-50 -translate-y-1/2"
+              />
+            </>
+          )}
+        </div>
+      </Container>
     </Section>
   );
-};
+}
 
 export default Gallery;

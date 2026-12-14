@@ -7,7 +7,7 @@ export interface GalleryProps {
 
 export const GalleryProps = {
   tag: "EXPLORE GALLERY",
-  heading: "A Glimpse Of Destinn Dhela",
+  heading: "A Glimpse Of Amaltas Villa",
   subtext: "Every space, moment and detail, captured.",
   images: [
     "/amaltas/gallery-s1.jpg",

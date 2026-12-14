@@ -1,22 +1,32 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { LuExternalLink } from "react-icons/lu";
+import {
+  LuBinoculars,
+  LuCar,
+  LuCompass,
+  LuFlame,
+  LuHeart,
+  LuHouse,
+  LuSparkles,
+  LuSun,
+  LuTrees,
+  LuUsers,
+  LuUtensils,
+  LuWaves,
+  LuWifi,
+  LuZap,
+} from "react-icons/lu";
 import { AmaltasRooms, type AmaltasRoom } from "@/components/amaltas-rooms";
+import { AmaltasVillaSlider } from "@/components/amaltas-villa-slider";
 import { PageHero } from "@/components/blocks";
+import { PropertyLocation } from "@/components/property-location";
 import { Reviews } from "@/components/reviews";
 import {
-  BookNowIcon,
-  Button,
   Container,
   Eyebrow,
   H2,
   JsonLd,
-  Label,
   Lead,
-  Note,
   Section,
-  TextLink,
-  Ticks,
 } from "@/components/ui";
 import amaltasLogo from "@/images/amaltas-logo.png";
 import { AMALTAS_EMAIL, LINKS, PHONES, siteUrl } from "@/lib/site";
@@ -92,12 +102,51 @@ const ROOMS: AmaltasRoom[] = [
 ];
 
 const FOR_WHOM = [
-  "Couples",
-  "Families",
-  "Friends & small groups",
-  "Wildlife & nature lovers",
-  "Weekend travellers",
-  "Slow travel & digital detox",
+  {
+    title: "Couples",
+    detail: "Quiet balconies, unhurried breakfasts and sunsets by the pool.",
+    icon: LuHeart,
+  },
+  {
+    title: "Families",
+    detail: "Five forest-named rooms and home-cooked meals everyone enjoys.",
+    icon: LuUsers,
+  },
+  {
+    title: "Friends & small groups",
+    detail: "Share a wing or gather in the dining room and lawn together.",
+    icon: LuSparkles,
+  },
+  {
+    title: "Wildlife & nature lovers",
+    detail: "Close to Corbett's Dhela and Jhirna gates with a naturalist team.",
+    icon: LuBinoculars,
+  },
+  {
+    title: "Weekend travellers",
+    detail: "An easy escape from the city to trade traffic for birdsong.",
+    icon: LuCompass,
+  },
+  {
+    title: "Slow travel & digital detox",
+    detail: "Long veranda mornings, winter bonfires and forest stillness.",
+    icon: LuTrees,
+  },
+];
+
+const VILLA_AMENITIES = [
+  { label: "Swimming pool and forest-view terrace", icon: LuWaves },
+  { label: "Dining room seating 12, freshly prepared meals", icon: LuUtensils },
+  { label: "Outdoor seating and outdoor games", icon: LuSun },
+  { label: "Free Wi-Fi and ample parking", icon: LuWifi },
+  { label: "24×7 power backup by genset", icon: LuZap },
+];
+
+const VILLA_ACTIVITIES = [
+  { label: "Help arranging jungle safaris in Jim Corbett National Park", icon: LuBinoculars },
+  { label: "Taxis for local sightseeing", icon: LuCar },
+  { label: "Forest views and nature around the property", icon: LuTrees },
+  { label: "Evening bonfire in winter", icon: LuFlame },
 ];
 
 export default function AmaltasPage() {
@@ -141,7 +190,14 @@ export default function AmaltasPage() {
       <PageHero
         crumb="Amaltas Villa"
         eyebrow="Boutique villa · Himmatpur Dotiyal, Dhela Road"
-        title="An intimate forest escape in Corbett"
+        title={
+          <>
+            <span className="block">An intimate forest</span>
+            <span className="block">
+              <em className="text-marigold italic">escape</em> in Corbett
+            </span>
+          </>
+        }
         intro="Five rooms, a pool, a forest-view terrace and a dining room for twelve. A slower, more personal way to experience Jim Corbett."
         image="/amaltas/dining-image.jpg"
         imageAlt="Amaltas Villa's pool terrace and lit verandas at dusk"
@@ -150,16 +206,9 @@ export default function AmaltasPage() {
           alt: "Amaltas by Jungle Diaries",
           height: 88,
         }}
-      >
-        <Button href="/contact-us#amaltas">
-          <BookNowIcon className="size-[17px] flex-none" />
-          Enquire about Amaltas
-        </Button>
-        <Button href={LINKS.amaltasSite} variant="ghost" external>
-          <LuExternalLink className="size-[18px] flex-none" aria-hidden="true" />
-          amaltasvilla.com ↗
-        </Button>
-      </PageHero>
+        centered
+        hideCrumb
+      />
 
       <Section aria-labelledby="villa-title">
         <Container className="grid items-center gap-[clamp(32px,5vw,72px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
@@ -178,34 +227,23 @@ export default function AmaltasPage() {
               simply do less. The forest sets the pace.
             </Lead>
           </div>
-          <figure className="group relative m-0">
-            <div className="overflow-hidden rounded-card">
-              <Image
-                src="/amaltas/image2.jpg"
-                alt="The stone cottage and pool at Amaltas Villa"
-                width={1440}
-                height={800}
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                className="aspect-[3/2] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-              />
-            </div>
-            <figcaption className="absolute right-2.5 bottom-[-22px] max-w-[calc(100%-20px)] rounded-card bg-paper px-3.5 py-1.5 shadow-[0_6px_20px_rgba(0,0,0,.12)] lg:-right-1.5">
-              <Note>Wake up slowly. The forest isn&apos;t going anywhere.</Note>
-            </figcaption>
-          </figure>
+          <AmaltasVillaSlider />
         </Container>
       </Section>
 
-      <Section tone="forest" id="rooms" aria-labelledby="rooms-title">
+      <Gallery data={GalleryProps} tone="forest" />
+
+      <Section tone="paper" id="rooms" aria-labelledby="rooms-title">
         <Container>
-          <div className="mb-[30px] flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <div className="mb-[36px] grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
             <div>
               <Eyebrow>Rooms</Eyebrow>
-              <H2 id="rooms-title" className="max-w-[14ch]">
-                Five rooms, named for the forests of Corbett
+              <H2 id="rooms-title">
+                <span className="block">Five rooms, named for</span>
+                <span className="block">the forests of Corbett</span>
               </H2>
             </div>
-            <p className="max-w-[46ch] text-(--soft)">
+            <p className="max-w-[46ch] self-center text-[18px] leading-[1.6] text-(--soft) md:justify-self-end md:pt-4">
               Five room types and a small inventory on purpose, so there are
               fewer guests, more attention and quieter rooms.
             </p>
@@ -215,88 +253,153 @@ export default function AmaltasPage() {
         </Container>
       </Section>
 
-      <Section aria-label="Facilities and location">
-        <Container className="grid gap-[clamp(24px,4vw,56px)] md:grid-cols-3">
-          <div>
-            <Label>At the villa</Label>
-            <Ticks
-              items={[
-                "Swimming pool and forest-view terrace",
-                "Dining room seating 12, freshly prepared meals",
-                "Outdoor seating and outdoor games",
-                "Free Wi-Fi and ample parking",
-                "24×7 power backup by genset",
-              ]}
-            />
-          </div>
-          <div>
-            <Label>Things to do</Label>
-            <Ticks
-              items={[
-                "Help arranging jungle safaris in Jim Corbett National Park",
-                "Taxis for local sightseeing",
-                "Forest views and nature around the property",
-                "Evening bonfire in winter",
-              ]}
-            />
-            <TextLink href="/safaris" className="mt-4 inline-block">
-              Which safari zone? →
-            </TextLink>
-          </div>
-          <div>
-            <Label>Find us</Label>
-            <address className="leading-normal not-italic">
-              Himmatpur Dotiyal, Dhela Road,
-              <br />
-              Ramnagar, Uttarakhand
-            </address>
-            <div className="mt-3 grid gap-1 font-semibold tabular-nums">
-              {PHONES.map((phone) => (
-                <span key={phone}>
-                  <a href={`tel:${phone.replace(/[\s-]/g, "")}`} className="hover:underline">
-                    {phone}
-                  </a>
-                </span>
-              ))}
-            </div>
-            <a
-              href={`mailto:${AMALTAS_EMAIL}`}
-              className="mt-1 block break-all hover:underline"
-            >
-              {AMALTAS_EMAIL}
-            </a>
-            <div className="mt-4 flex flex-wrap gap-x-[22px] gap-y-2.5">
-              <TextLink href="/contact-us#amaltas">Enquire</TextLink>
-              <TextLink href={LINKS.amaltasInstagram} external>
-                Instagram
-              </TextLink>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      <Section tone="forest" aria-labelledby="whom-title">
+      <Section tone="forest" aria-labelledby="facilities-title">
         <Container>
-          <Eyebrow>Who stays here</Eyebrow>
-          <H2 id="whom-title">Made for people who&apos;d rather slow down</H2>
-          <ul className="mt-[26px] flex flex-wrap gap-2.5">
-            {FOR_WHOM.map((w) => (
-              <li
-                key={w}
-                className="rounded-card border border-sand-line px-[18px] pt-3 pb-2.5 font-display text-[clamp(1.15rem,1rem+0.6vw,1.5rem)] leading-none"
-              >
-                {w}
-              </li>
-            ))}
-          </ul>
-          <Lead className="mt-[26px]">
-            Want the whole villa? Talk to us about booking all five rooms for a
-            family gathering or a small group.
-          </Lead>
+          <div className="grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-2">
+            <div>
+              <Eyebrow>At Amaltas</Eyebrow>
+              <H2 id="facilities-title">Comfort inside, forest outside</H2>
+            </div>
+            <Lead className="m-0 max-w-[46ch] md:justify-self-end">
+              Every essential waiting at the villa, plus safaris, sightseeing and winter bonfires arranged for your stay.
+            </Lead>
+          </div>
+
+          <div className="mt-[clamp(28px,4vw,44px)] grid gap-[clamp(20px,3vw,32px)] md:grid-cols-2">
+            <article className="tone-paper group flex min-w-0 flex-col rounded-card border border-line/70 bg-[#FAF6EE] p-[clamp(24px,3vw,34px)] shadow-[0_8px_24px_rgba(19,28,21,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_14px_30px_rgba(19,28,21,0.12)]">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="text-label font-semibold tracking-[0.16em] text-(--eyebrow) uppercase">
+                    At the villa
+                  </span>
+                  <h3 className="mt-1.5 text-h3 text-ink">Inside the property</h3>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="flex size-11 flex-none items-center justify-center rounded-full border border-gold/40 bg-paper text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink"
+                >
+                  <LuHouse className="size-5" />
+                </span>
+              </div>
+
+              <ul className="mt-6 grid gap-3">
+                {VILLA_AMENITIES.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li
+                      key={item.label}
+                      className="group/item flex items-center gap-3.5 rounded-card border border-line/60 bg-paper/55 px-4 py-3 transition-all duration-200 hover:translate-x-1.5 hover:border-gold hover:bg-paper hover:shadow-xs"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex size-9 flex-none items-center justify-center rounded-full border border-gold/35 bg-[#FAF6EE] text-(--eyebrow) transition-colors duration-200 group-hover/item:border-gold group-hover/item:bg-gold group-hover/item:text-gold-ink"
+                      >
+                        <Icon className="size-4" />
+                      </span>
+                      <span className="text-base font-medium leading-[1.45] text-ink">
+                        {item.label}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </article>
+
+            <article className="tone-paper group flex min-w-0 flex-col rounded-card border border-line/70 bg-[#FAF6EE] p-[clamp(24px,3vw,34px)] shadow-[0_8px_24px_rgba(19,28,21,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_14px_30px_rgba(19,28,21,0.12)]">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="text-label font-semibold tracking-[0.16em] text-(--eyebrow) uppercase">
+                    Things to do
+                  </span>
+                  <h3 className="mt-1.5 text-h3 text-ink">Experiences in Corbett</h3>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="flex size-11 flex-none items-center justify-center rounded-full border border-gold/40 bg-paper text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink"
+                >
+                  <LuCompass className="size-5" />
+                </span>
+              </div>
+
+              <ul className="mt-6 grid flex-1 gap-3">
+                {VILLA_ACTIVITIES.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li
+                      key={item.label}
+                      className="group/item flex items-center gap-3.5 rounded-card border border-line/60 bg-paper/55 px-4 py-3 transition-all duration-200 hover:translate-x-1.5 hover:border-gold hover:bg-paper hover:shadow-xs"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex size-9 flex-none items-center justify-center rounded-full border border-gold/35 bg-[#FAF6EE] text-(--eyebrow) transition-colors duration-200 group-hover/item:border-gold group-hover/item:bg-gold group-hover/item:text-gold-ink"
+                      >
+                        <Icon className="size-4" />
+                      </span>
+                      <span className="text-base font-medium leading-[1.45] text-ink">
+                        {item.label}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </article>
+          </div>
         </Container>
       </Section>
 
-      <Gallery data={GalleryProps} />
+      <Section tone="paper" aria-labelledby="whom-title">
+        <Container>
+          <div className="grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-2">
+            <div>
+              <Eyebrow>Who stays here</Eyebrow>
+              <H2 id="whom-title">Made for people who&apos;d rather slow down</H2>
+            </div>
+            <Lead className="m-0 max-w-[46ch] md:justify-self-end">
+              Five rooms and quiet grounds make Amaltas feel more like a private forest home than a busy resort.
+            </Lead>
+          </div>
+
+          <ul className="mt-[clamp(28px,4vw,44px)] grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {FOR_WHOM.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <li
+                  key={item.title}
+                  className="group flex flex-col rounded-card border border-line/70 bg-[#FAF6EE] p-6 text-ink shadow-[0_8px_24px_rgba(19,28,21,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-[0_14px_30px_rgba(19,28,21,0.12)]"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="flex size-11 flex-none items-center justify-center rounded-full border border-gold/40 bg-paper text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink"
+                    >
+                      <Icon className="size-5" />
+                    </span>
+                    <span className="font-display text-[1.1rem] text-(--eyebrow)/80 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-display text-[1.35rem] leading-[1.2] text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-base leading-[1.6] text-ink-soft">
+                    {item.detail}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="mt-6 flex flex-col gap-3 rounded-card border border-line/70 bg-[#FAF6EE] px-6 py-5 text-ink shadow-[0_6px_20px_rgba(19,28,21,0.06)] sm:flex-row sm:items-center sm:justify-between">
+            <span className="inline-flex w-fit flex-none items-center rounded-full bg-forest px-3.5 py-1.5 text-[0.75rem] font-semibold tracking-[0.14em] text-marigold uppercase">
+              Whole villa · 5 rooms
+            </span>
+            <p className="m-0 text-base font-medium leading-[1.6] text-ink sm:text-right">
+              Want the whole villa? Talk to us about booking all five rooms for a
+              family gathering or a small group.
+            </p>
+          </div>
+        </Container>
+      </Section>
 
       <Reviews
         tone="forest"
@@ -304,6 +407,24 @@ export default function AmaltasPage() {
         title="Stories from the stay"
         intro="What guests say after a few slow days at Amaltas."
         rating={AMALTAS_RATING}
+      />
+
+      <PropertyLocation
+        tone="paper"
+        eyebrow="Location"
+        title="Close to Jim Corbett Safari Gates — Dhela & Jhirna Zones"
+        subtext="Set on Dhela Road in Himmatpur Dotiyal — far from town traffic, yet close to Corbett's year-round safari gates."
+        address="Himmatpur Dotiyal, Dhela Road, Ramnagar, Jim Corbett, Uttarakhand 244715"
+        distances={[
+          { place: "Dhela Safari Gate", distance: "≈ 7 km" },
+          { place: "Garjiya Devi Temple", distance: "≈ 10 km" },
+          { place: "Ramnagar Railway Station", distance: "≈ 12 km" },
+          { place: "Pantnagar Airport", distance: "≈ 80 km" },
+          { place: "Delhi NCR", distance: "≈ 250 km · 5.5 hrs" },
+        ]}
+        mapEmbedUrl="https://maps.google.com/maps?q=The%20Amaltas%20Villa%20by%20Jungle%20Diaries%2C%20Dhela%20Road%2C%20Himmatpur%20Dotiyal%2C%20Ramnagar%2C%20Uttarakhand%20244715&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        mapLinkUrl="https://maps.google.com/?q=The%20Amaltas%20Villa%20by%20Jungle%20Diaries%2C%20Dhela%20Road%2C%20Himmatpur%20Dotiyal%2C%20Ramnagar%2C%20Uttarakhand%20244715"
+        mapTitle="Amaltas Villa by Jungle Diaries Google Map Location"
       />
     </>
   );

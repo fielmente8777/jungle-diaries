@@ -199,3 +199,131 @@
     transform: translateY(0);
   }
 }
+
+.gallery-carousel {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  padding-block: 16px;
+  isolation: isolate;
+}
+.gallery-carousel .swiper-slide {
+  backface-visibility: hidden;
+}
+.gallery-carousel .swiper-slide > div {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.gallery-carousel .swiper-slide-active > div {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (min-width: 640px) {
+  .gallery-carousel .swiper-slide-prev > div,
+  .gallery-carousel .swiper-slide-next > div {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+.gallery-control--prev {
+  left: 15%;
+}
+.gallery-control--next {
+  right: 15%;
+}
+@media (max-width: 1023px) {
+  .gallery-control--prev {
+    left: 14%;
+  }
+  .gallery-control--next {
+    right: 14%;
+  }
+}
+@media (max-width: 767px) {
+  .gallery-control--prev {
+    left: 10%;
+  }
+  .gallery-control--next {
+    right: 10%;
+  }
+}
+@media (max-width: 639px) {
+  .gallery-control--prev {
+    left: 8px;
+  }
+  .gallery-control--next {
+    right: 8px;
+  }
+}
+
+.signature-experience {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  height: 480px;
+}
+.signature-experience-fade {
+  background: linear-gradient(
+    90deg,
+    #EADCC0 0%,
+    #EADCC0 22%,
+    #EADCC0ef 31%,
+    #EADCC0a3 42%,
+    #EADCC018 56%,
+    transparent 68%
+  );
+}
+@media (min-width: 1601px) {
+  .signature-experience-fade {
+    background: linear-gradient(
+      90deg,
+      #EADCC0 0%,
+      #EADCC0 calc(50% - 448px),
+      #EADCC0ef calc(50% - 304px),
+      #EADCC0a3 calc(50% - 128px),
+      #EADCC018 calc(50% + 96px),
+      transparent calc(50% + 288px)
+    );
+  }
+}
+@media (max-width: 1023px) {
+  .signature-experience {
+    height: 650px;
+  }
+  .signature-experience-image {
+    top: auto;
+    height: 54%;
+  }
+  .signature-experience-fade {
+    background: linear-gradient(
+      180deg,
+      #EADCC0 0%,
+      #EADCC0 40%,
+      #EADCC0f2 48%,
+      #EADCC050 64%,
+      transparent 76%
+    );
+  }
+  .signature-experience-copy {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 639px) {
+  .signature-experience {
+    height: 630px;
+  }
+  .signature-experience-copy {
+    padding-top: 32px;
+  }
+  .signature-experience-fade {
+    background: linear-gradient(
+      180deg,
+      #EADCC0 0%,
+      #EADCC0 45%,
+      #EADCC0e8 54%,
+      #EADCC040 70%,
+      transparent 85%
+    );
+  }
+}

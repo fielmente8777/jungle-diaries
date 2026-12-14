@@ -1,24 +1,34 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { LuExternalLink } from "react-icons/lu";
+import {
+  LuBed,
+  LuBinoculars,
+  LuBuilding2,
+  LuCar,
+  LuFlame,
+  LuMapPin,
+  LuMoon,
+  LuPlane,
+  LuSparkles,
+  LuTrainFront,
+  LuTrees,
+  LuWaves,
+} from "react-icons/lu";
 import { PageHero } from "@/components/blocks";
+import { DestinnDining } from "@/components/destinn-dining";
+import { PropertyLocation } from "@/components/property-location";
+import { PropertyOverviewSlider, type PropertySlide } from "@/components/property-overview-slider";
 import { Reviews } from "@/components/reviews";
+import { StargazingBanner } from "@/components/stargazing-banner";
 import { DESTINN_RATING, DESTINN_REVIEWS } from "@/lib/reviews";
 import {
-  BookNowIcon,
-  Button,
   Container,
   Eyebrow,
   H2,
   JsonLd,
-  Label,
   Lead,
-  Note,
   Section,
-  TextLink,
-  Ticks,
 } from "@/components/ui";
-import { DESTINN_EMAIL, LINKS, PHONES, siteUrl } from "@/lib/site";
+import { LINKS, PHONES, siteUrl } from "@/lib/site";
 import { GalleryProps } from "./pagedata";
 import Gallery from "@/components/Gallery";
 
@@ -32,33 +42,77 @@ export const metadata: Metadata = {
 const DAY = [
   {
     when: "Dawn",
+    icon: LuBinoculars,
     title: "Safari at Dhela",
     text: "The Dhela Safari Entrance Gate is about 8 km away. We help arrange safaris and local sightseeing.",
   },
   {
     when: "Afternoon",
+    icon: LuWaves,
     title: "Rooftop infinity pool",
     text: "Swim with mountain and greenery views, or settle into the indoor games area.",
   },
   {
     when: "Evening",
+    icon: LuFlame,
     title: "Dinner on the roof",
     text: "Grilled food at Jim's Sky Grill, or a sit-down meal at Sir Jim's Dining.",
   },
   {
     when: "Night",
+    icon: LuMoon,
     title: "Stargazing",
     text: "Look up through astronomical equipment set up for guests.",
   },
 ];
 
+const RETREAT_FEATURES = [
+  { label: "14 rooms, including 450 sq. ft. categories", icon: LuBed },
+  { label: "Forest-facing views and private balconies", icon: LuTrees },
+  { label: "Rooftop infinity pool", icon: LuWaves },
+  { label: "Kitty party and indoor games area", icon: LuSparkles },
+  { label: "Lift access and ample parking", icon: LuCar },
+];
+
 const DISTANCES = [
-  { place: "Ramnagar Railway Station", km: "≈ 4 km" },
-  { place: "Dhela Safari Entrance Gate", km: "≈ 8 km" },
+  { place: "Ramnagar Railway Station", km: "≈ 4 km", icon: LuTrainFront },
+  { place: "Dhela Safari Entrance Gate", km: "≈ 8 km", icon: LuBinoculars },
   {
     place: "Pantnagar Airport",
     km: "≈ 85 km",
     note: "subject to road and traffic",
+    icon: LuPlane,
+  },
+];
+
+const RETREAT_SLIDES: PropertySlide[] = [
+  {
+    src: "/new-destinn/banner1.webp",
+    alt: "Destinn Dhela Retreat scenic forest and property view in Jim Corbett",
+  },
+  {
+    src: "/new-destinn/banner2.webp",
+    alt: "Destinn Dhela Retreat rooftop infinity pool overlooking the greenery",
+  },
+  {
+    src: "/destinn/garden.webp",
+    alt: "The lawn and illuminated garden walk at Destinn Dhela Retreat at dusk",
+  },
+  {
+    src: "/destinn/room1.webp",
+    alt: "A Destinn room with timber ceiling and balcony doors",
+  },
+  {
+    src: "/new-destinn/banner5.webp",
+    alt: "Destinn Dhela Retreat illuminated in the forest evening",
+  },
+  {
+    src: "/new-destinn/banner-new-dx.webp",
+    alt: "Destinn Dhela Retreat nature view near Dhela safari zone",
+  },
+  {
+    src: "/new-destinn/banner-new-dy.webp",
+    alt: "Destinn Dhela Retreat evening ambiance under the Corbett sky",
   },
 ];
 
@@ -103,7 +157,14 @@ export default function DestinnPage() {
       <PageHero
         crumb="Destinn Dhela Retreat"
         eyebrow="Nature retreat · about 4 km from Ramnagar"
-        title="Stay close to the wild. Stay close to comfort."
+        title={
+          <>
+            <span className="block">Stay close to the wild.</span>
+            <span className="block">
+              Stay close to <em className="text-marigold italic">comfort.</em>
+            </span>
+          </>
+        }
         intro="Fourteen spacious rooms near the Dhela Safari Zone, with a rooftop infinity pool, two restaurants and stargazing at night."
         image="/destinn/banner2.webp"
         imageAlt="Destinn's rooftop terrace and infinity pool with forest views at sunset"
@@ -113,218 +174,190 @@ export default function DestinnPage() {
           height: 60,
           width: 228,
         }}
-      >
-        <Button href="/contact-us#destinn">
-          <BookNowIcon className="size-[17px] flex-none" />
-          Enquire about Destinn
-        </Button>
-        <Button href={LINKS.destinnSite} variant="ghost" external>
-          <LuExternalLink className="size-[18px] flex-none" aria-hidden="true" />
-          destindhellaretreat.com ↗
-        </Button>
-      </PageHero>
+        centered
+        hideCrumb
+      />
 
       <Section aria-labelledby="retreat-title">
-        <Container>
-          <div className="mb-[clamp(36px,5vw,56px)] grid items-end gap-[clamp(24px,5vw,72px)] lg:grid-cols-2">
-            <div>
-              <Eyebrow>The retreat</Eyebrow>
-              <H2 id="retreat-title">Room to actually settle in</H2>
-            </div>
+        <Container className="grid items-center gap-[clamp(32px,5vw,72px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          <div>
+            <Eyebrow>The retreat</Eyebrow>
+            <H2 id="retreat-title" className="mb-[22px]">
+              Room to actually settle in
+            </H2>
             <Lead>
-              Rooms come with forest-facing views and private balconies, with
-              lift access and plenty of parking. Evenings move up to the roof
-              for a swim, dinner at the grill and time with the stars.
+              Set along Dhela Road about four kilometres from Ramnagar, Destinn Dhela Retreat brings fourteen
+              spacious rooms with forest-facing views and private balconies close to the Dhela Safari Zone.
+            </Lead>
+            <Lead className="mt-3.5">
+              Evenings move up to the roof for a swim in the infinity pool, grilled dinner at Jim&apos;s Sky
+              Grill and time under the night sky with astronomical stargazing.
             </Lead>
           </div>
-          <div className="grid grid-cols-2 gap-[clamp(10px,1.4vw,16px)] md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-            <div className="relative col-span-2 aspect-video overflow-hidden rounded-card md:col-span-1 md:aspect-[2/1]">
-              <Image
-                src="/destinn/garden.webp"
-                alt="The lawn and illuminated garden walk at Destinn Dhela Retreat at dusk"
-                fill
-                sizes="(min-width: 768px) 63vw, 100vw"
-                className="object-cover transition-transform duration-500 ease-out hover:scale-105"
-              />
-            </div>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-card md:col-start-1 md:row-start-2 md:aspect-video">
-              <Image
-                src="/destinn/room1.webp"
-                alt="A Destinn room with timber ceiling and balcony doors"
-                fill
-                sizes="(min-width: 768px) 63vw, 50vw"
-                className="object-cover transition-transform duration-500 ease-out hover:scale-105"
-              />
-            </div>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-card md:col-start-2 md:row-span-2 md:row-start-1 md:aspect-auto">
-              <Image
-                src="/destinn/banner5.webp"
-                alt="Destinn Dhela Retreat building illuminated at sunset"
-                fill
-                sizes="(min-width: 768px) 37vw, 50vw"
-                className="object-cover transition-transform duration-500 ease-out hover:scale-105"
-              />
-            </div>
-          </div>
+          <PropertyOverviewSlider
+            slides={RETREAT_SLIDES}
+            note="Close to the forest gate, made for unhurried evenings."
+            labelPrefix="retreat"
+          />
         </Container>
       </Section>
 
-      <Section tone="forest" aria-labelledby="day-title">
+      <Gallery data={GalleryProps} tone="forest" />
+
+      <Section tone="paper" aria-labelledby="day-title">
         <Container>
-          <Eyebrow>A day at Destinn</Eyebrow>
-          <H2 id="day-title" className="mb-[clamp(32px,4vw,48px)]">
-            From safari to stargazing
-          </H2>
-          <ol className="grid border-t border-sand-line sm:grid-cols-2 lg:grid-cols-4">
-            {DAY.map((d, i) => (
-              <li
-                key={d.when}
-                className={[
-                  "min-w-0 pt-[22px] pr-6 pb-1",
-                  i > 0
-                    ? "max-sm:mt-[18px] max-sm:border-t max-sm:border-sand-line"
-                    : "",
-                  i % 2 === 1 ? "sm:border-l sm:border-sand-line sm:pl-6" : "",
-                  i >= 2
-                    ? "sm:max-lg:mt-[18px] sm:max-lg:border-t sm:max-lg:border-sand-line"
-                    : "",
-                  i === 2 ? "lg:border-l lg:border-sand-line lg:pl-6" : "",
-                ].join(" ")}
-              >
-                <span className="font-hand text-[0.875rem] text-marigold">
-                  {d.when}
-                </span>
-                <h3 className="mt-1.5 mb-2 text-[1.25rem] leading-[1.3]">
-                  {d.title}
-                </h3>
-                <p className="text-small text-sand-soft">{d.text}</p>
-              </li>
-            ))}
+          <div className="grid grid-cols-1 items-center gap-x-10 gap-y-4 md:grid-cols-2">
+            <div>
+              <Eyebrow>A day at Destinn</Eyebrow>
+              <H2 id="day-title">From safari to stargazing</H2>
+            </div>
+            <Lead className="m-0 max-w-[46ch] md:justify-self-end">
+              Start early at the forest gate, cool off on the roof by afternoon and dine beneath the open night sky.
+            </Lead>
+          </div>
+
+          <ol className="mt-[clamp(28px,4vw,44px)] grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {DAY.map((d, i) => {
+              const Icon = d.icon;
+              return (
+                <li
+                  key={d.when}
+                  className="group flex min-w-0 flex-col rounded-card border border-line/70 bg-[#FAF6EE] p-6 text-ink shadow-[0_8px_24px_rgba(19,28,21,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-[0_14px_30px_rgba(19,28,21,0.12)]"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="flex size-11 flex-none items-center justify-center rounded-full border border-gold/40 bg-paper text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink"
+                    >
+                      <Icon className="size-5" />
+                    </span>
+                    <span className="font-hand text-[1rem] text-(--eyebrow)">
+                      0{i + 1} · {d.when}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 font-display text-[1.35rem] leading-[1.2] text-ink">
+                    {d.title}
+                  </h3>
+                  <p className="mt-2 text-base leading-[1.6] text-ink-soft">
+                    {d.text}
+                  </p>
+                </li>
+              );
+            })}
           </ol>
-
-          <div className="group relative isolate mt-[clamp(48px,6vw,80px)] flex min-h-80 items-end overflow-hidden rounded-card">
-            <Image
-              src="/destinn/banner4.webp"
-              alt="Astronomical telescope and bonfire on the rooftop under the evening sky at Destinn"
-              fill
-              sizes="(min-width: 1248px) 1200px, 100vw"
-              className="-z-20 object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-            />
-            <div
-              aria-hidden="true"
-              className="scrim-bottom absolute inset-0 -z-10"
-            />
-            <div className="tone-photo max-w-[640px] p-[clamp(22px,4vw,44px)]">
-              <Note>A signature Destinn evening</Note>
-              <h2 className="mt-1.5 mb-2.5 text-h3">
-                After the forest goes quiet, the sky takes over.
-              </h2>
-              <p className="text-photo-soft">
-                On clear nights the rooftop becomes a place to study the sky,
-                with equipment set up for guests.
-              </p>
-            </div>
-          </div>
         </Container>
       </Section>
 
-      <Section aria-labelledby="eat-title">
+      <StargazingBanner />
+
+      <DestinnDining />
+
+      <Section tone="paper" aria-labelledby="retreat-details-title">
         <Container>
-          <Eyebrow>Food</Eyebrow>
-          <H2 id="eat-title" className="mb-[clamp(32px,4vw,48px)]">
-            Two places to eat
-          </H2>
-          <div className="grid gap-[clamp(20px,3vw,36px)] md:grid-cols-2">
-            <div className="border-t-[1.5px] border-ink pt-[18px]">
-              <h3 className="text-h3">Sir Jim&apos;s Dining</h3>
-              <span className="mt-2 mb-3 block text-label font-semibold tracking-[0.14em] text-ink-soft uppercase">
-                Multi-cuisine · 30 covers
-              </span>
-              <p className="text-ink-soft">
-                Kumaoni local dishes alongside Indian, Mughlai, Chinese and
-                South Indian food, so families and mixed groups all find
-                something.
-              </p>
+          <div className="grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-2">
+            <div>
+              <Eyebrow>At Destinn</Eyebrow>
+              <H2 id="retreat-details-title">Comfort inside, Dhela nearby</H2>
             </div>
-            <div className="border-t-[1.5px] border-ink pt-[18px]">
-              <h3 className="text-h3">Jim&apos;s Sky Grill</h3>
-              <span className="mt-2 mb-3 block text-label font-semibold tracking-[0.14em] text-ink-soft uppercase">
-                Rooftop grill · about 35 covers
-              </span>
-              <p className="text-ink-soft">
-                Grilled dishes served on the roof, with the mountains and
-                greenery all around.
-              </p>
-            </div>
+            <Lead className="m-0 max-w-[46ch] md:justify-self-end">
+              Fourteen rooms with lift access and rooftop leisure, just minutes from Ramnagar station and the safari gate.
+            </Lead>
           </div>
-        </Container>
-      </Section>
 
-      <Section tone="forest" aria-label="Retreat details">
-        <Container className="grid gap-[clamp(24px,4vw,56px)] md:grid-cols-3">
-          <div>
-            <Label>At the retreat</Label>
-            <Ticks
-              items={[
-                "14 rooms, including 450 sq. ft. categories",
-                "Forest-facing views and private balconies",
-                "Rooftop infinity pool",
-                "Kitty party and indoor games area",
-                "Lift access and ample parking",
-              ]}
-            />
-          </div>
-          <div>
-            <Label>Getting here</Label>
-            <table className="w-full border-collapse tabular-nums">
-              <tbody>
-                {DISTANCES.map((d) => (
-                  <tr key={d.place}>
-                    <td className="border-b border-(--rule) py-2.5 align-top">
-                      {d.place}
-                      {d.note && (
-                        <small className="block text-[0.82rem] text-(--soft)">
-                          {d.note}
-                        </small>
-                      )}
-                    </td>
-                    <td className="border-b border-(--rule) py-2.5 pl-4 text-right align-top font-display text-[1.3rem] leading-[1.1] whitespace-nowrap">
-                      {d.km}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div>
-            <Label>Book or ask</Label>
-            <p>Reservations through the Jungle Diaries team.</p>
-            <div className="mt-3 grid gap-1 font-semibold tabular-nums">
-              {PHONES.map((phone) => (
-                <span key={phone}>
-                  <a href={`tel:${phone.replace(/[\s-]/g, "")}`} className="hover:underline">
-                    {phone}
-                  </a>
+          <div className="mt-[clamp(28px,4vw,44px)] grid gap-[clamp(20px,3vw,32px)] md:grid-cols-2">
+            <article className="group flex min-w-0 flex-col rounded-card border border-line/70 bg-[#FAF6EE] p-[clamp(24px,3vw,34px)] shadow-[0_8px_24px_rgba(19,28,21,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_14px_30px_rgba(19,28,21,0.12)]">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="text-label font-semibold tracking-[0.16em] text-(--eyebrow) uppercase">
+                    At the retreat
+                  </span>
+                  <h3 className="mt-1.5 text-h3 text-ink">Inside the property</h3>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="flex size-11 flex-none items-center justify-center rounded-full border border-gold/40 bg-paper text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink"
+                >
+                  <LuBuilding2 className="size-5" />
                 </span>
-              ))}
-            </div>
-            <a
-              href={`mailto:${DESTINN_EMAIL}`}
-              className="mt-1 block break-all hover:underline"
-            >
-              {DESTINN_EMAIL}
-            </a>
-            <div className="mt-4 flex flex-wrap gap-x-[22px] gap-y-2.5">
-              <TextLink href="/contact-us#destinn">Enquire</TextLink>
-              <TextLink href={LINKS.destinnInstagram} external>
-                Instagram
-              </TextLink>
-            </div>
+              </div>
+
+              <ul className="mt-6 grid gap-3">
+                {RETREAT_FEATURES.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li
+                      key={item.label}
+                      className="group/item flex items-center gap-3.5 rounded-card border border-line/60 bg-paper/55 px-4 py-3 transition-all duration-200 hover:translate-x-1.5 hover:border-gold hover:bg-paper hover:shadow-xs"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex size-9 flex-none items-center justify-center rounded-full border border-gold/35 bg-[#FAF6EE] text-(--eyebrow) transition-colors duration-200 group-hover/item:border-gold group-hover/item:bg-gold group-hover/item:text-gold-ink"
+                      >
+                        <Icon className="size-4" />
+                      </span>
+                      <span className="text-base font-medium leading-[1.45] text-ink">
+                        {item.label}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </article>
+
+            <article className="group flex min-w-0 flex-col rounded-card border border-line/70 bg-[#FAF6EE] p-[clamp(24px,3vw,34px)] shadow-[0_8px_24px_rgba(19,28,21,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_14px_30px_rgba(19,28,21,0.12)]">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="text-label font-semibold tracking-[0.16em] text-(--eyebrow) uppercase">
+                    Getting here
+                  </span>
+                  <h3 className="mt-1.5 text-h3 text-ink">Distances &amp; arrival</h3>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="flex size-11 flex-none items-center justify-center rounded-full border border-gold/40 bg-paper text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink"
+                >
+                  <LuMapPin className="size-5" />
+                </span>
+              </div>
+
+              <ul className="mt-6 grid flex-1 gap-3">
+                {DISTANCES.map((d) => {
+                  const Icon = d.icon;
+                  return (
+                    <li
+                      key={d.place}
+                      className="group/item flex items-center justify-between gap-4 rounded-card border border-line/60 bg-paper/55 px-4 py-3.5 transition-all duration-200 hover:translate-x-1.5 hover:border-gold hover:bg-paper hover:shadow-xs"
+                    >
+                      <div className="flex min-w-0 items-center gap-3.5">
+                        <span
+                          aria-hidden="true"
+                          className="flex size-9 flex-none items-center justify-center rounded-full border border-gold/35 bg-[#FAF6EE] text-(--eyebrow) transition-colors duration-200 group-hover/item:border-gold group-hover/item:bg-gold group-hover/item:text-gold-ink"
+                        >
+                          <Icon className="size-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-base font-medium leading-[1.4] text-ink">
+                            {d.place}
+                          </span>
+                          {d.note && (
+                            <small className="mt-0.5 block text-[0.82rem] leading-[1.3] text-ink-soft">
+                              {d.note}
+                            </small>
+                          )}
+                        </div>
+                      </div>
+                      <span className="flex-none font-display text-[1.35rem] leading-[1.1] whitespace-nowrap text-ink tabular-nums">
+                        {d.km}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </article>
           </div>
         </Container>
       </Section>
-
-      <Gallery data={GalleryProps} />
 
       <Reviews
         tone="forest"
@@ -332,6 +365,23 @@ export default function DestinnPage() {
         title="Stories from the stay"
         intro="What guests say after staying at Destinn Dhela Retreat."
         rating={DESTINN_RATING}
+      />
+
+      <PropertyLocation
+        tone="paper"
+        eyebrow="Location"
+        title="Close to Ramnagar. Convenient for Destinn Dhela."
+        subtext='Practical distances, not just "in the middle of nature" — here is exactly what sits nearby.'
+        address="Village Himmatpur Dotiyal, Dhela Road, Ramnagar, Nainital, Uttarakhand 244715"
+        distances={[
+          { place: "Ramnagar Town", distance: "≈ 4 km" },
+          { place: "Ramnagar Railway Station", distance: "≈ 4 km" },
+          { place: "Dhela Safari Entrance Gate", distance: "≈ 8 km" },
+          { place: "Pantnagar Airport", distance: "≈ 85 km" },
+        ]}
+        mapEmbedUrl="https://maps.google.com/maps?q=Destinn+Dhela+Retreat+by+Jungle+Diaries,+Ramnagar&ll=29.4004007,79.075197&t=&z=15&ie=UTF8&iwloc=B&output=embed"
+        mapLinkUrl="https://maps.google.com/?q=Destinn+Dhela+Retreat+by+Jungle+Diaries,+Ramnagar"
+        mapTitle="Destinn Dhela Retreat by Jungle Diaries Google Map Location"
       />
     </>
   );

@@ -2,12 +2,11 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 import { Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
-import { cx } from "./ui";
+import { cx, SliderNavButton } from "./ui";
 
 export type AmaltasRoom = {
   eyebrow: string;
@@ -22,7 +21,7 @@ function RoomCard({ room }: { room: AmaltasRoom }) {
   const [active, setActive] = useState(0);
 
   return (
-    <article className="group flex w-full min-w-0 flex-col overflow-hidden rounded-card bg-paper text-ink shadow-sm md:w-[calc(50%-12px)] lg:w-[calc(33.333333%-16px)]">
+    <article className="group flex w-full min-w-0 flex-col overflow-hidden rounded-card border border-line/70 bg-[#FAF6EE] text-ink shadow-sm md:w-[calc(50%-12px)] lg:w-[calc(33.333333%-16px)]">
       <div className="relative aspect-[3/2] w-full overflow-hidden bg-forest">
         <Swiper
           modules={[Keyboard]}
@@ -56,22 +55,18 @@ function RoomCard({ room }: { room: AmaltasRoom }) {
 
         {room.images.length > 1 && (
           <>
-            <button
-              type="button"
+            <SliderNavButton
+              direction="prev"
               onClick={() => swiper?.slidePrev()}
-              aria-label={`Previous photo of ${room.name}`}
-              className="absolute top-1/2 left-3 z-10 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-ink shadow-md transition-transform hover:scale-105"
-            >
-              <LuArrowLeft className="size-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
+              label={`Previous photo of ${room.name}`}
+              className="absolute top-1/2 left-3.5 z-20 -translate-y-1/2"
+            />
+            <SliderNavButton
+              direction="next"
               onClick={() => swiper?.slideNext()}
-              aria-label={`Next photo of ${room.name}`}
-              className="absolute top-1/2 right-3 z-10 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-ink shadow-md transition-transform hover:scale-105"
-            >
-              <LuArrowRight className="size-4" aria-hidden="true" />
-            </button>
+              label={`Next photo of ${room.name}`}
+              className="absolute top-1/2 right-3.5 z-20 -translate-y-1/2"
+            />
 
             <div
               className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5"
@@ -99,16 +94,16 @@ function RoomCard({ room }: { room: AmaltasRoom }) {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <span className="text-[0.75rem] font-semibold tracking-[0.14em] text-[#8F6226] uppercase">
+        <span className="text-[0.875rem] font-semibold tracking-[0.14em] text-[#8F6226] uppercase">
           {room.eyebrow}
         </span>
         <h3 className="mt-2 font-display text-h3 text-ink">{room.name}</h3>
-        <p className="mt-2.5 text-small text-ink-soft">{room.description}</p>
+        <p className="mt-2.5 text-base leading-[1.6] text-ink-soft">{room.description}</p>
         <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
           {room.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-card border border-line px-2.5 py-1 text-[0.78rem] leading-none text-ink-soft"
+              className="rounded-card border border-line px-2.5 py-1 text-label leading-none text-ink-soft"
             >
               {tag}
             </li>
