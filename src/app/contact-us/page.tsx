@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { IconType } from "react-icons";
+import { FaEnvelope, FaLocationDot, FaPhone } from "react-icons/fa6";
 import { PageHero } from "@/components/blocks";
 import { TripPlanner } from "@/components/trip-planner";
 import { Container, Section, TextLink } from "@/components/ui";
@@ -12,7 +14,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact-us" },
 };
 
-const blockTitle = "mb-2 font-sans text-label font-semibold tracking-[0.14em] text-sand-soft uppercase";
+function BlockHeading({ icon: Icon, children }: { icon: IconType; children: string }) {
+  return (
+    <h3 className="mb-2 flex items-center gap-2 font-sans text-label font-semibold tracking-[0.14em] text-sand-soft uppercase">
+      <Icon className="size-3.5 flex-none text-marigold" aria-hidden="true" />
+      <span>{children}</span>
+    </h3>
+  );
+}
 
 export default function ContactUsPage() {
   return (
@@ -35,7 +44,7 @@ export default function ContactUsPage() {
         hideCrumb
       />
 
-      <Section tone="paper" aria-label="Contact form and contact details">
+      <Section tone="paper" tight aria-label="Contact form and contact details" className="!py-[clamp(40px,4.5vw,64px)]">
         <Container className="grid items-center gap-[clamp(32px,5vw,80px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <TripPlanner />
 
@@ -45,7 +54,7 @@ export default function ContactUsPage() {
           >
             <h2 className="text-h3">Reservations</h2>
             <div className="border-b border-sand-line pb-4">
-              <h3 className={blockTitle}>Contact</h3>
+              <BlockHeading icon={FaPhone}>Call</BlockHeading>
               {PHONES.map((p) => (
                 <Link
                   key={p}
@@ -57,7 +66,7 @@ export default function ContactUsPage() {
               ))}
             </div>
             <div className="border-b border-sand-line pb-4">
-              <h3 className={blockTitle}>Email</h3>
+              <BlockHeading icon={FaEnvelope}>Email</BlockHeading>
               <div className="grid gap-3">
                 <div>
                   <span className="block text-label font-semibold tracking-[0.12em] text-marigold uppercase">
@@ -88,7 +97,7 @@ export default function ContactUsPage() {
               </div>
             </div>
             <div>
-              <h3 className={blockTitle}>Our Villas</h3>
+              <BlockHeading icon={FaLocationDot}>Our Locations</BlockHeading>
               <div className="grid gap-4">
                 <div>
                   <span className="block text-label font-semibold tracking-[0.12em] text-marigold uppercase">

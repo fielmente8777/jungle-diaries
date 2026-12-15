@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
 import {
-  LuAward,
   LuBinoculars,
-  LuBookOpen,
   LuBriefcase,
   LuCompass,
   LuHeartHandshake,
-  LuShieldCheck,
-  LuSparkles,
-  LuTrees,
   LuUtensils,
 } from "react-icons/lu";
 import { AboutBeliefShowcase } from "@/components/about-belief-showcase";
@@ -23,15 +18,6 @@ export const metadata: Metadata = {
     "Jungle Diaries grew from a long love of Corbett's forests. Meet founder Pankul Aggarwal and the team: a naturalist-ornithologist, an executive chef and the people who plan your trip.",
   alternates: { canonical: "/about" },
 };
-
-const CHARACTER = [
-  { label: "Authentic", icon: LuSparkles },
-  { label: "Warm", icon: LuHeartHandshake },
-  { label: "Knowledgeable", icon: LuBookOpen },
-  { label: "Nature-led", icon: LuTrees },
-  { label: "Responsible", icon: LuShieldCheck },
-  { label: "Dependable", icon: LuAward },
-] as const;
 
 const TEAM = [
   {
@@ -79,57 +65,30 @@ export default function AboutPage() {
           </>
         }
         intro="Jungle Diaries is a travel and wildlife company based in Jim Corbett. It grew from a long-standing passion for nature, wildlife, exploration and meaningful travel, and it exists to make trips in Uttarakhand reliable, personal and well organised."
-        image="/new-amaltas/image6.webp"
-        imageAlt="Amaltas Villa serene boutique stay amidst Corbett woods"
+        image="/new-jd/new-about.webp"
+        imageAlt="Jungle Diaries forest surroundings and serene retreat ambiance in Jim Corbett"
         centered
         hideCrumb
       />
 
       <AboutBeliefShowcase />
 
-      <Section tone="forest" tight aria-labelledby="char-title">
+      <Section id="team" tone="forest" tight className="scroll-mt-24" aria-labelledby="team-title">
         <Container>
-          <Eyebrow id="char-title">How we want you to remember us</Eyebrow>
-          <ul className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {CHARACTER.map((c) => {
-              const Icon = c.icon;
-              return (
-                <li
-                  key={c.label}
-                  className="flex flex-col items-center justify-center rounded-card border border-sand-line bg-paper px-4 py-6 text-center text-ink shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-md"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mb-3.5 flex size-12 items-center justify-center rounded-full border border-marigold/40 bg-forest text-marigold"
-                  >
-                    <Icon className="size-5" />
-                  </span>
-                  <span className="font-display text-base leading-[1.25] text-ink sm:text-[1.125rem]">{c.label}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </Container>
-      </Section>
-
-      <Section id="team" className="scroll-mt-24" aria-labelledby="team-title">
-        <Container>
+          <Eyebrow>Our team</Eyebrow>
           <div className="grid items-center gap-x-10 gap-y-4 md:grid-cols-2">
-            <div>
-              <Eyebrow>Our team</Eyebrow>
-              <H2 id="team-title">The people who keep the diaries</H2>
-            </div>
+            <H2 id="team-title">The people who keep the diaries</H2>
             <Lead className="m-0 max-w-[46ch] md:justify-self-end">
               A founder rooted in Corbett alongside specialists in wildlife, culinary craft, inclusive tourism and hospitality.
             </Lead>
           </div>
 
-          {/* Founder Card — All-White Editorial Layout */}
-          <article className="group mt-[clamp(28px,4vw,44px)] grid items-center gap-6 rounded-card border border-line/70 bg-[#FAF6EE] p-[clamp(24px,3.2vw,38px)] shadow-[0_6px_20px_rgba(19,28,21,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_14px_30px_rgba(19,28,21,0.12)] md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-10">
+          {/* Founder Card */}
+          <article className="tone-paper group mt-[clamp(28px,4vw,44px)] grid items-center gap-6 rounded-card border border-gold/35 bg-paper p-[clamp(24px,3.2vw,38px)] text-ink shadow-[0_10px_28px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_16px_34px_rgba(0,0,0,0.28)] md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-10">
             <div className="flex items-center gap-4">
               <span
                 aria-hidden="true"
-                className="flex size-12 flex-none items-center justify-center rounded-full border border-gold/40 bg-paper text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink"
+                className="flex size-12 flex-none items-center justify-center rounded-full border border-gold/45 bg-[#FAF6EE] text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink"
               >
                 <LuCompass className="size-5" />
               </span>
@@ -149,7 +108,7 @@ export default function AboutPage() {
             </p>
           </article>
 
-          {/* Leadership Team 2x2 Grid — Unified Warm White Cards */}
+          {/* Leadership Team 2x2 Grid */}
           <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
             {TEAM.map((person) => {
               const Icon = person.icon;
@@ -158,13 +117,13 @@ export default function AboutPage() {
               return (
                 <article
                   key={person.name}
-                  className="group flex min-w-0 flex-col rounded-card border border-line/70 bg-[#FAF6EE] p-[clamp(24px,2.8vw,32px)] shadow-[0_6px_20px_rgba(19,28,21,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_14px_30px_rgba(19,28,21,0.12)]"
+                  className="tone-paper group flex min-w-0 flex-col rounded-card border border-gold/35 bg-paper p-[clamp(24px,2.8vw,32px)] text-ink shadow-[0_10px_28px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_16px_34px_rgba(0,0,0,0.28)]"
                 >
                   <div className="flex items-start justify-between gap-4 max-sm:grid max-sm:grid-cols-[auto_minmax(0,1fr)_auto] max-sm:gap-x-3 max-sm:gap-y-2">
                     <div className="flex min-w-0 items-start gap-3.5 max-sm:contents">
                       <span
                         aria-hidden="true"
-                        className="mt-0.5 flex size-11 flex-none items-center justify-center rounded-full border border-gold/40 bg-paper text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink max-sm:col-start-1 max-sm:row-start-1 max-sm:mt-0"
+                        className="mt-0.5 flex size-11 flex-none items-center justify-center rounded-full border border-gold/45 bg-[#FAF6EE] text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink max-sm:col-start-1 max-sm:row-start-1 max-sm:mt-0"
                       >
                         <Icon className="size-4.5" />
                       </span>
@@ -205,31 +164,34 @@ export default function AboutPage() {
               );
             })}
           </div>
+        </Container>
+      </Section>
 
-          {/* Framed CTA inside Team section so sand padding cleanly separates it from dark green Footer */}
-          <div className="tone-forest mt-[clamp(36px,5vw,56px)] grid items-center gap-x-10 gap-y-6 rounded-card border border-gold/35 bg-forest p-[clamp(24px,3.5vw,40px)] text-sand shadow-[0_14px_34px_rgba(19,28,21,0.16)] md:grid-cols-[minmax(0,1fr)_auto]">
-            <div>
-              <Eyebrow>Plan with our team</Eyebrow>
-              <h3 className="text-h2 text-sand">Tell us where you want to go</h3>
-              <p className="mt-2.5 max-w-[54ch] text-lead text-sand-soft">
-                Share your dates and who&apos;s travelling. Our Corbett team will reply on WhatsApp with stays, safari options and rates.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 max-sm:grid max-sm:w-full max-sm:grid-cols-2 max-sm:gap-2.5">
-              <PlanTripModalButton
-                label="Plan a trip"
-                className="max-sm:w-full max-sm:justify-center max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[0.78rem] max-[359px]:px-2 max-[359px]:text-[0.72rem]"
-              />
-              <Button
-                href={whatsappLink(GENERAL_ENQUIRY)}
-                variant="ghost"
-                external
-                className="max-sm:w-full max-sm:justify-center max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[0.78rem] max-[359px]:px-2 max-[359px]:text-[0.72rem]"
-              >
-                <WhatsAppIcon />
-                WhatsApp us
-              </Button>
-            </div>
+      <Section tone="paper" tight aria-labelledby="about-cta-title">
+        <Container className="grid items-center gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1fr)_auto]">
+          <div>
+            <Eyebrow>Plan with our team</Eyebrow>
+            <h2 id="about-cta-title" className="text-h2">
+              Tell us where you want to go
+            </h2>
+            <Lead className="mt-4">
+              Share your dates and who&apos;s travelling. Our Corbett team will reply on WhatsApp with stays, safari options and rates.
+            </Lead>
+          </div>
+          <div className="flex flex-wrap gap-3 max-sm:grid max-sm:w-full max-sm:grid-cols-2 max-sm:gap-2.5">
+            <PlanTripModalButton
+              label="Plan a trip"
+              className="max-sm:w-full max-sm:justify-center max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[0.78rem] max-[359px]:px-2 max-[359px]:text-[0.72rem]"
+            />
+            <Button
+              href={whatsappLink(GENERAL_ENQUIRY)}
+              variant="ghost"
+              external
+              className="max-sm:w-full max-sm:justify-center max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[0.78rem] max-[359px]:px-2 max-[359px]:text-[0.72rem]"
+            >
+              <WhatsAppIcon />
+              WhatsApp us
+            </Button>
           </div>
         </Container>
       </Section>

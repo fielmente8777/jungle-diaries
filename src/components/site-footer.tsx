@@ -26,18 +26,22 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
 export function SiteFooter() {
   return (
     <footer className="border-t border-sand-line bg-forest-deep px-(--gutter) pt-14 pb-10 text-sand-soft">
-      <div className="mx-auto grid max-w-[1260px] grid-cols-1 gap-x-8 gap-y-8 min-[461px]:grid-cols-2 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,0.85fr)_minmax(0,0.75fr)_minmax(0,1.5fr)] lg:gap-x-6 xl:gap-x-10">
-        <div className="min-w-0 min-[461px]:col-span-2 lg:col-span-1">
-          <Image src={logo} alt="Jungle Diaries" width={84} height={84} className="size-[84px]" />
-          <p className="mt-4 max-w-[18ch] font-display text-h3 text-sand">
+      <div className="mx-auto grid max-w-[1380px] grid-cols-1 gap-x-8 gap-y-8 min-[461px]:grid-cols-2 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.05fr)_minmax(0,0.75fr)_minmax(0,1.5fr)] xl:grid-cols-[minmax(0,0.82fr)_minmax(0,0.85fr)_minmax(0,1.02fr)_minmax(0,0.68fr)_minmax(340px,1.4fr)] lg:gap-x-6 xl:gap-x-7">
+        <div className="flex min-w-0 flex-col items-center text-center min-[461px]:col-span-2 lg:col-span-full xl:col-span-1">
+          <Image src={logo} alt="Jungle Diaries" width={132} height={132} className="size-[124px] sm:size-[132px]" />
+          <p className="mt-4 max-w-[18ch] text-center font-display text-h3 text-sand">
             {TAGLINE}
           </p>
         </div>
-        <Col title="Stays">
+        <Col title="Our Villa">
           <li><Link href="/amaltas-villa" className={linkCls}>Amaltas Villa</Link></li>
-          <li><Link href="/destinn-dhela-retreat" className={linkCls}>Destinn Dhela Retreat</Link></li>
           <li><Ext href={LINKS.amaltasSite}>amaltasvilla.com</Ext></li>
+          <li><Ext href={LINKS.amaltasInstagram}>Amaltas on Instagram</Ext></li>
+        </Col>
+        <Col title="Our Retreat">
+          <li><Link href="/destinn-dhela-retreat" className={linkCls}>Destinn Dhela Retreat</Link></li>
           <li><Ext href={LINKS.destinnSite}>destindhellaretreat.com</Ext></li>
+          <li><Ext href={LINKS.destinnInstagram}>Destinn Dhela on Instagram</Ext></li>
         </Col>
         <Col title="Explore">
           <li><Link href="/about" className={linkCls}>About Us</Link></li>
@@ -89,8 +93,6 @@ export function SiteFooter() {
               Himmatpur Dotiyal, Dhela Road, Ramnagar, Uttarakhand
             </Link>
           </li>
-          <li><Ext href={LINKS.amaltasInstagram}>Amaltas on Instagram</Ext></li>
-          <li><Ext href={LINKS.destinnInstagram}>Destinn on Instagram</Ext></li>
         </Col>
         <div className="col-span-full flex flex-wrap justify-between gap-x-5 gap-y-2 border-t border-sand-line pt-[22px] text-[0.875rem]">
           <span>© {new Date().getFullYear()} Jungle Diaries · Ramnagar, Jim Corbett, Uttarakhand</span>

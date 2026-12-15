@@ -35,7 +35,7 @@ import { GalleryProps } from "./pagedata";
 import Gallery from "@/components/Gallery";
 
 export const metadata: Metadata = {
-  title: "Destinn Dhela Retreat — Rooftop Infinity Pool near Dhela Safari Zone",
+  title: "Destinn Dhela Retreat | Rooftop Infinity Pool near Dhela Safari Zone",
   description:
     "Destinn Dhela Retreat by Jungle Diaries: 14 spacious rooms near Ramnagar and the Dhela Safari Zone, with a rooftop infinity pool, Sir Jim's Dining, Jim's Sky Grill and stargazing.",
   alternates: { canonical: "/destinn-dhela-retreat" },
@@ -90,7 +90,7 @@ const DISTANCES = [
 const DESTINN_FAQS: PropertyFaqItem[] = [
   {
     q: "How far is Destinn Dhela Retreat from the Dhela Safari Gate?",
-    a: "Destinn Dhela Retreat is located on Dhela Road in Village Himmatpur Dotiyal, Ramnagar — approximately 8 km from the Dhela Safari Entrance Gate and about 4 km from Ramnagar Railway Station.",
+    a: "Destinn Dhela Retreat is located on Dhela Road in Village Himmatpur Dotiyal, Ramnagar, approximately 8 km from the Dhela Safari Entrance Gate and about 4 km from Ramnagar Railway Station.",
   },
   {
     q: "Is stargazing available during the stay?",
@@ -195,7 +195,7 @@ export default function DestinnPage() {
           </>
         }
         intro="Fourteen spacious rooms near the Dhela Safari Zone, with a rooftop infinity pool, two restaurants and stargazing at night."
-        image="/destinn/banner2.webp"
+        image="/new-jd/destinn-banner.webp"
         imageAlt="Destinn's rooftop terrace and infinity pool with forest views at sunset"
         logo={{
           src: "/destinn/destinn-dhela-logo.png",
@@ -207,8 +207,8 @@ export default function DestinnPage() {
         hideCrumb
       />
 
-      <Section aria-labelledby="retreat-title">
-        <Container className="grid grid-cols-1 items-center gap-[clamp(32px,5vw,72px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <Section tight aria-labelledby="retreat-title">
+        <Container className="grid !max-w-[1280px] grid-cols-1 items-center gap-[clamp(28px,3.8vw,48px)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)]">
           <div className="min-w-0">
             <Eyebrow>Destinn Dhela Retreat</Eyebrow>
             <H2 id="retreat-title" className="mb-[22px]">
@@ -227,6 +227,7 @@ export default function DestinnPage() {
             slides={RETREAT_SLIDES}
             note="Close to the forest gate, made for unhurried evenings."
             labelPrefix="retreat"
+            noteClassName="!text-(--eyebrow)"
           />
         </Container>
       </Section>
@@ -235,13 +236,11 @@ export default function DestinnPage() {
 
       <DestinnRooms />
 
-      <Section tone="forest" aria-labelledby="day-title">
+      <Section tone="forest" tight aria-labelledby="day-title">
         <Container>
+          <Eyebrow>A day at Destinn</Eyebrow>
           <div className="grid grid-cols-1 items-center gap-x-10 gap-y-4 md:grid-cols-2">
-            <div>
-              <Eyebrow>A day at Destinn</Eyebrow>
-              <H2 id="day-title">From safari to stargazing</H2>
-            </div>
+            <H2 id="day-title">From safari to stargazing</H2>
             <Lead className="m-0 max-w-[46ch] md:justify-self-end">
               Start early at the forest gate, cool off on the roof by afternoon and dine beneath the open night sky.
             </Lead>
@@ -253,12 +252,12 @@ export default function DestinnPage() {
               return (
                 <li
                   key={d.when}
-                  className="tone-paper group flex min-w-0 flex-col rounded-card border border-line/70 bg-[#FAF6EE] p-6 text-ink shadow-[0_8px_24px_rgba(19,28,21,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-[0_14px_30px_rgba(19,28,21,0.12)]"
+                  className="tone-paper group flex min-w-0 flex-col rounded-card border border-gold/35 bg-paper p-6 text-ink shadow-[0_8px_24px_rgba(19,28,21,0.12)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-[0_14px_30px_rgba(19,28,21,0.2)]"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
                       aria-hidden="true"
-                      className="flex size-11 flex-none items-center justify-center rounded-full border border-gold/40 bg-paper text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink"
+                      className="flex size-11 flex-none items-center justify-center rounded-full border border-gold/45 bg-[#FAF6EE] text-(--eyebrow) transition-colors duration-300 group-hover:bg-gold group-hover:text-gold-ink"
                     >
                       <Icon className="size-5" />
                     </span>
@@ -284,13 +283,11 @@ export default function DestinnPage() {
 
       <DestinnDining />
 
-      <Section tone="paper" aria-labelledby="retreat-details-title">
+      <Section tone="paper" tight aria-labelledby="retreat-details-title">
         <Container>
+          <Eyebrow>At Destinn</Eyebrow>
           <div className="grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-2">
-            <div>
-              <Eyebrow>At Destinn</Eyebrow>
-              <H2 id="retreat-details-title">Comfort inside, Dhela nearby</H2>
-            </div>
+            <H2 id="retreat-details-title">Comfort inside, Dhela nearby</H2>
             <Lead className="m-0 max-w-[46ch] md:justify-self-end">
               Fourteen rooms with lift access and rooftop leisure, just minutes from Ramnagar station and the safari gate.
             </Lead>
@@ -392,6 +389,7 @@ export default function DestinnPage() {
 
       <PropertyFaqs
         tone="forest"
+        tight
         eyebrow="Good to know"
         title="Before you enquire"
         intro="Quick details on safari distances, stargazing, dining and room facilities at Destinn Dhela Retreat."
@@ -400,9 +398,10 @@ export default function DestinnPage() {
 
       <PropertyLocation
         tone="paper"
+        tight
         eyebrow="Location"
         title="Close to Ramnagar. Convenient for Destinn Dhela."
-        subtext='Practical distances, not just "in the middle of nature" — here is exactly what sits nearby.'
+        subtext='Practical distances, not just "in the middle of nature." Here is exactly what sits nearby.'
         address="Village Himmatpur Dotiyal, Dhela Road, Ramnagar, Nainital, Uttarakhand 244715"
         distances={[
           { place: "Ramnagar Town", distance: "≈ 4 km" },
@@ -417,6 +416,7 @@ export default function DestinnPage() {
 
       <Reviews
         tone="forest"
+        tight
         reviews={DESTINN_REVIEWS}
         title="Stories from the stay"
         intro="What guests say after staying at Destinn Dhela Retreat."

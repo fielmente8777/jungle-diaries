@@ -42,9 +42,9 @@ export function PageHero({
       className={cx(
         "group relative isolate overflow-hidden px-(--gutter)",
         photo && centered
-          ? "tone-photo flex min-h-[560px] flex-col justify-center bg-forest-deep pt-[clamp(90px,10vw,130px)] pb-[clamp(64px,7vw,96px)] sm:min-h-[630px] lg:min-h-[680px]"
+          ? "tone-photo flex min-h-[620px] flex-col justify-center bg-forest-deep pt-[clamp(96px,10vw,140px)] pb-[clamp(68px,7vw,104px)] sm:min-h-[720px] lg:min-h-[800px] xl:min-h-[860px]"
           : photo
-            ? "tone-photo bg-forest-deep pt-[clamp(120px,16vw,210px)] pb-[clamp(48px,6vw,76px)]"
+            ? "tone-photo min-h-[600px] bg-forest-deep pt-[clamp(140px,18vw,240px)] pb-[clamp(64px,8vw,96px)] sm:min-h-[680px] lg:min-h-[780px]"
             : "tone-deep pt-[clamp(72px,10vw,132px)] pb-[clamp(48px,6vw,76px)]",
       )}
     >

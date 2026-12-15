@@ -90,6 +90,7 @@ type ReviewsProps = {
   more?: { href: string; label: string } | Array<{ href: string; label: string }>;
   showFilter?: boolean;
   tone?: "paper" | "paper-2" | "forest" | "deep";
+  tight?: boolean;
   id?: string;
 };
 
@@ -111,6 +112,7 @@ export function Reviews({
   more,
   showFilter = false,
   tone = "paper",
+  tight = false,
   id = "reviews",
 }: ReviewsProps) {
   const [filter, setFilter] = useState<FilterValue>("all");
@@ -128,7 +130,7 @@ export function Reviews({
   const moreList = more ? (Array.isArray(more) ? more : [more]) : [];
 
   return (
-    <Section tone={tone} id={id} aria-labelledby={titleId}>
+    <Section tone={tone} tight={tight} id={id} aria-labelledby={titleId}>
       <Container>
         <div className="mb-[clamp(24px,3.2vw,36px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-5 border-b border-(--rule) pb-[clamp(20px,3vw,28px)]">
           <div>

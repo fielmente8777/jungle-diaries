@@ -32,7 +32,7 @@
   --color-sand: #eadcc0;
   --color-sand-soft: #b9aa8d;
   --color-sand-line: rgb(234 220 192 / 0.22);
-  --color-gold: #d6a41c;
+  --color-gold: #e8bd3a;
   --color-gold-ink: #1b2e1f;
   --color-note: #2e4f33;
   --color-marigold: #e8bd3a;
@@ -341,4 +341,40 @@
       transparent 85%
     );
   }
+}
+
+.signature-experience--compact {
+  height: 360px;
+}
+@media (max-width: 1023px) {
+  .signature-experience--compact {
+    height: 540px;
+  }
+}
+@media (max-width: 639px) {
+  .signature-experience--compact {
+    height: 510px;
+  }
+}
+
+/* Booking calendar theme (exact match to Destinn Dhela Retreat) */
+.booking-calendar {
+  z-index: 1000 !important;
+}
+.booking-calendar .react-datepicker {
+  border-color: rgb(19 28 21 / 0.22);
+  font-family: var(--font-sans);
+}
+.booking-calendar .react-datepicker__header {
+  background: #eadcc0;
+  border-color: rgb(19 28 21 / 0.22);
+}
+.booking-calendar .react-datepicker__day--selected,
+.booking-calendar .react-datepicker__day--in-range,
+.booking-calendar .react-datepicker__day--keyboard-selected {
+  background: #1e3824;
+  color: #eadcc0;
+}
+.booking-calendar .react-datepicker__day--in-selecting-range {
+  background: #131c1550;
 }

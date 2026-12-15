@@ -329,10 +329,11 @@ export function PlanTripModal() {
                   if (errors.dates && update[0]) setErrors((prev) => ({ ...prev, dates: undefined }));
                 }}
                 minDate={today}
-                dateFormat="dd MMM"
+                dateFormat="dd MMM yy"
                 placeholderText="Check-in & out"
                 autoComplete="off"
-                popperClassName="!z-[60]"
+                popperClassName="booking-calendar !z-[60]"
+                wrapperClassName="w-full min-w-0 flex-1"
                 className="w-full min-w-0 cursor-pointer bg-transparent text-base text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
               />
             </div>

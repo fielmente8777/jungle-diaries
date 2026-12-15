@@ -12,6 +12,7 @@ export interface PropertyFaqItem {
 export function PropertyFaqs({
   id = "faqs",
   tone = "forest",
+  tight = false,
   eyebrow = "Good to know",
   title = "Before you enquire",
   intro,
@@ -19,6 +20,7 @@ export function PropertyFaqs({
 }: {
   id?: string;
   tone?: "paper" | "paper-2" | "forest" | "deep";
+  tight?: boolean;
   eyebrow?: string;
   title?: string;
   intro?: string;
@@ -28,7 +30,7 @@ export function PropertyFaqs({
   const isDark = tone === "forest" || tone === "deep";
 
   return (
-    <Section tone={tone} id={id} aria-labelledby={`${id}-title`}>
+    <Section tone={tone} tight={tight} id={id} aria-labelledby={`${id}-title`}>
       <Container>
         <div className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] xl:gap-16">
           <div className="lg:sticky lg:top-28">

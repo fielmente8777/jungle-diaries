@@ -6,7 +6,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Navigation, Autoplay, Keyboard } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import type { GalleryProps } from "@/app/amaltas-villa/pagedata";
-import { Container, Eyebrow, H2, Lead, Section, SliderNavButton } from "./ui";
+import { cx, Container, Eyebrow, H2, Lead, Section, SliderNavButton } from "./ui";
 import "swiper/css";
 import "swiper/css/autoplay";
 import "swiper/css/effect-coverflow";
@@ -19,8 +19,14 @@ export function Gallery({
   tone?: "paper" | "paper-2" | "forest" | "deep";
 }) {
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   if (!data?.images?.length) return null;
+
+  const totalSlides = data.images.length;
+  const dotCount = Math.min(4, totalSlides);
+  const activeDot = activeIndex % dotCount;
+  const isDarkTone = tone === "forest" || tone === "deep";
 
   return (
     <Section
@@ -45,7 +51,12 @@ export function Gallery({
         <div className="gallery-carousel">
           <Swiper
             modules={[EffectCoverflow, Navigation, Autoplay, Keyboard]}
-            onSwiper={setSwiperInstance}
+            onSwiper={(instance) => {
+              setSwiperInstance(instance);
+              setActiveIndex(instance.realIndex);
+            }}
+            onSlideChange={(instance) => setActiveIndex(instance.realIndex)}
+            onRealIndexChange={(instance) => setActiveIndex(instance.realIndex)}
             effect="coverflow"
             grabCursor
             centeredSlides
@@ -104,6 +115,36 @@ export function Gallery({
             </>
           )}
         </div>
+
+        {dotCount > 1 && (
+          <div className="mt-5 flex items-center justify-center gap-2" aria-label="Gallery photo pagination">
+            {Array.from({ length: dotCount }, (_, dotIdx) => {
+              const targetSlide = (Math.floor(activeIndex / dotCount) * dotCount + dotIdx) % totalSlides;
+              const active = dotIdx === activeDot;
+              return (
+                <button
+                  key={dotIdx}
+                  type="button"
+                  onClick={() =>
+                    totalSlides >= 4
+                      ? swiperInstance?.slideToLoop(targetSlide)
+                      : swiperInstance?.slideTo(targetSlide)
+                  }
+                  aria-label={`View gallery section ${dotIdx + 1}`}
+                  aria-current={active ? "true" : undefined}
+                  className={cx(
+                    "h-2 cursor-pointer rounded-full transition-all duration-300",
+                    active
+                      ? "w-6 bg-gold"
+                      : isDarkTone
+                        ? "w-2 bg-sand/40 hover:bg-sand/75"
+                        : "w-2 bg-ink/25 hover:bg-ink/50",
+                  )}
+                />
+              );
+            })}
+          </div>
+        )}
       </Container>
     </Section>
   );

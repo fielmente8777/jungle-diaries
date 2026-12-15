@@ -26,17 +26,15 @@ type Slide = {
 };
 
 const HERO_SLIDES: Slide[] = [
-  { src: "/new-destinn/banner1.webp", alt: "Destinn Dhela Retreat scenic forest and property view in Jim Corbett" },
-  { src: "/new-amaltas/image2.jpg", alt: "Amaltas Villa stone cottage and swimming pool in Jim Corbett" },
-  { src: "/new-destinn/banner2.webp", alt: "Destinn Dhela Retreat rooftop infinity pool overlooking the greenery" },
-  { src: "/new-amaltas/image5.webp", alt: "Amaltas Villa forest-facing terrace and lush courtyard" },
-  { src: "/new-destinn/banner-new-dx.webp", alt: "Destinn Dhela Retreat nature view near Dhela safari zone" },
-  { src: "/new-amaltas/image6.webp", alt: "Amaltas Villa serene boutique stay amidst Corbett woods" },
-  { src: "/new-destinn/banner-new-dy.webp", alt: "Destinn Dhela Retreat evening ambiance under the Corbett sky" },
+  { src: "/new-jd/banner1.webp", alt: "Jungle Diaries retreat surroundings and serene Corbett views" },
+  { src: "/new-jd/safari.webp", alt: "Jungle safari experience in Jim Corbett National Park" },
+  { src: "/new-jd/image6.webp", alt: "Serene stay amidst Jim Corbett woods at Jungle Diaries" },
+  { src: "/new-jd/new-about.webp", alt: "Lush forest sanctuary and calm stay atmosphere at Jungle Diaries" },
+  { src: "/new-jd/banner3.webp", alt: "Evening view and peaceful hospitality at Jungle Diaries Corbett" },
 ];
 
 const fieldWrap =
-  "flex min-h-[60px] items-center gap-2.5 rounded-card border bg-[#F5F5F5] px-3.5 py-2 text-ink transition-colors focus-within:bg-white [&_input]:outline-none [&_select]:outline-none";
+  "flex min-h-[60px] items-center gap-2 rounded-card border bg-[#F5F5F5] px-3 py-2 text-ink transition-colors focus-within:bg-white [&_input]:outline-none [&_select]:outline-none";
 
 export function HomeHero() {
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
@@ -45,7 +43,7 @@ export function HomeHero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="group tone-photo relative isolate flex min-h-[600px] flex-col justify-end overflow-hidden px-(--gutter) pt-[clamp(90px,10vw,140px)] pb-[118px] sm:min-h-[680px] sm:pb-[126px] lg:min-h-[740px]"
+      className="group tone-photo relative isolate flex min-h-[640px] flex-col justify-end overflow-hidden px-(--gutter) pt-[clamp(96px,10vw,150px)] pb-[118px] sm:min-h-[740px] sm:pb-[126px] lg:min-h-[820px] xl:min-h-[860px]"
     >
       {/* Full-bleed background photo carousel */}
       <div className="absolute inset-0 z-0 overflow-hidden">
@@ -227,12 +225,12 @@ export function QuickBookingBar() {
 
   return (
     <div className="relative z-20 bg-forest-deep px-(--gutter) pt-px pb-7 sm:pb-9">
-      <Container>
-        <div className="mx-auto -mt-[76px] max-w-[1200px] rounded-card bg-white text-left text-ink shadow-xl sm:-mt-[78px]">
+      <Container className="!max-w-[1380px]">
+        <div className="mx-auto -mt-[76px] w-full rounded-card bg-white text-left text-ink shadow-xl sm:-mt-[78px]">
           <form
             onSubmit={handleEnquiry}
             noValidate
-            className="grid grid-cols-1 items-start gap-2.5 p-3.5 sm:grid-cols-2 sm:p-4 lg:grid-cols-3 xl:grid-cols-[1fr_1.15fr_1fr_1.1fr_1.1fr_auto]"
+            className="grid grid-cols-1 items-start gap-2.5 p-3.5 sm:grid-cols-2 sm:p-4 lg:grid-cols-3 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1.2fr)_minmax(0,1.25fr)_minmax(0,0.95fr)_minmax(0,1.25fr)_auto]"
           >
             <div>
               <label
@@ -383,7 +381,7 @@ export function QuickBookingBar() {
                   <div className="mt-2 flex items-center justify-between gap-3 border-t border-line pt-3 pb-1.5">
                     <div>
                       <span className="block text-[0.92rem] font-semibold text-ink">Children</span>
-                      <span className="block text-[0.76rem] text-ink-soft">Ages 0–12</span>
+                      <span className="block text-[0.76rem] text-ink-soft">Ages 0 to 12</span>
                     </div>
                     <div className="flex items-center gap-2.5">
                       <button
@@ -435,11 +433,12 @@ export function QuickBookingBar() {
                     if (errors.dates && update[0]) setErrors((prev) => ({ ...prev, dates: undefined }));
                   }}
                   minDate={today}
-                  dateFormat="dd MMM"
+                  dateFormat="dd MMM yy"
                   placeholderText="Check-in & out"
                   autoComplete="off"
                   ariaLabelledBy="hero-title"
-                  popperClassName="!z-50"
+                  popperClassName="booking-calendar !z-50"
+                  wrapperClassName="w-full min-w-0 flex-1"
                   className="w-full min-w-0 cursor-pointer bg-transparent text-base text-ink placeholder:text-ink-soft focus:outline-none focus-visible:outline-none"
                 />
               </div>
@@ -449,7 +448,7 @@ export function QuickBookingBar() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex min-h-[60px] cursor-pointer items-center justify-center gap-2 rounded-card border-[1.5px] border-transparent bg-gold px-6 text-[1rem] font-semibold tracking-[0.04em] text-gold-ink uppercase transition-colors duration-200 hover:bg-forest-deep hover:text-white active:bg-forest-deep active:text-white disabled:cursor-wait disabled:opacity-65 sm:col-span-2 lg:col-span-1"
+              className="inline-flex min-h-[60px] cursor-pointer items-center justify-center gap-2 rounded-card border-[1.5px] border-transparent bg-gold px-5 text-[1rem] font-semibold tracking-[0.04em] whitespace-nowrap text-gold-ink uppercase transition-colors duration-200 hover:bg-forest-deep hover:text-white active:bg-forest-deep active:text-white disabled:cursor-wait disabled:opacity-65 sm:col-span-2 lg:col-span-1"
             >
               <BookNowIcon className="size-[17px] flex-none" />
               {isSubmitting ? "Submitting..." : "Book Now"}

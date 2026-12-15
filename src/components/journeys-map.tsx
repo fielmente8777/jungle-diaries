@@ -98,7 +98,7 @@ const PLACES = [
 const BASE_INFO = {
   region: "Ramnagar Base",
   ring: "Central base",
-  summary: "Home to Amaltas Villa & Destinn Dhela Retreat — starting point for all safaris and circuits.",
+  summary: "Home to Amaltas Villa & Destinn Dhela Retreat, starting point for all safaris and circuits.",
 };
 
 const PILLS = ["Jim Corbett", ...PLACES.map((p) => p.name)];

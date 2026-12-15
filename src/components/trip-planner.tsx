@@ -55,6 +55,8 @@ export function TripPlanner() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [stayChoice, setStayChoice] = useState<string | null>(null);
+  const [stayOpen, setStayOpen] = useState(false);
+  const stayRef = useRef<HTMLDivElement>(null);
   const [dateRange, setDateRange] = useState<[Date | null, Date | null]>([null, null]);
   const [startDate, endDate] = dateRange;
   const [adults, setAdults] = useState(2);
@@ -75,9 +77,12 @@ export function TripPlanner() {
   today.setHours(0, 0, 0, 0);
 
   useEffect(() => {
-    if (!guestsOpen && !helpOpen) return;
+    if (!stayOpen && !guestsOpen && !helpOpen) return;
     const onPointer = (e: MouseEvent) => {
       const target = e.target as Node;
+      if (stayOpen && stayRef.current && !stayRef.current.contains(target)) {
+        setStayOpen(false);
+      }
       if (guestsOpen && guestsRef.current && !guestsRef.current.contains(target)) {
         setGuestsOpen(false);
       }
@@ -87,6 +92,7 @@ export function TripPlanner() {
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        setStayOpen(false);
         setGuestsOpen(false);
         setHelpOpen(false);
       }
@@ -97,7 +103,7 @@ export function TripPlanner() {
       document.removeEventListener("mousedown", onPointer);
       window.removeEventListener("keydown", onKey);
     };
-  }, [guestsOpen, helpOpen]);
+  }, [stayOpen, guestsOpen, helpOpen]);
 
   const stay = stayChoice ?? HASH_TO_STAY[hash] ?? STAY_OPTIONS[0];
   const isDefaultStay = stay === STAY_OPTIONS[0] && stayChoice === null;
@@ -260,32 +266,72 @@ export function TripPlanner() {
         {errors.email && <p className="px-0.5 text-[0.8rem] text-[#B91C1C]">{errors.email}</p>}
       </div>
 
-      <div className="flex min-w-0 flex-col gap-1.5">
-        <label htmlFor="f-stay" className={fieldLabel}>
+      <div ref={stayRef} className="relative flex min-w-0 flex-col gap-1.5">
+        <span id="f-stay-label" className={fieldLabel}>
           Interested in
-        </label>
-        <div className="relative">
-          <select
-            id="f-stay"
-            value={stay}
-            onChange={(e) => setStayChoice(e.target.value)}
-            className={cx(
-              fieldInput,
-              "cursor-pointer appearance-none border-line pr-10",
-              isDefaultStay ? "text-ink-soft/70" : "text-ink",
-            )}
-          >
-            {STAY_OPTIONS.map((o) => (
-              <option key={o} className="text-ink">
-                {o}
-              </option>
-            ))}
-          </select>
+        </span>
+        <button
+          type="button"
+          id="f-stay"
+          aria-labelledby="f-stay-label"
+          aria-expanded={stayOpen}
+          aria-haspopup="listbox"
+          onClick={() => {
+            setGuestsOpen(false);
+            setHelpOpen(false);
+            setStayOpen((v) => !v);
+          }}
+          className={cx(
+            fieldInput,
+            "flex cursor-pointer items-center justify-between gap-2 pr-3.5 text-left",
+            stayOpen ? "border-gold" : "border-line",
+            isDefaultStay ? "text-ink-soft/70" : "text-ink",
+          )}
+        >
+          <span className="truncate">{stay}</span>
           <LuChevronDown
-            className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-ink-soft"
+            className={cx("size-4 flex-none text-ink-soft transition-transform", stayOpen && "rotate-180")}
             aria-hidden="true"
           />
-        </div>
+        </button>
+
+        {stayOpen && (
+          <div
+            role="listbox"
+            aria-labelledby="f-stay-label"
+            className="absolute top-[calc(100%+8px)] left-0 z-50 grid w-full gap-1 rounded-card border border-line bg-white p-2.5 text-ink shadow-xl"
+          >
+            {STAY_OPTIONS.map((option) => {
+              const selected = stay === option;
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  role="option"
+                  aria-selected={selected}
+                  onClick={() => {
+                    setStayChoice(option);
+                    setStayOpen(false);
+                  }}
+                  className={cx(
+                    "flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-card px-3 py-2 text-left text-[0.94rem] transition-colors outline-none focus-visible:outline-none",
+                    selected ? "bg-gold/15 font-medium text-ink" : "text-ink hover:bg-paper/60",
+                  )}
+                >
+                  <span>{option}</span>
+                  <span
+                    className={cx(
+                      "flex size-4.5 flex-none items-center justify-center rounded-full border transition-colors",
+                      selected ? "border-gold bg-gold text-gold-ink" : "border-line bg-white",
+                    )}
+                  >
+                    {selected && <LuCheck className="size-3 stroke-[2.5]" aria-hidden="true" />}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       <div className="flex min-w-0 flex-col gap-1.5">
@@ -302,10 +348,10 @@ export function TripPlanner() {
             if (errors.dates && update[0]) setErrors((prev) => ({ ...prev, dates: undefined }));
           }}
           minDate={today}
-          dateFormat="dd MMM"
+          dateFormat="dd MMM yy"
           placeholderText="Check-in & out"
           autoComplete="off"
-          popperClassName="!z-50"
+          popperClassName="booking-calendar !z-50"
           wrapperClassName="w-full"
           className={cx(fieldInput, "cursor-pointer", errors.dates ? "border-[#B91C1C]" : "border-line")}
         />
@@ -322,6 +368,7 @@ export function TripPlanner() {
           aria-expanded={guestsOpen}
           aria-haspopup="dialog"
           onClick={() => {
+            setStayOpen(false);
             setHelpOpen(false);
             setGuestsOpen((v) => !v);
           }}
@@ -381,7 +428,7 @@ export function TripPlanner() {
             <div className="mt-2 flex items-center justify-between gap-3 border-t border-line pt-3 pb-1.5">
               <div>
                 <span className="block text-[0.92rem] font-semibold text-ink">Children</span>
-                <span className="block text-[0.76rem] text-ink-soft">Ages 0–12</span>
+                <span className="block text-[0.76rem] text-ink-soft">Ages 0 to 12</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <button
@@ -436,6 +483,7 @@ export function TripPlanner() {
           aria-expanded={helpOpen}
           aria-haspopup="listbox"
           onClick={() => {
+            setStayOpen(false);
             setGuestsOpen(false);
             setHelpOpen((v) => !v);
           }}

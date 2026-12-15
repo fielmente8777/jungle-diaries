@@ -67,7 +67,7 @@ const OUTLETS = [
     icon: LuFlame,
     accent: "border-marigold",
     description:
-      "Grilled delicacies served on the roof with panoramic mountain and greenery views — Destinn Dhela's signature evening setting.",
+      "Grilled delicacies served on the roof with panoramic mountain and greenery views, creating Destinn Dhela's signature evening setting.",
   },
 ];
 
@@ -76,9 +76,9 @@ export function DestinnDining() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <Section tone="forest" id="dining" aria-labelledby="eat-title">
-      <Container>
-        <div className="grid grid-cols-1 items-center gap-[clamp(32px,5vw,64px)] lg:grid-cols-2">
+    <Section tone="forest" tight id="dining" aria-labelledby="eat-title">
+      <Container className="!max-w-[1280px]">
+        <div className="grid grid-cols-1 items-center gap-[clamp(28px,3.8vw,48px)] lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.22fr)]">
           <div className="flex min-w-0 flex-col max-lg:contents lg:order-1">
             <div className="max-lg:order-1">
               <Eyebrow>Food &amp; Togetherness</Eyebrow>
@@ -122,7 +122,7 @@ export function DestinnDining() {
             </div>
           </div>
 
-          <div className="group relative h-[340px] w-full min-w-0 overflow-hidden rounded-card bg-forest-deep shadow-[0_18px_42px_rgba(0,0,0,0.28)] max-lg:order-2 sm:h-[440px] lg:order-2 lg:h-[540px]">
+          <div className="group relative h-[360px] w-full min-w-0 overflow-hidden rounded-card bg-forest-deep shadow-[0_18px_42px_rgba(0,0,0,0.28)] max-lg:order-2 sm:h-[460px] lg:order-2 lg:h-[600px]">
             <Swiper
               modules={[Autoplay, Keyboard]}
               loop
@@ -148,7 +148,7 @@ export function DestinnDining() {
                       fill
                       preload={idx === 0}
                       draggable={false}
-                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      sizes="(min-width: 1024px) 58vw, 100vw"
                       className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>

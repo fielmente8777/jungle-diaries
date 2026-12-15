@@ -17,12 +17,14 @@ interface PropertyOverviewSliderProps {
   slides: PropertySlide[];
   note: string;
   labelPrefix?: string;
+  noteClassName?: string;
 }
 
 export function PropertyOverviewSlider({
   slides,
   note,
   labelPrefix = "property",
+  noteClassName,
 }: PropertyOverviewSliderProps) {
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const [activeSlide, setActiveSlide] = useState(0);
@@ -104,7 +106,7 @@ export function PropertyOverviewSlider({
       </div>
 
       <figcaption className="absolute right-2.5 bottom-[-22px] z-20 max-w-[calc(100%-20px)] rounded-card bg-paper px-3.5 py-1.5 shadow-[0_6px_20px_rgba(0,0,0,.12)] max-sm:bottom-[-38px] lg:-right-1.5">
-        <Note>{note}</Note>
+        <Note className={noteClassName}>{note}</Note>
       </figcaption>
     </figure>
   );

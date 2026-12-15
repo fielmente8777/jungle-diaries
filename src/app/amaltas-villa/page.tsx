@@ -21,6 +21,7 @@ import { CtaBand, PageHero } from "@/components/blocks";
 import { PropertyFaqs, type PropertyFaqItem } from "@/components/property-faqs";
 import { PropertyLocation } from "@/components/property-location";
 import { Reviews } from "@/components/reviews";
+import { WholeVillaBanner } from "@/components/stargazing-banner";
 import {
   Container,
   Eyebrow,
@@ -36,7 +37,7 @@ import Gallery from "@/components/Gallery";
 import { GalleryProps } from "./pagedata";
 
 export const metadata: Metadata = {
-  title: "Amaltas Villa — Boutique Villa on Dhela Road, Jim Corbett",
+  title: "Amaltas Villa | Boutique Villa on Dhela Road, Jim Corbett",
   description:
     "Amaltas Villa by Jungle Diaries is a five-room boutique villa at Himmatpur Dotiyal, Dhela Road, Ramnagar. Pool, forest-view terrace, a dining room for twelve and winter bonfires.",
   alternates: { canonical: "/amaltas-villa" },
@@ -156,11 +157,11 @@ const VILLA_ACTIVITIES = [
 const AMALTAS_FAQS: PropertyFaqItem[] = [
   {
     q: "How far is Amaltas Villa from the Corbett safari gates?",
-    a: "Amaltas Villa sits on Dhela Road in Himmatpur Dotiyal, Ramnagar — about 7 km from the Dhela Safari Gate and well positioned for Corbett's year-round Dhela and Jhirna zones.",
+    a: "Amaltas Villa sits on Dhela Road in Himmatpur Dotiyal, Ramnagar, about 7 km from the Dhela Safari Gate and well positioned for Corbett's year-round Dhela and Jhirna zones.",
   },
   {
     q: "Can we book the whole villa for a family or group stay?",
-    a: "Yes. With five named forest rooms — Bijrani, Durgadevi, Dhikala, Sitabani and Jhirna — plus a dining room seating 12, small groups and families can reserve the entire villa.",
+    a: "Yes. With five named forest rooms (Bijrani, Durgadevi, Dhikala, Sitabani and Jhirna) plus a dining room seating 12, small groups and families can reserve the entire villa.",
   },
   {
     q: "What dining and facilities are available at the property?",
@@ -237,8 +238,8 @@ export default function AmaltasPage() {
         hideCrumb
       />
 
-      <Section aria-labelledby="villa-title">
-        <Container className="grid grid-cols-1 items-center gap-[clamp(32px,5vw,72px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <Section tight aria-labelledby="villa-title">
+        <Container className="grid !max-w-[1280px] grid-cols-1 items-center gap-[clamp(28px,3.8vw,48px)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)]">
           <div className="min-w-0">
             <Eyebrow>The villa</Eyebrow>
             <H2 id="villa-title" className="mb-[22px]">
@@ -260,17 +261,15 @@ export default function AmaltasPage() {
 
       <Gallery data={GalleryProps} tone="forest" />
 
-      <Section tone="paper" id="rooms" aria-labelledby="rooms-title">
+      <Section tone="paper" tight id="rooms" aria-labelledby="rooms-title">
         <Container>
+          <Eyebrow>Rooms</Eyebrow>
           <div className="mb-[36px] grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-            <div>
-              <Eyebrow>Rooms</Eyebrow>
-              <H2 id="rooms-title">
-                <span className="block">Five rooms, named for</span>
-                <span className="block">the forests of Corbett</span>
-              </H2>
-            </div>
-            <p className="max-w-[46ch] self-center text-[18px] leading-[1.6] text-(--soft) md:justify-self-end md:pt-4">
+            <H2 id="rooms-title">
+              <span className="block">Five rooms, named for</span>
+              <span className="block">the forests of Corbett</span>
+            </H2>
+            <p className="max-w-[46ch] text-[18px] leading-[1.6] text-(--soft) md:justify-self-end">
               Five room types and a small inventory on purpose, so there are
               fewer guests, more attention and quieter rooms.
             </p>
@@ -280,13 +279,11 @@ export default function AmaltasPage() {
         </Container>
       </Section>
 
-      <Section tone="forest" aria-labelledby="facilities-title">
+      <Section tone="forest" tight aria-labelledby="facilities-title">
         <Container>
+          <Eyebrow>At Amaltas</Eyebrow>
           <div className="grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-2">
-            <div>
-              <Eyebrow>At Amaltas</Eyebrow>
-              <H2 id="facilities-title">Comfort inside, forest outside</H2>
-            </div>
+            <H2 id="facilities-title">Comfort inside, forest outside</H2>
             <Lead className="m-0 max-w-[46ch] md:justify-self-end">
               Every essential waiting at the villa, plus safaris, sightseeing and winter bonfires arranged for your stay.
             </Lead>
@@ -374,13 +371,11 @@ export default function AmaltasPage() {
         </Container>
       </Section>
 
-      <Section tone="paper" aria-labelledby="whom-title">
+      <Section tone="paper" tight aria-labelledby="whom-title">
         <Container>
+          <Eyebrow>Who stays here</Eyebrow>
           <div className="grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-2">
-            <div>
-              <Eyebrow>Who stays here</Eyebrow>
-              <H2 id="whom-title">Made for people who&apos;d rather slow down</H2>
-            </div>
+            <H2 id="whom-title">Made for people who&apos;d rather slow down</H2>
             <Lead className="m-0 max-w-[46ch] md:justify-self-end">
               Five rooms and quiet grounds make Amaltas feel more like a private forest home than a busy resort.
             </Lead>
@@ -415,21 +410,14 @@ export default function AmaltasPage() {
               );
             })}
           </ul>
-
-          <div className="mt-6 flex flex-col gap-3 rounded-card border border-line/70 bg-[#FAF6EE] px-6 py-5 text-ink shadow-[0_6px_20px_rgba(19,28,21,0.06)] sm:flex-row sm:items-center sm:justify-between">
-            <span className="inline-flex w-fit flex-none items-center rounded-full bg-forest px-3.5 py-1.5 text-[0.75rem] font-semibold tracking-[0.14em] text-marigold uppercase">
-              Whole villa · 5 rooms
-            </span>
-            <p className="m-0 text-base font-medium leading-[1.6] text-ink sm:text-right">
-              Want the whole villa? Talk to us about booking all five rooms for a
-              family gathering or a small group.
-            </p>
-          </div>
         </Container>
       </Section>
 
+      <WholeVillaBanner />
+
       <PropertyFaqs
         tone="forest"
+        tight
         eyebrow="Good to know"
         title="Before you enquire"
         intro="Answers to the most common questions about rooms, safari gates, meals and whole-villa bookings at Amaltas."
@@ -438,16 +426,17 @@ export default function AmaltasPage() {
 
       <PropertyLocation
         tone="paper"
+        tight
         eyebrow="Location"
-        title="Close to Jim Corbett Safari Gates — Dhela & Jhirna Zones"
-        subtext="Set on Dhela Road in Himmatpur Dotiyal — far from town traffic, yet close to Corbett's year-round safari gates."
+        title="Close to Jim Corbett Safari Gates: Dhela & Jhirna Zones"
+        subtext="Set on Dhela Road in Himmatpur Dotiyal, far from town traffic, yet close to Corbett's year-round safari gates."
         address="Himmatpur Dotiyal, Dhela Road, Ramnagar, Jim Corbett, Uttarakhand 244715"
         distances={[
           { place: "Dhela Safari Gate", distance: "≈ 7 km" },
           { place: "Garjiya Devi Temple", distance: "≈ 10 km" },
           { place: "Ramnagar Railway Station", distance: "≈ 12 km" },
           { place: "Pantnagar Airport", distance: "≈ 80 km" },
-          { place: "Delhi NCR", distance: "≈ 250 km · 5.5 hrs" },
+          { place: "Delhi NCR", distance: "≈ 250 km" },
         ]}
         mapEmbedUrl="https://maps.google.com/maps?q=The%20Amaltas%20Villa%20by%20Jungle%20Diaries%2C%20Dhela%20Road%2C%20Himmatpur%20Dotiyal%2C%20Ramnagar%2C%20Uttarakhand%20244715&t=&z=15&ie=UTF8&iwloc=&output=embed"
         mapLinkUrl="https://maps.google.com/?q=The%20Amaltas%20Villa%20by%20Jungle%20Diaries%2C%20Dhela%20Road%2C%20Himmatpur%20Dotiyal%2C%20Ramnagar%2C%20Uttarakhand%20244715"
@@ -456,6 +445,7 @@ export default function AmaltasPage() {
 
       <Reviews
         tone="forest"
+        tight
         reviews={AMALTAS_REVIEWS}
         title="Stories from the stay"
         intro="What guests say after a few slow days at Amaltas."

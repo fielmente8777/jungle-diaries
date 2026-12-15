@@ -49,25 +49,23 @@ export function AboutBeliefShowcase() {
   };
 
   return (
-    <Section tone="paper" aria-labelledby="belief-title">
-      <Container>
+    <Section tone="paper" tight aria-labelledby="belief-title">
+      <Container className="!max-w-[1280px]">
+        <Eyebrow id="belief-title">What we believe</Eyebrow>
         <div className="grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-x-[clamp(28px,5vw,56px)]">
-          <div>
-            <Eyebrow id="belief-title">What we believe</Eyebrow>
-            <H2 className="max-w-[16ch]">Rooted in nature, people and forest</H2>
-          </div>
-          <div className="self-center md:w-full md:pt-5">
+          <H2 className="max-w-[16ch]">Rooted in nature, people and forest</H2>
+          <div className="self-center md:w-full">
             <p className="m-0 max-w-none text-[18px] leading-[1.6] text-(--soft)">
               Travel is not simply about visiting a destination. It is about a meaningful connection with nature,
               people and experiences.
             </p>
             <div className="mt-3 hidden md:block">
-              <Note>{BELIEF_NOTE}</Note>
+              <Note className="!text-(--eyebrow)">{BELIEF_NOTE}</Note>
             </div>
           </div>
         </div>
 
-        <div className="mt-[clamp(36px,4.5vw,56px)] grid grid-cols-1 items-center gap-[clamp(28px,5vw,56px)] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
+        <div className="mt-[clamp(36px,4.5vw,56px)] grid grid-cols-1 items-center gap-[clamp(28px,3.8vw,48px)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)]">
           {/* Left: Interactive photo slider in natural 4:3 ratio (no vertical stretching/cropping) */}
           <div className="group relative aspect-[4/3] w-full min-w-0 overflow-hidden rounded-card bg-forest shadow-[0_16px_38px_rgba(19,28,21,0.12)]">
             <Swiper
@@ -95,7 +93,7 @@ export function AboutBeliefShowcase() {
                       fill
                       draggable={false}
                       preload={idx === 0}
-                      sizes="(min-width: 1024px) 580px, 100vw"
+                      sizes="(min-width: 1024px) 740px, 100vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>
@@ -167,7 +165,7 @@ export function AboutBeliefShowcase() {
         </div>
 
         <div className="mt-6 md:hidden">
-          <Note>{BELIEF_NOTE}</Note>
+          <Note className="!text-(--eyebrow)">{BELIEF_NOTE}</Note>
         </div>
       </Container>
     </Section>

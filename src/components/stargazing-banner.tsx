@@ -1,4 +1,8 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import type { ReactNode } from "react";
+import { LuBinoculars, LuHouse } from "react-icons/lu";
+import { whatsappLink } from "@/lib/site";
+import { Button, cx, WhatsAppIcon } from "./ui";
 
 function MoonIcon() {
   return (
@@ -35,19 +39,46 @@ function MoonIcon() {
   );
 }
 
-export function StargazingBanner() {
+type SignatureExperienceProps = {
+  id: string;
+  titleId: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  image: StaticImageData | string;
+  imageAlt: string;
+  icon: ReactNode;
+  compact?: boolean;
+  action?: ReactNode;
+};
+
+function SignatureExperienceBanner({
+  id,
+  titleId,
+  eyebrow,
+  title,
+  description,
+  image,
+  imageAlt,
+  icon,
+  compact = false,
+  action,
+}: SignatureExperienceProps) {
   return (
-    <section
-      id="stargazing-banner"
-      aria-labelledby="signature-exp-title"
-      className="tone-paper bg-[#EADCC0]"
-    >
-      <div className="signature-experience group relative isolate overflow-hidden border-y border-line bg-[#EADCC0]">
+    <section id={id} aria-labelledby={titleId} className="tone-paper bg-[#EADCC0]">
+      <div
+        className={cx(
+          "signature-experience group relative isolate overflow-hidden border-y border-line bg-[#EADCC0]",
+          compact && "signature-experience--compact",
+          compact && Boolean(action) && "!h-[395px] max-lg:!h-[590px] max-sm:!h-[570px]",
+        )}
+      >
         <div className="signature-experience-image absolute inset-0">
           <Image
-            src="/destinn/rooftop-stargazing.jpg"
-            alt="Stargazing through astronomical equipment on the rooftop at Destinn Dhela Retreat"
+            src={image}
+            alt={imageAlt}
             fill
+            {...(typeof image !== "string" ? { placeholder: "blur" } : {})}
             sizes="100vw"
             className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
           />
@@ -56,26 +87,99 @@ export function StargazingBanner() {
         <div className="signature-experience-fade absolute inset-0" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto flex h-full w-full max-w-[1600px] items-start px-5 sm:px-8 lg:items-center lg:px-12 xl:px-14">
-          <div className="signature-experience-copy flex w-full flex-col items-start py-10 lg:max-w-[636px] lg:py-12">
-            <span aria-hidden="true" className="mb-5">
-              <MoonIcon />
+          <div
+            className={cx(
+              "signature-experience-copy flex w-full flex-col items-start",
+              compact ? "py-6 lg:max-w-[740px] lg:py-7" : "py-10 lg:max-w-[636px] lg:py-12",
+            )}
+          >
+            <span aria-hidden="true" className={compact ? "mb-3.5" : "mb-5"}>
+              {icon}
             </span>
 
-            <p className="mb-5 rounded border border-[#8F6226]/35 bg-[#EADCC0]/90 px-4 py-2 text-xs font-medium leading-5 tracking-[1.5px] text-[#8F6226] uppercase sm:text-sm">
-              A SIGNATURE DESTINN DHELA EXPERIENCE
+            <p
+              className={cx(
+                "rounded border border-[#8F6226]/35 bg-[#EADCC0]/90 px-4 py-2 text-xs font-medium leading-5 tracking-[1.5px] text-[#8F6226] uppercase sm:text-sm",
+                compact ? "mb-3.5" : "mb-5",
+              )}
+            >
+              {eyebrow}
             </p>
 
-            <h2 id="signature-exp-title" className="text-h2 text-ink">
-              Evenings End Beneath A Sky Full Of Stars.
+            <h2 id={titleId} className="text-h2 text-ink">
+              {title}
             </h2>
 
-            <p className="mt-5 max-w-xl text-base leading-[1.65] text-ink-soft sm:text-lg">
-              After the forest quiets, the night becomes the destination. Slow down on the rooftop and discover the
-              sky through dedicated astronomical equipment.
+            <p
+              className={cx(
+                "text-base leading-[1.65] text-ink-soft sm:text-lg",
+                compact ? "mt-3.5 max-w-[535px]" : "mt-5 max-w-xl",
+              )}
+            >
+              {description}
             </p>
+            {action && <div className="mt-5">{action}</div>}
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+export function StargazingBanner() {
+  return (
+    <SignatureExperienceBanner
+      id="stargazing-banner"
+      titleId="signature-exp-title"
+      eyebrow="A SIGNATURE DESTINN DHELA EXPERIENCE"
+      title="Evenings End Beneath A Sky Full Of Stars."
+      description="After the forest quiets, the night becomes the destination. Slow down on the rooftop and discover the sky through dedicated astronomical equipment."
+      image="/destinn/rooftop-stargazing.jpg"
+      imageAlt="Stargazing through astronomical equipment on the rooftop at Destinn Dhela Retreat"
+      icon={<MoonIcon />}
+    />
+  );
+}
+
+export function NaturalistBanner() {
+  return (
+    <SignatureExperienceBanner
+      id="naturalist-banner"
+      titleId="naturalist-exp-title"
+      eyebrow="Naturalist guidance"
+      title="Plan it with a naturalist"
+      description="Kiran Sagar, our Cluster GM and Head of Operations, is a naturalist and ornithologist with deep knowledge of Corbett's wildlife and birds. Tell us your dates and the team will suggest the zone that fits."
+      image="/new-jd/about.webp"
+      imageAlt="Misty layered forest hills across Jim Corbett National Park"
+      icon={<LuBinoculars className="size-8 text-[#E8BD3A]" strokeWidth={1.75} />}
+      compact
+    />
+  );
+}
+
+export function WholeVillaBanner() {
+  return (
+    <SignatureExperienceBanner
+      id="whole-villa-banner"
+      titleId="whole-villa-exp-title"
+      eyebrow="Whole villa · 5 rooms"
+      title="Reserve all five rooms together"
+      description="Want the whole villa? Talk to us about booking all five rooms for a family gathering or a small group."
+      image="/new-jd/new-about.webp"
+      imageAlt="Amaltas Villa forest-facing terrace and lush courtyard for family and group stays"
+      icon={<LuHouse className="size-8 text-[#E8BD3A]" strokeWidth={1.75} />}
+      compact
+      action={
+        <Button
+          href={whatsappLink(
+            "Hello Jungle Diaries, I'd like to enquire about booking the whole Amaltas Villa (all 5 rooms).",
+          )}
+          external
+        >
+          <WhatsAppIcon />
+          WhatsApp us
+        </Button>
+      }
+    />
   );
 }

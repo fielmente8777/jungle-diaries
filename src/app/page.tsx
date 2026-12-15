@@ -75,7 +75,7 @@ export default function HomePage() {
 
       <AboutSection tone="forest" />
 
-      <Section tone="paper" aria-labelledby="explore-title">
+      <Section tone="paper" tight aria-labelledby="explore-title">
         <Container>
           <Eyebrow>Beyond the stay</Eyebrow>
           <H2 id="explore-title">Plan the whole trip with us</H2>
@@ -126,6 +126,7 @@ export default function HomePage() {
 
       <Reviews
         tone="forest"
+        tight
         id="guest-reviews"
         eyebrow="Guests reviews"
         title="Stories From The Stay"

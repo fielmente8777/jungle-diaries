@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 const REVEAL_SELECTOR = [
-  'main > section:not([aria-labelledby="page-title"]):not(#stargazing-banner) > div > *',
-  "#stargazing-banner .signature-experience-copy",
+  'main > section:not([aria-labelledby="page-title"]):not(#stargazing-banner):not(#naturalist-banner) > div > *',
+  ".signature-experience .signature-experience-copy",
   "footer > div",
 ].join(", ");
 

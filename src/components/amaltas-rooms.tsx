@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
@@ -114,10 +114,67 @@ function RoomCard({ room }: { room: AmaltasRoom }) {
   );
 }
 
+function VillaVideoCard() {
+  const containerRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.intersectionRatio >= 0.05),
+      { threshold: [0, 0.05, 0.5] },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (isVisible) {
+      if (!video.src) {
+        video.src = "/amaltas/location-video.mp4";
+        video.load();
+      }
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [isVisible]);
+
+  return (
+    <article
+      ref={containerRef}
+      className="relative flex min-h-[380px] w-full min-w-0 overflow-hidden rounded-card bg-forest-deep shadow-sm max-md:aspect-[4/5] md:w-[calc(50%-12px)] lg:w-[calc(33.333333%-16px)]"
+    >
+      <video
+        ref={videoRef}
+        poster="/amaltas/image2.jpg"
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        controlsList="nodownload"
+        aria-label="Amaltas Villa property walkthrough video"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+    </article>
+  );
+}
+
 export function AmaltasRooms({ rooms }: { rooms: AmaltasRoom[] }) {
+  const before = rooms.slice(0, 4);
+  const after = rooms.slice(4);
+
   return (
     <div className="flex flex-wrap justify-center gap-6">
-      {rooms.map((room) => (
+      {before.map((room) => (
+        <RoomCard key={room.name} room={room} />
+      ))}
+      <VillaVideoCard />
+      {after.map((room) => (
         <RoomCard key={room.name} room={room} />
       ))}
     </div>

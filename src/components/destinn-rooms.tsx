@@ -87,12 +87,12 @@ export function DestinnRooms() {
   }, []);
 
   return (
-    <Section tone="paper" id="rooms" aria-labelledby="destinn-rooms-title">
-      <Container>
-        <div className="grid grid-cols-1 items-center gap-[clamp(28px,4.5vw,60px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+    <Section tone="paper" tight id="rooms" aria-labelledby="destinn-rooms-title">
+      <Container className="!max-w-[1280px]">
+        <div className="grid grid-cols-1 items-center gap-[clamp(28px,3.8vw,48px)] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)]">
           {/* Interactive Room Photo Showcase */}
           <div className="min-w-0 max-lg:order-2">
-            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-card border border-gold/35 bg-forest shadow-[0_16px_38px_rgba(19,28,21,0.14)] sm:aspect-[16/11]">
+            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-card bg-forest shadow-[0_16px_38px_rgba(19,28,21,0.14)] sm:aspect-[16/11]">
               <Swiper
                 modules={[Autoplay, Keyboard]}
                 loop
@@ -126,7 +126,7 @@ export function DestinnRooms() {
                         src={slide.src}
                         alt={slide.alt}
                         fill
-                        sizes="(min-width: 1024px) 620px, 100vw"
+                        sizes="(min-width: 1024px) 760px, 100vw"
                         onLoad={(e) => handleImageLoad(slide.src, e.currentTarget)}
                         className={cx(
                           "transition-transform duration-700 ease-out group-hover:scale-105",
@@ -262,7 +262,7 @@ export function DestinnRooms() {
               <Eyebrow>Accommodation</Eyebrow>
               <H2 id="destinn-rooms-title">Designed for quiet, unhurried stays</H2>
               <Lead className="mt-4">
-                Kept deliberately spacious — including 450 sq. ft. categories — so a Corbett stay doesn&apos;t feel like a
+                Kept deliberately spacious, including 450 sq. ft. categories, so a Corbett stay doesn&apos;t feel like a
                 stopover between safaris.
               </Lead>
             </div>

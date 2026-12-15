@@ -35,6 +35,7 @@ export function AmaltasVillaSlider() {
       slides={VILLA_SLIDES}
       note="Wake up slowly. The forest isn't going anywhere."
       labelPrefix="villa"
+      noteClassName="!text-(--eyebrow)"
     />
   );
 }

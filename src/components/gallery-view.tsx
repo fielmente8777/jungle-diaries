@@ -133,8 +133,8 @@ export function GalleryView() {
               />
 
               {/* Property name badge at top */}
-              <div className="pointer-events-none absolute top-3 left-3 z-10">
-                <span className="inline-flex items-center rounded-card bg-forest-deep/85 px-3 py-1 text-[0.74rem] font-semibold tracking-wider text-sand uppercase shadow-xs backdrop-blur-xs">
+              <div className="pointer-events-none absolute top-2.5 left-2.5 z-10">
+                <span className="inline-flex w-fit items-center rounded-[5px] border border-white/25 bg-black/25 px-1.5 py-[3px] text-[0.6875rem] leading-none font-semibold tracking-[0.04em] text-white uppercase shadow-xs backdrop-blur-[12px]">
                   {item.property}
                 </span>
               </div>
@@ -261,13 +261,13 @@ export function GalleryView() {
 
       {/* Bottom CTA block */}
       <div className="mt-20 rounded-card border border-sand-line bg-forest-deep p-8 sm:p-12 text-center text-sand">
-        <span className="font-hand text-[1.25rem] sm:text-[1.5rem] text-marigold">
+        <span className="inline-block -rotate-2 font-hand text-[1.25rem] text-marigold sm:text-[1.5rem]">
           A stay crafted around nature & silence
         </span>
         <h3 className="mt-2 font-display text-h2 text-sand">
           Plan your Corbett getaway with us
         </h3>
-        <p className="mx-auto mt-3 max-w-[54ch] text-lead text-sand-soft">
+        <p className="mx-auto mt-3 max-w-[840px] font-hand text-[1.125rem] leading-[1.5] text-sand-soft sm:text-[1.25rem]">
           Whether you choose the intimate sanctuary of Amaltas Villa or the rooftop pool vistas of Destinn Dhela Retreat, we are here to craft your journey.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 max-sm:flex-col max-sm:items-stretch sm:gap-4">

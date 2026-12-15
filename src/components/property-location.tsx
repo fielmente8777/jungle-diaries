@@ -16,6 +16,7 @@ interface PropertyLocationProps {
   mapLinkUrl?: string;
   mapTitle: string;
   tone?: "paper" | "paper-2" | "forest" | "deep";
+  tight?: boolean;
 }
 
 export function PropertyLocation({
@@ -27,9 +28,10 @@ export function PropertyLocation({
   mapEmbedUrl,
   mapTitle,
   tone = "paper",
+  tight = false,
 }: PropertyLocationProps) {
   return (
-    <Section id="location" tone={tone} aria-labelledby="location-title">
+    <Section id="location" tone={tone} tight={tight} aria-labelledby="location-title">
       <Container>
         <div className="grid grid-cols-1 items-center gap-[clamp(28px,5vw,60px)] lg:grid-cols-2">
           <div className="flex min-w-0 flex-col max-lg:contents lg:order-1">

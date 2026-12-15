@@ -78,16 +78,14 @@ type StaysTone = "paper" | "paper-2" | "forest" | "deep";
 
 export function StaysOverview({ tone = "paper-2" }: { tone?: StaysTone }) {
   return (
-    <Section tone={tone} id="stays" aria-labelledby="stays-title">
+    <Section tone={tone} tight id="stays" aria-labelledby="stays-title">
       <Container>
+        <Eyebrow>Our stays</Eyebrow>
         <div className="mb-[clamp(36px,5vw,56px)] grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-2">
-          <div>
-            <Eyebrow>Our stays</Eyebrow>
-            <h2 id="stays-title" className="text-h2">
-              <span className="block">Two stays,</span>
-              <span className="block">two ways to see Corbett</span>
-            </h2>
-          </div>
+          <h2 id="stays-title" className="text-h2">
+            <span className="block">Two stays,</span>
+            <span className="block">two ways to see Corbett</span>
+          </h2>
           <Lead className="m-0 max-w-[48ch] md:justify-self-end">
             Both are run by the Jungle Diaries team on Dhela Road, Ramnagar. One is small and unhurried. The other has
             room for families, groups and rooftop evenings.

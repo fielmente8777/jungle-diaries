@@ -19,6 +19,8 @@ import {
 import { PageHero } from "@/components/blocks";
 import { JourneysMap } from "@/components/journeys-map";
 import { PlanTripModalButton } from "@/components/plan-trip-modal";
+import { NaturalistBanner } from "@/components/stargazing-banner";
+import { WildlifeSilhouette } from "@/components/wildlife-silhouette";
 import { Button, Container, Eyebrow, H2, Lead, Note, Section, WhatsAppIcon } from "@/components/ui";
 import { ZonesTable } from "@/components/zones-table";
 import { GENERAL_ENQUIRY, whatsappLink } from "@/lib/site";
@@ -97,13 +99,13 @@ export default function SafarisPage() {
           </>
         }
         intro="Corbett is visited zone by zone, each with its own gate and season. Beyond our stays, we plan whole trips across Uttarakhand: stays, transport, sightseeing and custom itineraries."
-        image="/dd-pic/view.webp"
-        imageAlt="Scenic forest and mountain landscape across Jim Corbett and Uttarakhand"
+        image="/new-jd/safari.webp"
+        imageAlt="Jungle safari through Jim Corbett National Park"
         centered
         hideCrumb
       />
 
-      <Section tone="paper" id="zones" aria-labelledby="zones-title">
+      <Section tone="paper" id="zones" aria-labelledby="zones-title" className="!py-[clamp(40px,4.5vw,64px)]">
         <Container>
           <div className="grid grid-cols-1 items-center gap-x-10 gap-y-5 md:grid-cols-2">
             <div>
@@ -116,58 +118,34 @@ export default function SafarisPage() {
                 Dhikala in mid-November. The rooms at Amaltas Villa take their names from these forests.
               </Lead>
               <div className="mt-3 hidden md:block">
-                <Note>
+                <Note className="!text-(--eyebrow)">
                   Seasons are set by Corbett Tiger Reserve and depend on weather. We check them for your dates.
                 </Note>
               </div>
             </div>
           </div>
 
-          <div className="mt-[clamp(28px,4vw,44px)] rounded-card border border-line/70 bg-[#FAF6EE] p-[clamp(20px,2.8vw,30px)] shadow-[0_8px_24px_rgba(19,28,21,0.06)]">
-            <ul className="flex flex-wrap justify-center gap-4">
-              <ZonesTable />
-            </ul>
-          </div>
-
-          <div className="group mt-6 flex flex-col gap-5 rounded-card border border-line/70 bg-[#FAF6EE] p-[clamp(22px,2.8vw,32px)] text-ink shadow-[0_8px_24px_rgba(19,28,21,0.06)] transition-colors duration-300 hover:border-gold sm:flex-row sm:items-center sm:gap-6">
-            <span
-              aria-hidden="true"
-              className="flex size-12 flex-none items-center justify-center rounded-full border border-gold/40 bg-paper text-(--eyebrow) transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-gold-ink"
-            >
-              <LuBinoculars className="size-5" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-3">
-                <h3 className="font-display text-h3 text-ink">Plan it with a naturalist</h3>
-                <span className="inline-flex items-center rounded-full border border-gold/35 bg-paper px-3 py-1 text-[0.75rem] font-semibold tracking-[0.06em] text-(--eyebrow) uppercase">
-                  Naturalist guidance
-                </span>
-              </div>
-              <p className="mt-2 text-base leading-[1.6] text-ink-soft">
-                Kiran Sagar, our Cluster GM and Head of Operations, is a naturalist and ornithologist with deep
-                knowledge of Corbett&apos;s wildlife and birds. Tell us your dates and the team will suggest the zone
-                that fits.
-              </p>
-            </div>
+          <div className="tone-forest mt-[clamp(28px,4vw,44px)] rounded-card border border-gold/30 bg-forest p-[clamp(20px,2.8vw,30px)] text-sand shadow-[0_14px_34px_rgba(19,28,21,0.16)]">
+            <ZonesTable />
           </div>
 
           <div className="mt-6 md:hidden">
-            <Note>
+            <Note className="!text-(--eyebrow)">
               Seasons are set by Corbett Tiger Reserve and depend on weather. We check them for your dates.
             </Note>
           </div>
         </Container>
       </Section>
 
-      <Section tone="forest" aria-labelledby="exp-title">
+      <NaturalistBanner />
+
+      <Section tone="forest" tight aria-labelledby="exp-title" className="relative isolate overflow-hidden">
         <Container>
+          <Eyebrow>Wildlife experiences</Eyebrow>
           <div className="grid grid-cols-1 items-center gap-x-10 gap-y-4 md:grid-cols-2">
-            <div>
-              <Eyebrow>Wildlife experiences</Eyebrow>
-              <H2 id="exp-title">Three ways into the forest</H2>
-            </div>
+            <H2 id="exp-title">Three ways into the forest</H2>
             <Lead className="m-0 max-w-[48ch] md:justify-self-end">
-              Pick how you want to spend your hours inside the reserve — tracking big cats, listing birdcalls or waiting
+              Pick how you want to spend your hours inside the reserve: tracking big cats, listing birdcalls or waiting
               for the right light.
             </Lead>
           </div>
@@ -198,9 +176,10 @@ export default function SafarisPage() {
             })}
           </div>
         </Container>
+        <WildlifeSilhouette className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-auto w-[210px] -translate-x-1/2 text-sand/[0.15] sm:w-[270px] md:right-0 md:left-auto md:translate-x-0 lg:w-[320px]" />
       </Section>
 
-      <Section tone="paper" aria-labelledby="resp-title">
+      <Section tone="paper" aria-labelledby="resp-title" className="!py-[clamp(44px,5vw,72px)]">
         <Container>
           <div className="grid items-center gap-[clamp(28px,5vw,64px)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <div>
@@ -249,15 +228,13 @@ export default function SafarisPage() {
         </Container>
       </Section>
 
-      <Section tone="forest" id="journeys" aria-labelledby="what-title">
+      <Section tone="forest" tight id="journeys" aria-labelledby="what-title">
         <Container>
+          <Eyebrow>Journeys across Uttarakhand</Eyebrow>
           <div className="grid grid-cols-1 items-center gap-x-10 gap-y-4 md:grid-cols-2">
-            <div>
-              <Eyebrow>Journeys across Uttarakhand</Eyebrow>
-              <H2 id="what-title">Ten kinds of trips, one team</H2>
-            </div>
+            <H2 id="what-title">Ten kinds of trips, one team</H2>
             <Lead className="m-0 max-w-[48ch] md:justify-self-end">
-              Corbett stays paired with custom routes across Kumaon and Garhwal — tailored for families, groups,
+              Corbett stays paired with custom routes across Kumaon and Garhwal, tailored for families, groups,
               schools and corporate retreats.
             </Lead>
           </div>
@@ -313,7 +290,7 @@ export default function SafarisPage() {
         </Container>
       </Section>
 
-      <Section tone="paper" aria-labelledby="aud-title">
+      <Section tone="paper" tight aria-labelledby="aud-title">
         <Container>
           <Eyebrow>Who we plan for</Eyebrow>
           <H2 id="aud-title" className="mb-[clamp(28px,4vw,42px)]">
