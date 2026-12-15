@@ -99,7 +99,7 @@ export default function SafarisPage() {
           </>
         }
         intro="Corbett is visited zone by zone, each with its own gate and season. Beyond our stays, we plan whole trips across Uttarakhand: stays, transport, sightseeing and custom itineraries."
-        image="/new-jd/safari.webp"
+        image="/new-jd/new-safari.webp"
         imageAlt="Jungle safari through Jim Corbett National Park"
         centered
         hideCrumb

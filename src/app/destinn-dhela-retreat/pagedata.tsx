@@ -36,7 +36,7 @@ export const GalleryProps = {
     "/destinn/facilities-view.jpg",
     "/destinn/retreat-ambience.jpg",
     "/destinn/banner1.webp",
-    "/destinn/banner2.webp",
+    "/new-jd/destinn-banner-clean.webp",
     "/destinn/banner3.webp",
   ],
 };

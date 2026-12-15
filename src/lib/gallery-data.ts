@@ -15,7 +15,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   // 1. Destinn
   {
     id: "destinn-pool-sunset",
-    src: "/new-jd/destinn-banner.webp",
+    src: "/new-jd/destinn-banner-clean.webp",
     alt: "Destinn Dhela Retreat rooftop infinity pool and sunset over the forest",
     title: "Rooftop Infinity Pool at Sunset",
     category: "destinn",

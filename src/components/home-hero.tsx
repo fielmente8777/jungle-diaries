@@ -27,10 +27,9 @@ type Slide = {
 
 const HERO_SLIDES: Slide[] = [
   { src: "/new-jd/banner1.webp", alt: "Jungle Diaries retreat surroundings and serene Corbett views" },
-  { src: "/new-jd/safari.webp", alt: "Jungle safari experience in Jim Corbett National Park" },
+  { src: "/new-jd/banner3.webp", alt: "Evening view and peaceful hospitality at Jungle Diaries Corbett" },
   { src: "/new-jd/image6.webp", alt: "Serene stay amidst Jim Corbett woods at Jungle Diaries" },
   { src: "/new-jd/new-about.webp", alt: "Lush forest sanctuary and calm stay atmosphere at Jungle Diaries" },
-  { src: "/new-jd/banner3.webp", alt: "Evening view and peaceful hospitality at Jungle Diaries Corbett" },
 ];
 
 const fieldWrap =

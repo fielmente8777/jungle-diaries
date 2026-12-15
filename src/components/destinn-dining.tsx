@@ -57,7 +57,6 @@ const OUTLETS = [
     name: "Sir Jim's Dining",
     subtitle: "Multi-cuisine · 30 covers",
     icon: LuUtensils,
-    accent: "border-sand-line",
     description:
       "Kumaoni local dishes alongside Indian, Mughlai, Chinese and South Indian favourites, built to work for families and mixed groups alike.",
   },
@@ -65,7 +64,6 @@ const OUTLETS = [
     name: "Jim's Sky Grill",
     subtitle: "Rooftop grill · about 35 covers",
     icon: LuFlame,
-    accent: "border-marigold",
     description:
       "Grilled delicacies served on the roof with panoramic mountain and greenery views, creating Destinn Dhela's signature evening setting.",
   },
@@ -94,13 +92,22 @@ export function DestinnDining() {
                 and small celebrations.
               </Lead>
 
-              <div className="mt-9 grid gap-7 sm:grid-cols-2">
+              {/* Ornamental single yellow divider above both outlets (positioned over the visual gap between columns on sm+) */}
+              <div aria-hidden="true" className="my-7 flex items-center gap-3">
+                <span className="h-[1.5px] flex-1 bg-gradient-to-r from-marigold via-marigold/80 to-marigold/40 sm:flex-[0.75]" />
+                <span className="size-1.5 rounded-full bg-marigold" />
+                <span className="size-2.5 rotate-45 border-[1.5px] border-marigold bg-forest" />
+                <span className="size-1.5 rounded-full bg-marigold" />
+                <span className="h-[1.5px] flex-1 bg-gradient-to-l from-marigold via-marigold/80 to-marigold/40" />
+              </div>
+
+              <div className="grid gap-7 sm:grid-cols-2">
                 {OUTLETS.map((outlet) => {
                   const Icon = outlet.icon;
                   return (
                     <div
                       key={outlet.name}
-                      className={cx("flex min-w-0 flex-col border-t-2 pt-6", outlet.accent)}
+                      className="flex min-w-0 flex-col"
                     >
                       <span
                         aria-hidden="true"

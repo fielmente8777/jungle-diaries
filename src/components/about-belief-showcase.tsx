@@ -12,7 +12,7 @@ const BELIEF_ITEMS = [
   {
     title: "Wildlife with responsibility",
     text: "We promote wildlife tourism that respects animals, forests, local communities and the rules of protected areas.",
-    image: "/dd-pic/view-b.jpg",
+    image: "/new-jd/banner3.webp",
     alt: "Corbett wilderness and responsible wildlife surroundings at Jungle Diaries",
   },
   {
@@ -30,7 +30,7 @@ const BELIEF_ITEMS = [
   {
     title: "Complete travel solutions",
     text: "We coordinate accommodation, safaris, transport, sightseeing, meals and special arrangements where you need them.",
-    image: "/dd-pic/view-c.webp",
+    image: "/new-jd/destinn-banner-clean.webp",
     alt: "Destinn Dhela Retreat rooftop pool overlooking Corbett forests",
   },
 ] as const;

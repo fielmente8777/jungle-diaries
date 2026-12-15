@@ -41,7 +41,7 @@ const EXPLORE = [
       ["Dr. Akash Bhardwaj", "Wildlife & Tourism · 18 yrs"],
       ["Dilshad", "Head of Finance · 15+ yrs"],
     ],
-    go: "Explore Team",
+    go: "Meet Our Team",
   },
 ];
 

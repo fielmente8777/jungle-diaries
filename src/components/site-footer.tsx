@@ -61,26 +61,17 @@ export function SiteFooter() {
               </Link>
             </li>
           ))}
-          <li className="flex items-start gap-2.5">
-            <FaEnvelope className="mt-1 size-3.5 flex-none text-marigold" aria-hidden="true" />
-            <div className="grid min-w-0 gap-1">
-              <div className="min-[380px]:whitespace-nowrap">
-                <Link
-                  href={`mailto:${AMALTAS_EMAIL}`}
-                  className="text-sand no-underline break-all min-[380px]:break-normal hover:underline hover:decoration-marigold"
-                >
-                  {AMALTAS_EMAIL}
-                </Link>
-                <span className="text-sand">,</span>
-              </div>
+          {[AMALTAS_EMAIL, DESTINN_EMAIL].map((email) => (
+            <li key={email} className="min-w-0">
               <Link
-                href={`mailto:${DESTINN_EMAIL}`}
-                className="text-sand no-underline break-all min-[380px]:break-normal min-[380px]:whitespace-nowrap hover:underline hover:decoration-marigold"
+                href={`mailto:${email}`}
+                className="inline-flex max-w-full items-start gap-2.5 text-sand no-underline break-all min-[380px]:break-normal min-[380px]:whitespace-nowrap hover:underline hover:decoration-marigold"
               >
-                {DESTINN_EMAIL}
+                <FaEnvelope className="mt-1.5 size-3.5 flex-none text-marigold" aria-hidden="true" />
+                <span>{email}</span>
               </Link>
-            </div>
-          </li>
+            </li>
+          ))}
           <li className="flex items-start gap-2.5 text-sand">
             <FaLocationDot className="mt-1 size-3.5 flex-none text-marigold" aria-hidden="true" />
             <Link

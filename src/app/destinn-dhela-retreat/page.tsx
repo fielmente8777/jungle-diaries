@@ -116,7 +116,7 @@ const RETREAT_SLIDES: PropertySlide[] = [
     alt: "Destinn Dhela Retreat scenic forest and property view in Jim Corbett",
   },
   {
-    src: "/new-destinn/banner2.webp",
+    src: "/new-jd/destinn-banner-clean.webp",
     alt: "Destinn Dhela Retreat rooftop infinity pool overlooking the greenery",
   },
   {
@@ -195,7 +195,7 @@ export default function DestinnPage() {
           </>
         }
         intro="Fourteen spacious rooms near the Dhela Safari Zone, with a rooftop infinity pool, two restaurants and stargazing at night."
-        image="/new-jd/destinn-banner.webp"
+        image="/new-jd/destinn-banner-clean.webp"
         imageAlt="Destinn's rooftop terrace and infinity pool with forest views at sunset"
         logo={{
           src: "/destinn/destinn-dhela-logo.png",
