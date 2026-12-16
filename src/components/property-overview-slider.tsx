@@ -18,6 +18,7 @@ interface PropertyOverviewSliderProps {
   note: string;
   labelPrefix?: string;
   noteClassName?: string;
+  className?: string;
 }
 
 export function PropertyOverviewSlider({
@@ -25,12 +26,13 @@ export function PropertyOverviewSlider({
   note,
   labelPrefix = "property",
   noteClassName,
+  className,
 }: PropertyOverviewSliderProps) {
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const [activeSlide, setActiveSlide] = useState(0);
 
   return (
-    <figure className="group relative m-0 w-full min-w-0 max-sm:mb-6">
+    <figure className={cx("group relative m-0 w-full min-w-0 max-sm:mb-6", className)}>
       <div className="relative aspect-[3/2] w-full overflow-hidden rounded-card bg-forest shadow-[0_14px_34px_rgba(19,28,21,0.12)]">
         <Swiper
           modules={[Autoplay, Keyboard]}

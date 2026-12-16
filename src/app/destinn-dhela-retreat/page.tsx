@@ -209,25 +209,30 @@ export default function DestinnPage() {
 
       <Section tight aria-labelledby="retreat-title">
         <Container className="grid !max-w-[1280px] grid-cols-1 items-center gap-[clamp(28px,3.8vw,48px)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)]">
-          <div className="min-w-0">
-            <Eyebrow>Destinn Dhela Retreat</Eyebrow>
-            <H2 id="retreat-title" className="mb-[22px]">
-              More than a stopover between safaris
-            </H2>
-            <Lead>
-              Set along Dhela Road about four kilometres from Ramnagar, Destinn Dhela Retreat surrounds you with open
-              lawns, forest-facing vistas, indoor games and space to slow down close to the Dhela Safari Zone.
-            </Lead>
-            <Lead className="mt-3.5">
-              Afternoons unfold by the rooftop infinity pool, while evenings bring grilled flavours at Jim&apos;s Sky
-              Grill, Kumaoni meals at Sir Jim&apos;s Dining and stargazing beneath the Corbett sky.
-            </Lead>
+          <div className="min-w-0 max-lg:contents">
+            <div className="max-lg:order-1">
+              <Eyebrow>Destinn Dhela Retreat</Eyebrow>
+              <H2 id="retreat-title" className="lg:mb-[22px]">
+                More than a stopover between safaris
+              </H2>
+            </div>
+            <div className="max-lg:order-3">
+              <Lead>
+                Set along Dhela Road about four kilometres from Ramnagar, Destinn Dhela Retreat surrounds you with open
+                lawns, forest-facing vistas, indoor games and space to slow down close to the Dhela Safari Zone.
+              </Lead>
+              <Lead className="mt-3.5">
+                Afternoons unfold by the rooftop infinity pool, while evenings bring grilled flavours at Jim&apos;s Sky
+                Grill, Kumaoni meals at Sir Jim&apos;s Dining and stargazing beneath the Corbett sky.
+              </Lead>
+            </div>
           </div>
           <PropertyOverviewSlider
             slides={RETREAT_SLIDES}
             note="Close to the forest gate, made for unhurried evenings."
             labelPrefix="retreat"
             noteClassName="!text-(--eyebrow)"
+            className="max-lg:order-2 sm:max-lg:mb-2"
           />
         </Container>
       </Section>

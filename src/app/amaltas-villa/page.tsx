@@ -240,20 +240,24 @@ export default function AmaltasPage() {
 
       <Section tight aria-labelledby="villa-title">
         <Container className="grid !max-w-[1280px] grid-cols-1 items-center gap-[clamp(28px,3.8vw,48px)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)]">
-          <div className="min-w-0">
-            <Eyebrow>The villa</Eyebrow>
-            <H2 id="villa-title" className="mb-[22px]">
-              Not every getaway needs an itinerary.
-            </H2>
-            <Lead>
-              Amaltas is a comfortable, personal base for slowing down,
-              reconnecting with nature and seeing Corbett beyond a standard
-              safari plan.
-            </Lead>
-            <Lead className="mt-3.5">
-              Spend the morning on a safari, the afternoon by the pool, or
-              simply do less. The forest sets the pace.
-            </Lead>
+          <div className="min-w-0 max-lg:contents">
+            <div className="max-lg:order-1">
+              <Eyebrow>The villa</Eyebrow>
+              <H2 id="villa-title" className="lg:mb-[22px]">
+                Not every getaway needs an itinerary.
+              </H2>
+            </div>
+            <div className="max-lg:order-3">
+              <Lead>
+                Amaltas is a comfortable, personal base for slowing down,
+                reconnecting with nature and seeing Corbett beyond a standard
+                safari plan.
+              </Lead>
+              <Lead className="mt-3.5">
+                Spend the morning on a safari, the afternoon by the pool, or
+                simply do less. The forest sets the pace.
+              </Lead>
+            </div>
           </div>
           <AmaltasVillaSlider />
         </Container>

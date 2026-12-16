@@ -234,6 +234,14 @@
   opacity: 1;
   pointer-events: auto;
 }
+.gallery-carousel .gallery-zoom-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+.gallery-carousel .swiper-slide-active .gallery-zoom-btn {
+  opacity: 0.9;
+  pointer-events: auto;
+}
 @media (min-width: 640px) {
   .gallery-carousel .swiper-slide-prev > div,
   .gallery-carousel .swiper-slide-next > div {

@@ -36,6 +36,7 @@ export function AmaltasVillaSlider() {
       note="Wake up slowly. The forest isn't going anywhere."
       labelPrefix="villa"
       noteClassName="!text-(--eyebrow)"
+      className="max-lg:order-2 sm:max-lg:mb-2"
     />
   );
 }
