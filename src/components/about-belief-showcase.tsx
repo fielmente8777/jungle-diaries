@@ -12,26 +12,26 @@ const BELIEF_ITEMS = [
   {
     title: "Wildlife with responsibility",
     text: "We promote wildlife tourism that respects animals, forests, local communities and the rules of protected areas.",
-    image: "/new-jd/banner3.webp",
+    image: "/new-jd/wildlife_11zon.webp",
     alt: "Corbett wilderness and responsible wildlife surroundings at Jungle Diaries",
   },
   {
     title: "Local expertise",
     text: "Destination knowledge and hospitality experience help you choose the right stay, safari zone, activities and transport.",
-    image: "/new-destinn/banner1.webp",
-    alt: "Scenic forest view around Destinn Dhela Retreat in Jim Corbett",
+    image: "/new-jd/local_11zon_11zon.webp",
+    alt: "Local Corbett destination expertise and natural surroundings at Jungle Diaries",
   },
   {
     title: "Personalised journeys",
     text: "Itineraries are built around your interests, time, group size and needs, never one plan for everyone.",
-    image: "/new-amaltas/image2.jpg",
-    alt: "Amaltas Villa stone cottage and pool terrace in Jim Corbett",
+    image: "/new-jd/personalized_11zon.webp",
+    alt: "Personalised Uttarakhand and Corbett travel experiences with Jungle Diaries",
   },
   {
     title: "Complete travel solutions",
     text: "We coordinate accommodation, safaris, transport, sightseeing, meals and special arrangements where you need them.",
-    image: "/new-jd/destinn-banner-clean.webp",
-    alt: "Destinn Dhela Retreat rooftop pool overlooking Corbett forests",
+    image: "/new-jd/complete_11zon_11zon.webp",
+    alt: "Complete stays, safaris and travel arrangements with Jungle Diaries",
   },
 ] as const;
 
